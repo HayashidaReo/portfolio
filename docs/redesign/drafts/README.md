@@ -2,7 +2,9 @@
 
 林田怜大のポートフォリオサイト。実務・個人開発・子ども/教育活動の3領域を紹介する。
 
-状態：設計候補版。V2のコード・依存・設定・テストは未実装。既存サイトとは区別する。
+状態：V2基本設計。実装・依存・設定・テストは別途開始・検証する。進捗は [決定記録](docs/DECISION-REGISTER.md) を正本とする。
+
+現行サイト（旧版）：[Portfolio Site](https://hysd-portfolio.vercel.app/)（既存README記載のURL。現況は公開移行前に確認）。V2はゼロから構築し、旧版のAtomic Design・Tailwind・Markdown本文・外部フォームの規約は継承しない。既存コード・旧文書・CIは実装開始までは維持。旧版のREADME/CLAUDEはGit履歴で参照可能。
 
 ## 技術
 Vite / React / TypeScript / SSG / CSS Modules + CSS変数。Homeの炎はR3F/Three.jsの試作で検証。Vercel静的配信。DB、認証、フォームなし。

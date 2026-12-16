@@ -1,6 +1,6 @@
 # 文書索引 — Portfolio V2
 
-状態：07承認候補。正式配置後の相対リンク。対象の文書だけ読む。
+V2の正式文書索引。進捗・許可・保留事項はDECISION-REGISTERを正本とし、対象の文書だけ読む。旧版の規約はV2に適用しない。
 
 | 文書 | 正本 | いつ読むか |
 |---|---|---|
@@ -23,4 +23,4 @@
 | [TESTING.md](TESTING.md) | AC・テスト・性能 | 検証・公開 |
 | [DECISION-REGISTER.md](DECISION-REGISTER.md) | 判断・保留 | 設計変更 |
 
-入口：[プロジェクトREADME](../README.md)、[AGENTS](../AGENTS.md)、[CLAUDE](../CLAUDE.md)。DB/認証/API/CMSは対象外。追加規約は08採用後に追加する。採用済みは実装済み・検証済みを意味しない。
+入口：[プロジェクトREADME](../README.md)、[AGENTS](../AGENTS.md)、[CLAUDE](../CLAUDE.md)。DB/認証/API/CMSは対象外。独立追加文書は0件。必要な変更は既存の正本へ反映する。採用済みは実装済み・検証済みを意味しない。
