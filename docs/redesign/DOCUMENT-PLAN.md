@@ -46,3 +46,6 @@
 
 ## 08 最終採否（2026-12-16）
 本人の意向により追加文書は0件とする。CI.md、DEPLOYMENT.md、IMPLEMENTATION-PLAN.md等はすべて省略。上の追加候補表は検討履歴であり採用ではない。CIは既存ENVIRONMENTS/CODING-RULES/TESTINGで管理し、現行 .github/workflows/ci.yml は変更せず、V2実装時にmise・標準検証・SSG出力へ適合させる。Vercelの公開設定・旧URL移行等はARCHITECTURE/ENVIRONMENTS/TESTINGに従い確認。実装計画は11の作業開始時に必要に応じ作成する。07承認済み基本文書22件は変更しない。08完了、09へ進む。
+
+## 09 レビュー結果
+正式文書22件・追加0件を維持。レビュー指摘はREVIEW.mdのR09-01〜07。正式配置に先立ち修正案を確認し、承認済み本文の必要差分を反映・再承認する。README/AGENTS/CLAUDE/docs索引は採用文書のみを参照し、現行README/CLAUDEの置換は10の別承認。新たな独立CI/運用/実装計画は作らない。
