@@ -1,7 +1,7 @@
 # 技術選定 — Portfolio V2
 
-状態：03レビュー用草稿（SSG・Vercel継続は本人承認済み、残りは未承認）。2026-12-16。
-依存：[REQUIREMENTS.md](REQUIREMENTS.md) REQ-001〜011、[DECISION-REGISTER.md](DECISION-REGISTER.md) DEC-001〜020（承認状態は決定記録に従う）。
+状態：03基本方針確定・レビュー用草稿（SSG・CSS ModulesとCSS変数・Vercel継続は本人承認済み。具体ライブラリと版は設計・検証対象）。2026-12-16。
+依存：[REQUIREMENTS.md](REQUIREMENTS.md) REQ-001〜011、[DECISION-REGISTER.md](DECISION-REGISTER.md) DEC-001〜022（承認状態は決定記録に従う）。
 正式配置予定：docs/TECH-STACK.md。実装・パッケージインストール・契約・性能検証は行っていない。
 
 ## 1. 判断の前提
@@ -18,7 +18,7 @@
 | Astro + React islands | HTML主体、JSを必要箇所だけ配信しやすい | React主体のページ遷移・横断演出、フレームワーク習熟の追加負担 | 低 | 今回見送り推奨 |
 | Next.js static export | SSGとメタ情報、実務知識を利用可能 | Vite指定と異なる、不要なサーバー機能との境界管理 | 低（静的出力のみ） | 見送り |
 | 実行時SSR/サーバー | 動的ページ・APIに適する | 今回不要、コスト・障害・管理対象増 | 高め | 対象外 |
-| CSS Modules + CSS custom properties | 個別ページのデザイン・局所CSS・共通トークンが自然、依存を増やさない | 共通クラスや余白規約を決める必要 | 低 | 第一候補 |
+| CSS Modules + CSS custom properties | 個別ページのデザイン・局所CSS・共通トークンが自然、依存を増やさない | 共通クラスや余白規約を決める必要 | 低 | 採用済 |
 | Tailwind CSS / UIキット | 共通UIや定型レイアウトの作成が速い | 今回は独自表現とページ固有スタイルが多く、クラス/テーマ運用が追加 | 低〜中 | 初期導入見送り、必要時再評価 |
 | CSSのみの演出 | 軽量、可読性 | 複雑なスクロール・3Dには不足 | 低 | 軽いhover/focus等に採用推奨 |
 | GSAP + ScrollTrigger | 時系列制御、スクロール同期 | DOMのライフサイクル、独自ライセンス | 中 | 主要2D演出に採用推奨 |
@@ -32,9 +32,9 @@
 | GitHub Pages | Git管理と静的ホストが一体 | 商用取引中心のサイトへの制限、ベースパス/404の検証 | 低 | 代替候補、条件確認 |
 | 既存Vercelプロジェクトを継続 | 移行・DNS変更が少ない | 現在の契約・仕様未確認 | 未確認 | 採用済。公開時の静的出力・OGP・404・費用条件を確認 |
 
-### スタイリング比較の補足（承認待ち）
+### スタイリング比較の補足（採用確定）
 
-CSS Modulesは表現力でTailwindより優れているという意味ではない。両方式とも複雑なレイアウトやアニメーションを実現できる。今回の個別TSXページに対応する専用.module.cssを配置し、ページ固有の疑似要素、グラデーション、レスポンシブ、@keyframes等をまとまったCSSとして管理しやすい点を優先する。名前付きクラスの局所化によって個別ページのスタイル衝突を抑える。共通色・フォント・余白はCSS変数、共通UIは必要最小限のコンポーネントで管理する。CSS ModulesはVite標準サポートでスタイリング用ライブラリの追加が不要。ただし共通CSS・命名・重複の管理は必要。Tailwindは定型UIを短時間で組む場合に強く、独自CSSの併用も可能。本人の既存習熟度を優先するならTailwindも合理的。GSAPの対象はrefまたは局所スコープで指定し、どちらのCSS方式にも依存させない。CSS Modules採用は本人の承認待ちであり、必要に応じて比較を再検討する。
+CSS Modulesは表現力でTailwindより優れているという意味ではない。両方式とも複雑なレイアウトやアニメーションを実現できる。今回の個別TSXページに対応する専用.module.cssを配置し、ページ固有の疑似要素、グラデーション、レスポンシブ、@keyframes等をまとまったCSSとして管理しやすい点を優先する。名前付きクラスの局所化によって個別ページのスタイル衝突を抑える。共通色・フォント・余白はCSS変数、共通UIは必要最小限のコンポーネントで管理する。CSS ModulesはVite標準サポートでスタイリング用ライブラリの追加が不要。ただし共通CSS・命名・重複の管理は必要。Tailwindは定型UIを短時間で組む場合に強く、独自CSSの併用も可能。本人の既存習熟度を優先するならTailwindも合理的。GSAPの対象はrefまたは局所スコープで指定し、どちらのCSS方式にも依存させない。2026-12-16に本人がCSS Modules＋CSS変数の採用を承認。Tailwindは初期導入しない。
 
 ## 3. 推奨構成と版の扱い
 
@@ -47,7 +47,7 @@ CSS Modulesは表現力でTailwindより優れているという意味ではな�
 | UI | React / react-dom 19系、同じ版 | TSX、個別ページ、R3Fとの整合 | https://react.dev/versions | React採用済、版未確定 |
 | 言語 | TypeScript 6系候補（互換性不足なら対応安定版） | strict型検査、TSX | https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html | TS採用済、版未確定 |
 | ルート/SSG | React Router Framework Mode（8系候補、互換性により7系も比較）、@react-router/dev同系列 | ssr:false + prerenderで全公開ルート静的生成 | https://reactrouter.com/how-to/pre-rendering | SSGは採用済、Routerの具体方式は推奨 |
-| スタイル | CSS Modules / CSS custom properties / CSS | ページ個別表現と共通トークン | https://vite.dev/guide/features.html#css-modules | 推奨 |
+| スタイル | CSS Modules / CSS custom properties / CSS | ページ個別表現と共通トークン | https://vite.dev/guide/features.html#css-modules | 採用済 |
 | 2D演出 | GSAP 3系、ScrollTrigger、@gsap/react | タイムライン、スクロール、useGSAPによるクリーンアップ | https://gsap.com/docs/v3/Plugins/ScrollTrigger/ 、 https://gsap.com/resources/React/ | 推奨 |
 | 3D | Three.js（R3Fのpeer範囲）+ @react-three/fiber 9系 | React19とR3F9の対応が公式に明記。WebGLを基本としWebGPU必須にしない | https://r3f.docs.pmnd.rs/getting-started/installation | 推奨 |
 | 3D補助 | dreiは具体的な必要性が確認された場合のみ | 不要な依存削減 | 採用時公式確認 | 保留 |
@@ -87,6 +87,6 @@ CSS Modulesは表現力でTailwindより優れているという意味ではな�
 ## 7. 決定・未決事項・03ゲート
 
 - 採用済み：Vite/React/TSの新規構築、DB/認証なし、コード直接更新、日本語のみ、メール/SNSリンクのみ、全22件を初期公開。
-- 追加承認済み：DEC-018のSSG方式、DEC-020の既存Vercel継続（2026-12-16本人回答）。
-- 承認待ち：DEC-019（CSS Modules/GSAP/R3Fと依存最小化）、React Router Framework Modeの具体方式、npm・Node版候補、テスト方式。スタイリングの理由を説明して確認する。
-- 最終版数・実互換性・性能計測・費用は未検証。既存公開URL、Vercel契約プラン、静的ビルド設定、用途適合性は未確認。03の技術前提承認後に04へ進む。具体的なURL構造、ディレクトリ、責務境界、公開ルート生成と404契約は04で設計する。07の基本文書承認、10の正式配置、11の実装開始は別ゲート。
+- 追加承認済み：DEC-018のSSG方式、DEC-019のCSS Modules＋CSS変数、DEC-020の既存Vercel継続（2026-12-16本人回答）。
+- 設計前提の推奨案（未検証）：DEC-021のGSAP/R3Fと依存最小化、React Router Framework Mode、npm・Node版候補、テスト方式。実装開始時の互換性・ライセンス・ビルド検証で確定し、重大な変更は再合意する。
+- 最終版数・実互換性・性能計測・費用は未検証。既存公開URL、Vercel契約プラン、静的ビルド設定、用途適合性は未確認。主要技術方針が承認されたため04の草稿を作成する。具体的なURL構造、ディレクトリ、責務境界、公開ルート生成と404契約は [ARCHITECTURE.md](ARCHITECTURE.md) を参照。07の基本文書承認、10の正式配置、11の実装開始は別ゲート。
