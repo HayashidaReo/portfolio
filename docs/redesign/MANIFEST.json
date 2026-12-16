@@ -234,7 +234,7 @@
       "destination": null,
       "baseline": null,
       "status": "draft",
-      "sha256": "80eaaffed9f33eb3352630c5497df8092e460663f5f09d18e21660224a933ee7"
+      "sha256": "104a76f1543857d6699b8fdca1b8a60bdb70f12ebc8f3e5d6dabbce29a166a6d"
     },
     {
       "path": "DOCUMENT-PLAN.md",
@@ -242,7 +242,7 @@
       "destination": null,
       "baseline": null,
       "status": "draft",
-      "sha256": "8862ca36fcad708dbd6434e5120b3c8ed8795b9bf78223e68fec1beaaca8f88f"
+      "sha256": "ea66ca3882c0b3f1dae646ff6c127b41dd032090a792cff889d80a246b890c72"
     },
     {
       "path": "REVIEW.md",
@@ -250,7 +250,7 @@
       "destination": null,
       "baseline": null,
       "status": "draft",
-      "sha256": "51a27973166669b1de5ad3742c681618a196e187ba576290781dcab6852eeb53"
+      "sha256": "f0f58ce90aca9b4e569157c46e4d92fb0a15779ae7f29f9429789e1771c91c52"
     },
     {
       "path": "MANIFEST.json",
@@ -268,7 +268,7 @@
   ],
   "basic_documents_approved": true,
   "basic_approval_revision": "DEC-053",
-  "additional_stage_status": "selection_pending",
+  "additional_stage_status": "completed_no_additional_documents",
   "basic_approval": {
     "documents": [
       {
@@ -400,5 +400,11 @@
     "documents": [],
     "approval_evidence": null
   },
-  "note": "07の22候補版を承認済み。基本文書の本文は承認ハッシュ維持のため変更せず、承認状態はMANIFEST/REVIEW/作業索引が正本。08追加候補は採否待ち。正式配置・実装・削除・公開は未承認。"
+  "note": "07基本文書22件は承認済み・本文固定。08は追加文書なしで完了。09全体レビュー待ち。正式配置・実装・削除・公開は未承認。",
+  "additional_selection": {
+    "date": "2026-12-16",
+    "decision": "追加文書なし。CIの独立文書も省略し、既存ENVIRONMENTS/CODING-RULES/TESTINGに従う。現行CI設定は変更しない。実装時にmiseとV2の標準検証・SSGに適合させる。",
+    "approval_evidence": "本人がCIのみを候補にした後、現行CIの存在とVercel連携ステータスの確認を受け、CIドキュメントも不要との意向を示した。",
+    "documents": []
+  }
 }

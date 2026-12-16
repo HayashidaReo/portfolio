@@ -43,3 +43,6 @@
 | ルール改善・判断履歴独立文書 | 継続改善 | DECISION-REGISTER/DOCUMENTATIONを正本にする | 不要 |
 
 既存設定確認：.github/workflows/ci.yml（Node20.x、setup-node、npm ci、lint/test/build、dist artifact、main/develop向け）、package.json（旧scripts）、eslint.config.js、vercel.json（全URLをindex.htmlにrewrite）。すべて現行サイトの設定であり、V2へ無条件に継承しない。現時点で追加文書の生成は未開始。採用後に各文書の依存・詳細を確定する。基本設計を変える判断は07の再承認を要する。
+
+## 08 最終採否（2026-12-16）
+本人の意向により追加文書は0件とする。CI.md、DEPLOYMENT.md、IMPLEMENTATION-PLAN.md等はすべて省略。上の追加候補表は検討履歴であり採用ではない。CIは既存ENVIRONMENTS/CODING-RULES/TESTINGで管理し、現行 .github/workflows/ci.yml は変更せず、V2実装時にmise・標準検証・SSG出力へ適合させる。Vercelの公開設定・旧URL移行等はARCHITECTURE/ENVIRONMENTS/TESTINGに従い確認。実装計画は11の作業開始時に必要に応じ作成する。07承認済み基本文書22件は変更しない。08完了、09へ進む。
