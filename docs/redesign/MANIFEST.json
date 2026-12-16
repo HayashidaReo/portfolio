@@ -1,0 +1,285 @@
+{
+  "schema_version": 3,
+  "session_id": "portfolio-v2-2026-12-16",
+  "workspace_relative_path": "docs/redesign",
+  "project_root_confirmed": true,
+  "decision_revision": "DEC-053",
+  "candidate_commit": "743559587f031880a45a284af69a3cd6854a25d8",
+  "owned_files": [
+    {
+      "path": "REQUIREMENTS.md",
+      "kind": "basic_draft",
+      "destination": "docs/REQUIREMENTS.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "ffabeb8390708f5cfa3fbb8b766173a38fd8b4ed19f88f9fe29e0573413e3479"
+    },
+    {
+      "path": "CONTENT-MASTER.md",
+      "kind": "basic_draft",
+      "destination": "docs/CONTENT-MASTER.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "7951221ebd439b977246d12c0b037e1bc487e699ab5aee07d28a25250dcf5872"
+    },
+    {
+      "path": "TECH-STACK.md",
+      "kind": "basic_draft",
+      "destination": "docs/TECH-STACK.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "69ac09d38e04dd9082b87a28a9b831dcba9b9dde0ba0f009e9704305ce348b33"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "kind": "basic_draft",
+      "destination": "docs/ARCHITECTURE.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "5d29aecb0b228c2618b7de22fb4e553d6ecc2c0d6e006c0c82acebcc317ec58c"
+    },
+    {
+      "path": "DESIGN-CONCEPT.md",
+      "kind": "basic_draft",
+      "destination": "docs/DESIGN-CONCEPT.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "a0dbd0e5644ba9f0c4fe135ba41f0393795f2128f5e9fc554d6b0bcd57c53dbc"
+    },
+    {
+      "path": "DESIGN-SYSTEM.md",
+      "kind": "basic_draft",
+      "destination": "docs/DESIGN-SYSTEM.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "b2188ffa10e8262a185008ba1fe4c727eb38083d1d6dfd1cb174e005b09f75bc"
+    },
+    {
+      "path": "INTERACTION-DESIGN.md",
+      "kind": "basic_draft",
+      "destination": "docs/INTERACTION-DESIGN.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "8b3cf99e7c0129b709b122b41c439781182bd8a98a8167ebccd0af99280d7e36"
+    },
+    {
+      "path": "features/HOME.md",
+      "kind": "basic_draft",
+      "destination": "docs/features/HOME.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "39aef7f05e69ece2703e725d53393d68793f25ee32c3e9c1442d67380a5c64b7"
+    },
+    {
+      "path": "features/PROFESSIONAL.md",
+      "kind": "basic_draft",
+      "destination": "docs/features/PROFESSIONAL.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "19d4ef670f07223d3d34aefaa35102a7e60a5a8e7808c9bb1ef9fff1a202f010"
+    },
+    {
+      "path": "features/PROJECTS.md",
+      "kind": "basic_draft",
+      "destination": "docs/features/PROJECTS.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "e40a53c9532b0dc7a88d75db2224609d2f5ec0e3e1fbc65d5abe323029c93385"
+    },
+    {
+      "path": "features/ACTIVITIES.md",
+      "kind": "basic_draft",
+      "destination": "docs/features/ACTIVITIES.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "fcf477ebae271e6b67f5fe32ad90e1d600a272fc2f639afda85e2f4e19a6dc84"
+    },
+    {
+      "path": "features/ABOUT.md",
+      "kind": "basic_draft",
+      "destination": "docs/features/ABOUT.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "2ff14c6a31d3535decbee4453f514b10568a199988f805904876500df445b516"
+    },
+    {
+      "path": "features/CONTACT.md",
+      "kind": "basic_draft",
+      "destination": "docs/features/CONTACT.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "9a6bd4adf468b77b09fde2c1d5c58f13ef1b749023fbbeafeee34471f3089295"
+    },
+    {
+      "path": "ENVIRONMENTS.md",
+      "kind": "basic_draft",
+      "destination": "docs/ENVIRONMENTS.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "c57981b736630876afbfe249212d2779902ac8eb11f9b2b38461b1d4263347a0"
+    },
+    {
+      "path": "CODING-RULES.md",
+      "kind": "basic_draft",
+      "destination": "docs/CODING-RULES.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "67e1622610ab1b6760498509e1b57c7127ac30a1427001d764919c2bf5cc7f92"
+    },
+    {
+      "path": "DOCUMENTATION.md",
+      "kind": "basic_draft",
+      "destination": "docs/DOCUMENTATION.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "773ce071fa7f54102b63e4536e141f61c8067d64d2e409b25a61848c96f8ff46"
+    },
+    {
+      "path": "TESTING.md",
+      "kind": "basic_draft",
+      "destination": "docs/TESTING.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "4b99a2d7aadf59b5be6a20446af0a468876e2f4284874049304adbcc5af08925"
+    },
+    {
+      "path": "DECISION-REGISTER.md",
+      "kind": "basic_draft",
+      "destination": "docs/DECISION-REGISTER.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "c07c84d86b732efd36c34b6f021772565256b4ad6e9ffee3da3ff33a492dce16"
+    },
+    {
+      "path": "drafts/README.md",
+      "kind": "basic_draft",
+      "destination": "README.md",
+      "baseline": {
+        "sha256": "14ffef8775bd4f6bf1760ebd44e5d52fca698b1a2b51e0c9cd4c3824487ba3ae",
+        "at_commit": "743559587f031880a45a284af69a3cd6854a25d8"
+      },
+      "status": "review_candidate",
+      "sha256": "8151378b0593414e427c41a540eb2f93e34fa590760180bc7dbddffb5d9f22d5"
+    },
+    {
+      "path": "drafts/docs/README.md",
+      "kind": "basic_draft",
+      "destination": "docs/README.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "e31ee4ef9a3ca6a51057d174977ab0043f8dfb7ab0fc00870bdc795654bfb912"
+    },
+    {
+      "path": "drafts/AGENTS.md",
+      "kind": "basic_draft",
+      "destination": "AGENTS.md",
+      "baseline": {
+        "status": "absent_at_candidate_commit"
+      },
+      "status": "review_candidate",
+      "sha256": "b5b93e2dcfe71ad76f267a01a54c876da81dbdaa717df239fe42dc0f78ec4220"
+    },
+    {
+      "path": "drafts/CLAUDE.md",
+      "kind": "basic_draft",
+      "destination": "CLAUDE.md",
+      "baseline": {
+        "sha256": "7c29b96f882509442db775d0f72a3cf0933f55ec98a979118d81b1988cf03106",
+        "at_commit": "743559587f031880a45a284af69a3cd6854a25d8"
+      },
+      "status": "review_candidate",
+      "sha256": "29492b3653938da8730e0cd717aba6026a1b02e7f115c41532b18cced2fad094"
+    },
+    {
+      "path": "README.md",
+      "kind": "metadata",
+      "destination": null,
+      "baseline": null,
+      "status": "draft",
+      "sha256": "9561aaab688bb1e405cbc5dd35ba92d804c8ec117e27a62f0915b69e1a2ffd12"
+    },
+    {
+      "path": "DOCUMENT-PLAN.md",
+      "kind": "metadata",
+      "destination": null,
+      "baseline": null,
+      "status": "draft",
+      "sha256": "a1b713bca3f0f6f652fc94a0be6b7f1a6bacb1cc77db6895c7cfaa8a6dbde749"
+    },
+    {
+      "path": "REVIEW.md",
+      "kind": "metadata",
+      "destination": null,
+      "baseline": null,
+      "status": "draft",
+      "sha256": "0f5e4fbd5ac6da3639b900e52c7829052c37b8c1b8fcce2d79411b5882f1ad1d"
+    },
+    {
+      "path": "MANIFEST.json",
+      "kind": "metadata",
+      "destination": null,
+      "baseline": null,
+      "status": "draft",
+      "sha256": null
+    }
+  ],
+  "owned_directories": [
+    "features",
+    "drafts",
+    "drafts/docs"
+  ],
+  "basic_documents_approved": false,
+  "basic_approval_revision": null,
+  "additional_stage_status": "not_started",
+  "basic_approval": {
+    "documents": [],
+    "decision_revision": null,
+    "approval_evidence": null
+  },
+  "placement_approved": false,
+  "placement_verified": false,
+  "cleanup_approved": false,
+  "placement_approval": {
+    "documents": [],
+    "approval_evidence": null
+  },
+  "note": "22 candidate SHA-256 hashes from UTF-8 GitHub file contents at candidate_commit. Formal placement and cleanup not authorized. Basic approval requires explicit acceptance of this candidate revision."
+}
