@@ -48,7 +48,7 @@ CSS Modulesは表現力でTailwindより優れているという意味ではな�
 | 言語 | TypeScript 6系候補（互換性不足なら対応安定版） | strict型検査、TSX | https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html | TS採用済、版未確定 |
 | ルート/SSG | React Router Framework Mode（8系候補、互換性により7系も比較）、@react-router/dev同系列 | ssr:false + prerenderで全公開ルート静的生成 | https://reactrouter.com/how-to/pre-rendering | SSGは採用済、Routerの具体方式は推奨 |
 | スタイル | CSS Modules / CSS custom properties / CSS | ページ個別表現と共通トークン | https://vite.dev/guide/features.html#css-modules | 採用済 |
-| 2D演出 | GSAP 3系、ScrollTrigger、@gsap/react | タイムライン、スクロール、useGSAPによるクリーンアップ | https://gsap.com/docs/v3/Plugins/ScrollTrigger/ 、 https://gsap.com/resources/React/ | 推奨 |
+| 2D演出 | GSAP 3系、@gsap/react。ScrollTriggerは必要時のみ | 短いDOM演出、useGSAPによるクリーンアップ。スクロール同期は原則不要 | https://gsap.com/docs/v3/Plugins/ScrollTrigger/ 、 https://gsap.com/resources/React/ | 推奨 |
 | 3D | Three.js（R3Fのpeer範囲）+ @react-three/fiber 9系 | React19とR3F9の対応が公式に明記。WebGLを基本としWebGPU必須にしない | https://r3f.docs.pmnd.rs/getting-started/installation | 推奨 |
 | 3D補助 | dreiは具体的な必要性が確認された場合のみ | 不要な依存削減 | 採用時公式確認 | 保留 |
 | 状態管理 | React hooks / props。必要最小限のcontext | 閲覧中心、グローバル状態がほぼ不要 | https://react.dev/reference/react | 推奨 |
@@ -64,7 +64,7 @@ CSS Modulesは表現力でTailwindより優れているという意味ではな�
 - 各詳細は個別ルートモジュール/TSXとページ固有CSS。共通化はレイアウト、トークン、繰返しの一覧メタ情報など必要範囲に限定。CMSスキーマやMarkdownレンダラは導入しない。
 - 全公開ルートをビルド時に列挙してプリレンダーする。動的slugを採る場合も対象を明示。ビルド成果物のHTMLを直接検査し、JSなしでも本文と基本リンクが読めることを確認。静的出力先は採用Router版に従う（現行ドキュメントではbuild/client）。存在しないURLはホスト側で実際の404応答にし、SPA catch-allで200にしない。末尾スラッシュやデータファイルの配信・直リンクを実環境で検証する。
 - window/document、WebGL、時刻や乱数を使う処理はクライアント側に隔離し、プリレンダーとhydrationで不一致を起こさない。3Dは遅延ロードし、最初にHTML見出しと静的なSVG/CSS代替を表示。主要情報はCanvas内に閉じ込めない。
-- DOMの複雑な演出はGSAP、軽いhover/focusはCSS、3D描画はR3Fに分担する。同じプロパティを複数のアニメーション系で競合させない。スクロールはネイティブを基本にし、全体の強制横スクロールや操作待機を避ける。ページ遷移はルート遷移とCSS/GSAP、必要ならView Transition APIを段階的に検討。Motionは初期必須でない。
+- DOMの複雑な演出はGSAP、軽いhover/focusはCSS、3D描画はR3Fに分担する。同じプロパティを複数のアニメーション系で競合させない。スクロールはネイティブとし、スクロールジャック、強制横スクロール、スクロール連動3D移動、pin/scrubによる閲覧遅延、操作待機を採用しない。ScrollTriggerは必須依存ではなく、軽い表示演出が必要ならIntersectionObserver/CSSを含めて05-3で比較する。ページ遷移はルート遷移とCSS/GSAP、必要ならView Transition APIを段階的に検討。Motionは初期必須でない。
 - reduced motion、タッチ端末、WebGL未対応/喪失、描画失敗、低性能端末の代替動作を実装する。フォーカス・読み上げ・スクロール復元、バックグラウンド時の描画停止、アンマウント時のタイムライン/イベント/GPU資源破棄を設計する。
 - 画像は自前の公開許可済み素材を最適化して配信。AVIF/WebP等と適切な代替・サイズ指定。ファーストビューのLCP対象は不用意に遅延させず、3Dや下部画像は後からロード。フォントも権利確認し必要なウェイトに絞る。外部埋込・分析サービス・動画配信は初期導入しない。
 - 性能目標案：モバイルを含む計測条件を定め、LCP 2.5秒以下、INP 200ms以下、CLS 0.1以下を目標とする（実測の保証ではない。公開後のフィールド計測と開発時のラボ計測を区別）。初期JS/画像/3D資産の容量予算は05/06で決める。3D品質は目標を満たす範囲で調整する。
