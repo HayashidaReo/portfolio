@@ -1,14 +1,14 @@
 # 技術選定 — Portfolio V2
 
-状態：03レビュー用草稿（推奨構成、未承認）。2026-12-16。
-依存：[REQUIREMENTS.md](REQUIREMENTS.md) REQ-001〜011、[DECISION-REGISTER.md](DECISION-REGISTER.md) DEC-001〜017。
+状態：03レビュー用草稿（SSG・Vercel継続は本人承認済み、残りは未承認）。2026-12-16。
+依存：[REQUIREMENTS.md](REQUIREMENTS.md) REQ-001〜011、[DECISION-REGISTER.md](DECISION-REGISTER.md) DEC-001〜020（承認状態は決定記録に従う）。
 正式配置予定：docs/TECH-STACK.md。実装・パッケージインストール・契約・性能検証は行っていない。
 
 ## 1. 判断の前提
 
 個人運用の公開ポートフォリオ。閲覧者はログイン不要、日本語のみ、連絡はメール/SNSリンクのみ、初期公開は全22件の掲載完成後。本文と実績はGit管理のTSX/TSで更新。DB、認証、API、CMS、問い合わせフォームは不要。Vite + React + TypeScriptの新規構築は確定済み。個別ページの自由度、3D・動き、SEO・SNS共有、PC・スマホでの操作性を両立する。
 
-本人はReact/TypeScript等の経験あり。開発者は原則本人とAI支援。OS・CIの詳細は06/08。予算・期限・現行公開先・ドメインの契約状況は未確認。対象ブラウザは現行Chrome/Edge/Firefox/Safari、iOS Safari、Android Chromeを提案（対応下限は06で決める）。WebGLは必須機能にしない。
+本人はReact/TypeScript等の経験あり。開発者は原則本人とAI支援。OS・CIの詳細は06/08。ホスティングは既存Vercelを継続。予算・期限・公開URL・Vercel契約プラン・ドメインの契約状況は未確認。対象ブラウザは現行Chrome/Edge/Firefox/Safari、iOS Safari、Android Chromeを提案（対応下限は06で決める）。WebGLは必須機能にしない。
 
 ## 2. 比較
 | 候補 | 利点 | 欠点・リスク | 費用・運用負担 | 採否 |
@@ -26,11 +26,15 @@
 | Three.jsを直接操作 | 描画を細かく制御 | Reactとのライフサイクルの手動管理 | 中〜高 | R3Fで困る場合のみ |
 | React Three Fiber + Three.js | React内で3Dの責務を隔離しやすい | GPU/CPU負荷、端末差、SSR非対応部分の分離 | 中 | 3D演出に採用推奨 |
 | 3Dを全ページに常駐 | インパクト | GPU負荷、読み込み、操作性悪化 | 高 | 見送り。必要ページ限定 |
-| Cloudflare Workers Static Assets（実行スクリプトなし） | CDN静的配信、独自ドメイン候補、静的リクエスト無料 | 契約条件、ビルド・404/URL/ドメイン設定を確認 | 低 | 新規配置の第一候補、未承認 |
-| Cloudflare Pages | 静的ホスト、Git連携、静的リクエスト無料 | 現行の推奨移行方針・上限を確認 | 低 | 代替候補 |
-| Vercel | Git連携とプレビュー、静的成果物配置 | Hobbyは個人・非商用限定。仕事依頼を扱うため無料利用の適否要確認 | プラン依存 | 既存契約・条件次第 |
+| Cloudflare Workers Static Assets（実行スクリプトなし） | CDN静的配信、独自ドメイン候補、静的リクエスト無料 | 契約条件、ビルド・404/URL/ドメイン設定を確認 | 低 | 今回は見送り（移行しない） |
+| Cloudflare Pages | 静的ホスト、Git連携、静的リクエスト無料 | 現行の推奨移行方針・上限を確認 | 低 | 今回は見送り |
+| Vercel | Git連携とプレビュー、静的成果物配置 | Hobbyは個人・非商用限定。仕事依頼を扱うため無料利用の適否要確認 | プラン依存 | 採用済（既存継続）・プラン適合性確認 |
 | GitHub Pages | Git管理と静的ホストが一体 | 商用取引中心のサイトへの制限、ベースパス/404の検証 | 低 | 代替候補、条件確認 |
-| 現在のホストを継続 | 移行・DNS変更が少ない | 現在の契約・仕様未確認 | 未確認 | 静的出力・OGP・404・費用条件が満たせば優先可 |
+| 既存Vercelプロジェクトを継続 | 移行・DNS変更が少ない | 現在の契約・仕様未確認 | 未確認 | 採用済。公開時の静的出力・OGP・404・費用条件を確認 |
+
+### スタイリング比較の補足（承認待ち）
+
+CSS Modulesは表現力でTailwindより優れているという意味ではない。両方式とも複雑なレイアウトやアニメーションを実現できる。今回の個別TSXページに対応する専用.module.cssを配置し、ページ固有の疑似要素、グラデーション、レスポンシブ、@keyframes等をまとまったCSSとして管理しやすい点を優先する。名前付きクラスの局所化によって個別ページのスタイル衝突を抑える。共通色・フォント・余白はCSS変数、共通UIは必要最小限のコンポーネントで管理する。CSS ModulesはVite標準サポートでスタイリング用ライブラリの追加が不要。ただし共通CSS・命名・重複の管理は必要。Tailwindは定型UIを短時間で組む場合に強く、独自CSSの併用も可能。本人の既存習熟度を優先するならTailwindも合理的。GSAPの対象はrefまたは局所スコープで指定し、どちらのCSS方式にも依存させない。CSS Modules採用は本人の承認待ちであり、必要に応じて比較を再検討する。
 
 ## 3. 推奨構成と版の扱い
 
@@ -42,7 +46,7 @@
 | ビルド | Vite 8系を候補、Routerのpeer範囲に合わせる | Vite採用確定、標準的ビルド | https://vite.dev/guide/ 、 https://v8.vite.dev/guide/ | Vite採用済、版未確定 |
 | UI | React / react-dom 19系、同じ版 | TSX、個別ページ、R3Fとの整合 | https://react.dev/versions | React採用済、版未確定 |
 | 言語 | TypeScript 6系候補（互換性不足なら対応安定版） | strict型検査、TSX | https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html | TS採用済、版未確定 |
-| ルート/SSG | React Router Framework Mode（8系候補、互換性により7系も比較）、@react-router/dev同系列 | ssr:false + prerenderで全公開ルート静的生成 | https://reactrouter.com/how-to/pre-rendering | 推奨 |
+| ルート/SSG | React Router Framework Mode（8系候補、互換性により7系も比較）、@react-router/dev同系列 | ssr:false + prerenderで全公開ルート静的生成 | https://reactrouter.com/how-to/pre-rendering | SSGは採用済、Routerの具体方式は推奨 |
 | スタイル | CSS Modules / CSS custom properties / CSS | ページ個別表現と共通トークン | https://vite.dev/guide/features.html#css-modules | 推奨 |
 | 2D演出 | GSAP 3系、ScrollTrigger、@gsap/react | タイムライン、スクロール、useGSAPによるクリーンアップ | https://gsap.com/docs/v3/Plugins/ScrollTrigger/ 、 https://gsap.com/resources/React/ | 推奨 |
 | 3D | Three.js（R3Fのpeer範囲）+ @react-three/fiber 9系 | React19とR3F9の対応が公式に明記。WebGLを基本としWebGPU必須にしない | https://r3f.docs.pmnd.rs/getting-started/installation | 推奨 |
@@ -53,7 +57,7 @@
 | SEO | ルートごとの静的HTML、title/description/OGP、canonical、sitemap、robots、404 | JS非実行のクローラと共有時にもページ固有情報を渡す | https://reactrouter.com/how-to/pre-rendering | 推奨 |
 | テスト | Vitest（5系候補）、Playwright（安定版） | データ/ルートのユニット検査、複数ブラウザE2E | https://vitest.dev/guide/ 、 https://playwright.dev/docs/browsers | 推奨、版未確定 |
 | 静的検査 | TypeScript、ESLint、必要ならPrettier | 型・構文・品質確認。実行入口と版は06 | 採用時公式確認 | 推奨 |
-| 配置 | 静的ホスト（第一候補Cloudflare Workers Static Assets） | 常時稼働サーバー不要、移行可能 | https://developers.cloudflare.com/workers/static-assets/ | 推奨、未確定 |
+| 配置 | Vercel（現行継続・静的出力） | 既存の環境を維持、常時稼働サーバー不要 | https://vercel.com/docs/builds/configure-a-build | 採用済、プラン/設定確認待ち |
 
 ## 4. 技術構成の契約案（04への引継ぎ）
 
@@ -67,9 +71,9 @@
 
 ## 5. 費用・運用・ライセンス・セキュリティ
 
-静的配信のためDB/認証/メール送信APIの課金は発生する構成にしない。Cloudflareの公式資料では静的アセットのリクエストは無料・無制限と説明されるが、ビルド・ファイル数/サイズ上限・アカウント利用条件・ドメイン費用等は別。Workers実行スクリプトや有料サービスを追加しない。実際の契約・上限は採用前確認。
+静的配信のためDB/認証/メール送信APIの課金は発生する構成にしない。Vercelを継続し、静的ビルド成果物のみの配信を原則とする。出力ディレクトリ、URL/404、プレビューと本番ブランチ、必要な設定を04/06/08で検討する。既存の本番設定、契約、DNS、公開先は今回変更しない。Hobbyは個人・非商用用途限定であるため、仕事の依頼にもつなげるサイトの用途に現行プランが適合するかを公開前に確認する。利用条件に適合するプランを本人と確認し、勝手にアップグレードしない。
 - Cloudflare: https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/ 、 https://developers.cloudflare.com/pages/functions/pricing/ 、 https://developers.cloudflare.com/pages/platform/limits/
-- Vercel: https://vercel.com/docs/plans/hobby 、 https://vercel.com/legal/terms （Hobbyは非商用・個人利用限定。今回の用途に適合するか未確定）
+- Vercel: https://vercel.com/docs/plans/hobby 、 https://vercel.com/docs/limits/fair-use-guidelines 、 https://vercel.com/legal/terms （Hobbyの利用条件を2026-12-16に再確認。今回の具体用途に適合するか未確定）、 https://vercel.com/docs/builds/configure-a-build （出力ディレクトリ設定）
 - GitHub Pages: https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features （オンライン事業/取引中心サイト等の制限）
 - GSAP: https://gsap.com/standard-license/ （現行Standard No Charge Licenseは商用サイト利用可、競合するビジュアルアニメーションビルダー等の制限あり。MITと同一視しない。配布・通知保持条件も確認）
 - 全依存のライセンス・著作権表示、脆弱性、peer依存を正式採用時に検証。素材、フォント、ロゴ、画像も同様。無料・OSSの一括断定はしない。公開リポジトリに秘密・内部データを置かない。
@@ -83,5 +87,6 @@
 ## 7. 決定・未決事項・03ゲート
 
 - 採用済み：Vite/React/TSの新規構築、DB/認証なし、コード直接更新、日本語のみ、メール/SNSリンクのみ、全22件を初期公開。
-- 承認待ち：DEC-018（静的プリレンダー方式）、DEC-019（CSS Modules/GSAP/R3Fと依存最小化）、DEC-020（ホスト第一候補）。npm・Node版候補とテスト方式も一括でレビュー。
-- 最終版数・実互換性・性能計測・費用は未検証。既存公開URLと現行ホストを維持するかは本人確認。03の技術前提承認後に04へ進む。具体的なURL構造、ディレクトリ、責務境界、公開ルート生成と404契約は04で設計する。07の基本文書承認、10の正式配置、11の実装開始は別ゲート。
+- 追加承認済み：DEC-018のSSG方式、DEC-020の既存Vercel継続（2026-12-16本人回答）。
+- 承認待ち：DEC-019（CSS Modules/GSAP/R3Fと依存最小化）、React Router Framework Modeの具体方式、npm・Node版候補、テスト方式。スタイリングの理由を説明して確認する。
+- 最終版数・実互換性・性能計測・費用は未検証。既存公開URL、Vercel契約プラン、静的ビルド設定、用途適合性は未確認。03の技術前提承認後に04へ進む。具体的なURL構造、ディレクトリ、責務境界、公開ルート生成と404契約は04で設計する。07の基本文書承認、10の正式配置、11の実装開始は別ゲート。
