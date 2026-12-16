@@ -37,13 +37,16 @@ flowchart TD
 
 ## 2. URLと公開対象（提案）
 
-小文字の英語kebab-case、安定したslug。階層は原則カテゴリ/詳細まで。日本語見出しは画面に表示し、URLは英語で統一する。各一覧から該当詳細へ、詳細からカテゴリとHomeへ遷移できる。
+小文字の英語kebab-case、安定したslug。階層は原則カテゴリ/詳細まで。Amerciは本人承認済みの例外としてカテゴリ/親詳細/子詳細を許容する（DEC-042）。日本語見出しは画面に表示し、URLは英語で統一する。各一覧から該当詳細へ、詳細からカテゴリとHomeへ遷移できる。
 
 | URL | ページ | 掲載 |
 |---|---|---|
 | / | Home | 名前・人物像・3軸・代表実績・About/Contact導線 |
 | /professional | 実務・インターン一覧 | 7件。代表3件優先 |
-| /professional/amerci | Amerci | 3つの開発を区別した代表詳細 |
+| /professional/amerci | Amerci | 親詳細・3開発への導線 |
+| /professional/amerci/excel-system | 既存Excelシステム改善 | 専用子詳細（slug候補） |
+| /professional/amerci/flutter-system | Flutterリプレイス | 専用子詳細（slug候補） |
+| /professional/amerci/mobile-app | Amerci公式アプリ | 専用子詳細（slug候補） |
 | /professional/magma-hire | MAGMA HIRE | 代表詳細 |
 | /professional/nikken-next | NIKKEN NEXT | 代表詳細 |
 | /professional/teamlab | チームラボ | インターン詳細候補 |
@@ -58,7 +61,7 @@ flowchart TD
 | /about | 自己紹介 | 生い立ち、価値観、趣味 |
 | /contact | お問い合わせ | 公開許可済みメール・SNSリンク |
 
-初期案は公開HTML最大16ルート（インターン4件をすべて独立ページにした場合。404は別）。インターン4件については05で内容量を確認し、簡易掲載でもよい。Amerciの3実績は親ページで別セクションとし、詳細分割が有益なら05で子ルートを追加する。StudyNote、フリマネ、イカすメモ、Link App、ゴージャスな国名クイズ、数字当てゲーム、ジャストストップ！、V2ポートフォリオは一覧に簡易掲載。活動一覧のサッカーコーチ・MAGMA RESORTは中規模紹介、学童・塾講師は簡易紹介。必要な場合のみ専用ルートを05で追加する。全22件の掲載は22個の専用ページを意味しない。詳細のない項目はカードを無意味なリンクにしない。存在しないルートは404。
+現時点の案は公開HTML15〜19ルート（Amerci子詳細3件を含み、インターン4件をすべて一覧内紹介とする場合15、すべて独立ページとする場合19。その他の追加詳細・404は別）。インターン4件については05で内容量を確認し、簡易掲載でもよい。Amerciは親ページ＋3子詳細の4ページ構成を採用済み。StudyNote、フリマネ、イカすメモ、Link App、ゴージャスな国名クイズ、数字当てゲーム、ジャストストップ！、V2ポートフォリオは一覧に簡易掲載。活動一覧のサッカーコーチ・MAGMA RESORTは中規模紹介、学童・塾講師は簡易紹介。必要な場合のみ専用ルートを05で追加する。全22件の掲載は22個の専用ページを意味しない。詳細のない項目はカードを無意味なリンクにしない。存在しないルートは404。
 
 旧URLは現時点では未調査。新規設計に依存させず、公開移行時に外部公開済みのURLだけを調査し、必要に応じて恒久リダイレクトを個別定義する。既存リンク・ドメインを破壊しないことを優先。旧名称は新規ページの見出しに使用しない。
 
@@ -75,6 +78,9 @@ React Router Framework Modeの appDirectory を app とする構成を想定。�
 │   │   ├── home.tsx
 │   │   ├── professional.tsx
 │   │   ├── professional.amerci.tsx
+│   │   ├── professional.amerci.excel-system.tsx
+│   │   ├── professional.amerci.flutter-system.tsx
+│   │   ├── professional.amerci.mobile-app.tsx
 │   │   ├── projects.tsx
 │   │   ├── activities.tsx
 │   │   ├── about.tsx
@@ -90,7 +96,10 @@ React Router Framework Modeの appDirectory を app とする構成を想定。�
 │   │   │   ├── ProfessionalPage.module.css
 │   │   │   └── amerci/
 │   │   │       ├── AmerciPage.tsx
-│   │   │       └── AmerciPage.module.css
+│   │   │       ├── AmerciPage.module.css
+│   │   │       ├── excel-system/       # 独立したTSX/CSS Modules
+│   │   │       ├── flutter-system/     # 独立したTSX/CSS Modules
+│   │   │       └── mobile-app/         # 独立したTSX/CSS Modules
 │   │   ├── projects/
 │   │   │   └── studynote2/
 │   │   ├── activities/
@@ -193,4 +202,4 @@ HTML/CSSでコンテンツとナビゲーションを先に成立させ、演出
 
 新規実績は一覧メタ情報、必要なら専用TSX/CSS/ルート/SEO/素材を追加。公開前に件数・表示順・ルート・プリレンダー・sitemapを検証。本文の表現・レイアウト変更は原則当該ページのファイルに限定。既存の共通部品へ強制的に合わせない。
 
-04の基本構成・責務・最小共通化・ルーティング原則は採用済み。個別URL、代表詳細/簡易掲載の境界、個別部品の分割は05で精査する。07/09の設計レビューで本書も再確認し、必要な変更を決定記録に残す。インターンの詳細粒度、Amerciの子ページ分割、代表順、具体的ページ構成は05で決める。現行URL、Vercel設定、プラン、公開連絡先、画像許可、ライブラリ版と実互換性は未確認。正式配置・既存コード置換・実装・デプロイは未実施。05はデザインコンセプト、デザインシステム、インタラクション、ページ別設計を順に作成する。
+04の基本構成・責務・最小共通化・ルーティング原則は採用済み。個別URL、代表詳細/簡易掲載の境界、個別部品の分割は05で精査する。07/09の設計レビューで本書も再確認し、必要な変更を決定記録に残す。Amerciの子ページ分割は採用済み（DEC-042）。インターンの詳細粒度、代表順、具体的ページ構成は05で決める。現行URL、Vercel設定、プラン、公開連絡先、画像許可、ライブラリ版と実互換性は未確認。正式配置・既存コード置換・実装・デプロイは未実施。05はデザインコンセプト、デザインシステム、インタラクション、ページ別設計を順に作成する。
