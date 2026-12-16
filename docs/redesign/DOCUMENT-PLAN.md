@@ -49,3 +49,33 @@
 
 ## 09 レビュー結果
 正式文書22件・追加0件を維持。レビュー指摘はREVIEW.mdのR09-01〜07。正式配置に先立ち修正案を確認し、承認済み本文の必要差分を反映・再承認する。README/AGENTS/CLAUDE/docs索引は採用文書のみを参照し、現行README/CLAUDEの置換は10の別承認。新たな独立CI/運用/実装計画は作らない。
+
+## 10 正式配置案（改訂 DEC-055、承認待ち）
+既存基準のREADME.mdとCLAUDE.mdが07候補時点から変化していないことをGit blob SHAで確認。ほか20パスは不存在。正式配置先は全て通常ファイルの候補であり、既存のコード、CI、設定は維持。
+
+| 操作 | 正式パス | 内容 |
+|---|---|---|
+| 新規 | docs/REQUIREMENTS.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 新規 | docs/CONTENT-MASTER.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 新規 | docs/TECH-STACK.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 新規 | docs/ARCHITECTURE.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 新規 | docs/DESIGN-CONCEPT.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 新規 | docs/DESIGN-SYSTEM.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 新規 | docs/INTERACTION-DESIGN.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 新規 | docs/features/HOME.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 新規 | docs/features/PROFESSIONAL.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 新規 | docs/features/PROJECTS.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 新規 | docs/features/ACTIVITIES.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 新規 | docs/features/ABOUT.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 新規 | docs/features/CONTACT.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 新規 | docs/ENVIRONMENTS.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 新規 | docs/CODING-RULES.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 新規 | docs/DOCUMENTATION.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 新規 | docs/TESTING.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 新規 | docs/DECISION-REGISTER.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 置換 | README.md | 旧版URLを残し、旧Atomic/Tailwind/フォーム/Markdown方式からV2概要・mise・索引へ変更 |
+| 新規 | docs/README.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 新規 | AGENTS.md | 09改訂候補を配置（SHA-256はMANIFEST） |
+| 置換 | CLAUDE.md | 日本語応答を維持し、旧規約全読込・定型発言からAGENTS参照へ変更 |
+
+維持：CODING_RULES.md、FUNCTIONAL_DESIGN.md等の既存文書（旧版扱い）、既存ソース・package.json・CI・vercel.json・本番設定、docs/redesign/のGit追跡記録。削除0件。既存2文書の変更前内容はGit履歴に残る。配置後は全22件を読み戻し・ハッシュ/リンク検証する。別途明示承認後にだけ配置。実装開始は別承認。

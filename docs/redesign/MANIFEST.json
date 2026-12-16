@@ -3,8 +3,8 @@
   "session_id": "portfolio-v2-2026-12-16",
   "workspace_relative_path": "docs/redesign",
   "project_root_confirmed": true,
-  "decision_revision": "DEC-053",
-  "candidate_commit": "743559587f031880a45a284af69a3cd6854a25d8",
+  "decision_revision": "DEC-055",
+  "candidate_commit": "254deca78b32bb67c3f1d48f196c32ffb95d30e4",
   "owned_files": [
     {
       "path": "REQUIREMENTS.md",
@@ -13,8 +13,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "ffabeb8390708f5cfa3fbb8b766173a38fd8b4ed19f88f9fe29e0573413e3479"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "d7321b373cfdc889e96c23def59057a9917ec042d8c1840469c4a3ac7ed4e73d",
+      "previous_approved_sha256": "ffabeb8390708f5cfa3fbb8b766173a38fd8b4ed19f88f9fe29e0573413e3479"
     },
     {
       "path": "CONTENT-MASTER.md",
@@ -23,8 +24,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "7951221ebd439b977246d12c0b037e1bc487e699ab5aee07d28a25250dcf5872"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "0379173abd77dadf2a82b2eebe0c90a7badba448c7ead918e05deca96608640e",
+      "previous_approved_sha256": "7951221ebd439b977246d12c0b037e1bc487e699ab5aee07d28a25250dcf5872"
     },
     {
       "path": "TECH-STACK.md",
@@ -33,8 +35,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "69ac09d38e04dd9082b87a28a9b831dcba9b9dde0ba0f009e9704305ce348b33"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "ae4501679f1e5de8d3a02c8c466ae0e3d97fc77a5031b5aa74ed8f70c1ae88c9",
+      "previous_approved_sha256": "69ac09d38e04dd9082b87a28a9b831dcba9b9dde0ba0f009e9704305ce348b33"
     },
     {
       "path": "ARCHITECTURE.md",
@@ -43,8 +46,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "5d29aecb0b228c2618b7de22fb4e553d6ecc2c0d6e006c0c82acebcc317ec58c"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "92a2b0261ea02e9a9f35fc67e5d2c0d2dc4013a07d69c682c9e578e6abf73335",
+      "previous_approved_sha256": "5d29aecb0b228c2618b7de22fb4e553d6ecc2c0d6e006c0c82acebcc317ec58c"
     },
     {
       "path": "DESIGN-CONCEPT.md",
@@ -53,8 +57,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "a0dbd0e5644ba9f0c4fe135ba41f0393795f2128f5e9fc554d6b0bcd57c53dbc"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "a3a0ef57151d9539fe2e59afcbaec8df6bffcd1be3cfbd101751152d0262e0de",
+      "previous_approved_sha256": "a0dbd0e5644ba9f0c4fe135ba41f0393795f2128f5e9fc554d6b0bcd57c53dbc"
     },
     {
       "path": "DESIGN-SYSTEM.md",
@@ -63,8 +68,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "b2188ffa10e8262a185008ba1fe4c727eb38083d1d6dfd1cb174e005b09f75bc"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "091c475fa44fe66a50e1e231037eda2138af0b3b703520a807ca0aacc353204d",
+      "previous_approved_sha256": "b2188ffa10e8262a185008ba1fe4c727eb38083d1d6dfd1cb174e005b09f75bc"
     },
     {
       "path": "INTERACTION-DESIGN.md",
@@ -73,8 +79,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "8b3cf99e7c0129b709b122b41c439781182bd8a98a8167ebccd0af99280d7e36"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "ee9e9c9cc06aefd2ee07f26bbc851bf0e937c670e70af0fae31b8d37876809f2",
+      "previous_approved_sha256": "8b3cf99e7c0129b709b122b41c439781182bd8a98a8167ebccd0af99280d7e36"
     },
     {
       "path": "features/HOME.md",
@@ -83,8 +90,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "39aef7f05e69ece2703e725d53393d68793f25ee32c3e9c1442d67380a5c64b7"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "ab3ede5c5560f660c11021a21ff3c4c106406a81132789fdb3fa7a29ee4af52c",
+      "previous_approved_sha256": "39aef7f05e69ece2703e725d53393d68793f25ee32c3e9c1442d67380a5c64b7"
     },
     {
       "path": "features/PROFESSIONAL.md",
@@ -93,8 +101,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "19d4ef670f07223d3d34aefaa35102a7e60a5a8e7808c9bb1ef9fff1a202f010"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "2f77128fd7e5fbda5f0ec16bd3adc2e78d9393712d6f5d5fc4fc35730b5d14fd",
+      "previous_approved_sha256": "19d4ef670f07223d3d34aefaa35102a7e60a5a8e7808c9bb1ef9fff1a202f010"
     },
     {
       "path": "features/PROJECTS.md",
@@ -103,8 +112,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "e40a53c9532b0dc7a88d75db2224609d2f5ec0e3e1fbc65d5abe323029c93385"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "5195e7bfe0077d10fab85a9b8f34ab0c9c4357cef715f7cf50701f6f72465097",
+      "previous_approved_sha256": "e40a53c9532b0dc7a88d75db2224609d2f5ec0e3e1fbc65d5abe323029c93385"
     },
     {
       "path": "features/ACTIVITIES.md",
@@ -113,8 +123,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "fcf477ebae271e6b67f5fe32ad90e1d600a272fc2f639afda85e2f4e19a6dc84"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "90be7966813451ec24516cfe3d215634c1eb08eb573147aba1798dddbaf8b868",
+      "previous_approved_sha256": "fcf477ebae271e6b67f5fe32ad90e1d600a272fc2f639afda85e2f4e19a6dc84"
     },
     {
       "path": "features/ABOUT.md",
@@ -123,8 +134,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "2ff14c6a31d3535decbee4453f514b10568a199988f805904876500df445b516"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "dc0ede3940785da762c623ffe3fb374b5533583e0c5fdc36e3f14c2f230e8562",
+      "previous_approved_sha256": "2ff14c6a31d3535decbee4453f514b10568a199988f805904876500df445b516"
     },
     {
       "path": "features/CONTACT.md",
@@ -133,8 +145,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "9a6bd4adf468b77b09fde2c1d5c58f13ef1b749023fbbeafeee34471f3089295"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "9e7a9870139cf50dd42155174287c187722098df8e57189624c7c397616d1460",
+      "previous_approved_sha256": "9a6bd4adf468b77b09fde2c1d5c58f13ef1b749023fbbeafeee34471f3089295"
     },
     {
       "path": "ENVIRONMENTS.md",
@@ -143,8 +156,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "c57981b736630876afbfe249212d2779902ac8eb11f9b2b38461b1d4263347a0"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "4c90b6e1afc94f68103ed1ede7e9ba6c98139abd0b5d2841b1531561173aa74b",
+      "previous_approved_sha256": "c57981b736630876afbfe249212d2779902ac8eb11f9b2b38461b1d4263347a0"
     },
     {
       "path": "CODING-RULES.md",
@@ -153,8 +167,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "67e1622610ab1b6760498509e1b57c7127ac30a1427001d764919c2bf5cc7f92"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "60f2fb78695afbdd5ba79ba36be56a895f9bf31b7921c923c636fd241e06d1cd",
+      "previous_approved_sha256": "67e1622610ab1b6760498509e1b57c7127ac30a1427001d764919c2bf5cc7f92"
     },
     {
       "path": "DOCUMENTATION.md",
@@ -163,8 +178,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "773ce071fa7f54102b63e4536e141f61c8067d64d2e409b25a61848c96f8ff46"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "86eb87e1673a0cfc356eadc328163fedcecfbf2b2844acb0cd717dcfb8e01bab",
+      "previous_approved_sha256": "773ce071fa7f54102b63e4536e141f61c8067d64d2e409b25a61848c96f8ff46"
     },
     {
       "path": "TESTING.md",
@@ -173,8 +189,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "4b99a2d7aadf59b5be6a20446af0a468876e2f4284874049304adbcc5af08925"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "151e4f65381e2773b3c89d41144bc865ccc5ea37bb1fa15c8c2911491ffa2772",
+      "previous_approved_sha256": "4b99a2d7aadf59b5be6a20446af0a468876e2f4284874049304adbcc5af08925"
     },
     {
       "path": "DECISION-REGISTER.md",
@@ -183,8 +200,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "c07c84d86b732efd36c34b6f021772565256b4ad6e9ffee3da3ff33a492dce16"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "eeebc133ea0869f6c17026dfd768221edde60fdbe63e0b76a2bb2e494f3f2630",
+      "previous_approved_sha256": "c07c84d86b732efd36c34b6f021772565256b4ad6e9ffee3da3ff33a492dce16"
     },
     {
       "path": "drafts/README.md",
@@ -194,8 +212,9 @@
         "sha256": "14ffef8775bd4f6bf1760ebd44e5d52fca698b1a2b51e0c9cd4c3824487ba3ae",
         "at_commit": "743559587f031880a45a284af69a3cd6854a25d8"
       },
-      "status": "approved",
-      "sha256": "8151378b0593414e427c41a540eb2f93e34fa590760180bc7dbddffb5d9f22d5"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "6918c637d3c7374c6eff061276de2a050c74db84a3e0de05ca9db100f76fce04",
+      "previous_approved_sha256": "8151378b0593414e427c41a540eb2f93e34fa590760180bc7dbddffb5d9f22d5"
     },
     {
       "path": "drafts/docs/README.md",
@@ -204,8 +223,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "e31ee4ef9a3ca6a51057d174977ab0043f8dfb7ab0fc00870bdc795654bfb912"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "7bf0b239e31b352859cd0534cc0828cc44d58174568ddffb45ec0ea1d1572313",
+      "previous_approved_sha256": "e31ee4ef9a3ca6a51057d174977ab0043f8dfb7ab0fc00870bdc795654bfb912"
     },
     {
       "path": "drafts/AGENTS.md",
@@ -214,8 +234,9 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "approved",
-      "sha256": "b5b93e2dcfe71ad76f267a01a54c876da81dbdaa717df239fe42dc0f78ec4220"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "ef2c2e70534eae4e34a74981c1a609eac7b6498e45ab12d28115d407491cbb7c",
+      "previous_approved_sha256": "b5b93e2dcfe71ad76f267a01a54c876da81dbdaa717df239fe42dc0f78ec4220"
     },
     {
       "path": "drafts/CLAUDE.md",
@@ -225,8 +246,9 @@
         "sha256": "7c29b96f882509442db775d0f72a3cf0933f55ec98a979118d81b1988cf03106",
         "at_commit": "743559587f031880a45a284af69a3cd6854a25d8"
       },
-      "status": "approved",
-      "sha256": "29492b3653938da8730e0cd717aba6026a1b02e7f115c41532b18cced2fad094"
+      "status": "reviewed_revision_pending_approval",
+      "sha256": "82c2747f97ae1c31de20691d79e7d3cf0459a699d96eb5df8b7f0971fe11ddf1",
+      "previous_approved_sha256": "29492b3653938da8730e0cd717aba6026a1b02e7f115c41532b18cced2fad094"
     },
     {
       "path": "README.md",
@@ -234,7 +256,7 @@
       "destination": null,
       "baseline": null,
       "status": "draft",
-      "sha256": "b64d01eb1c554b9d08920fc063dbb37d7cb12811ee3cda9e657403bd73019ebc"
+      "sha256": "dca1623e86d332663e016434dc46de5fc96f7fc08060445bcd9246a6da0d1105"
     },
     {
       "path": "DOCUMENT-PLAN.md",
@@ -242,7 +264,7 @@
       "destination": null,
       "baseline": null,
       "status": "draft",
-      "sha256": "baa11fe39ee5ab0385dde42dd6332e41e3b249c0f4bba5b73f98693e0d3f34c3"
+      "sha256": "f9995a68b49fceb1548bfa1a0e55339a9e8b463127a90ac9b967464f7b2ade99"
     },
     {
       "path": "REVIEW.md",
@@ -250,7 +272,7 @@
       "destination": null,
       "baseline": null,
       "status": "draft",
-      "sha256": "ba5367c331f855f38b628dc97dec72ec6d994f3be1ac6a51678c84f211631e44"
+      "sha256": "cc5d065a313f90e897a65d255c7ed104d33e58a24d3b0d4d3da2270f12a25824"
     },
     {
       "path": "MANIFEST.json",
@@ -266,10 +288,89 @@
     "drafts",
     "drafts/docs"
   ],
-  "basic_documents_approved": true,
-  "basic_approval_revision": "DEC-053",
+  "basic_documents_approved": false,
+  "basic_approval_revision": null,
   "additional_stage_status": "completed_no_additional_documents",
   "basic_approval": {
+    "documents": [],
+    "decision_revision": null,
+    "approval_evidence": null
+  },
+  "placement_approved": false,
+  "placement_verified": false,
+  "cleanup_approved": false,
+  "placement_approval": {
+    "documents": [],
+    "approval_evidence": null
+  },
+  "note": "07 DEC-053の承認記録はprevious_basic_approvalに保存。09の修正方針は本人承認済み。改訂22候補の正確なハッシュと10配置先の承認待ち。candidate_commitにはHOME最終整理前の版があるため、最終候補はowned_filesのSHA-256とMANIFESTを含む最新コミットを参照。旧承認を新ハッシュの承認に流用しない。配置・削除・実装・公開は未承認。",
+  "additional_selection": {
+    "date": "2026-12-16",
+    "decision": "追加文書なし。CIの独立文書も省略し、既存ENVIRONMENTS/CODING-RULES/TESTINGに従う。現行CI設定は変更しない。実装時にmiseとV2の標準検証・SSGに適合させる。",
+    "approval_evidence": "本人がCIのみを候補にした後、現行CIの存在とVercel連携ステータスの確認を受け、CIドキュメントも不要との意向を示した。",
+    "documents": []
+  },
+  "review_stage": {
+    "status": "passed_content_review_pending_reapproval",
+    "review_date": "2026-12-17",
+    "reviewed_revision": "DEC-055",
+    "findings": [
+      {
+        "id": "R09-01",
+        "severity": "重大（正式配置の阻害）",
+        "status": "corrected_and_rechecked"
+      },
+      {
+        "id": "R09-02",
+        "severity": "重要",
+        "status": "corrected_and_rechecked"
+      },
+      {
+        "id": "R09-03",
+        "severity": "重要",
+        "status": "corrected_and_rechecked"
+      },
+      {
+        "id": "R09-04",
+        "severity": "重要",
+        "status": "corrected_and_rechecked"
+      },
+      {
+        "id": "R09-05",
+        "severity": "重要",
+        "status": "corrected_and_rechecked"
+      },
+      {
+        "id": "R09-06",
+        "severity": "重要（公開前条件）",
+        "status": "corrected_publication_checks_deferred"
+      },
+      {
+        "id": "R09-07",
+        "severity": "軽微",
+        "status": "corrected_and_rechecked"
+      }
+    ],
+    "passed": true,
+    "revision_approval_pending": true,
+    "checks": {
+      "documents": 22,
+      "relative_links": 79,
+      "broken_relative_links": 0,
+      "requirements": 11,
+      "public_routes": 15,
+      "non_docs_changes": 0,
+      "formal_destination_collisions": 0,
+      "existing_baselines_unchanged": 2
+    },
+    "remaining_publication_checks": [
+      "StudyNote2公式URL・公開連絡先",
+      "公開原稿・素材の許可・期間・数値",
+      "Vercel本番設定・用途適合性・旧URL移行",
+      "実装・互換性・実測・実機"
+    ]
+  },
+  "previous_basic_approval": {
     "documents": [
       {
         "path": "REQUIREMENTS.md",
@@ -393,62 +494,220 @@
       "verification": "22候補のGit blob SHAを候補コミットのtreeと現在treeで比較し全一致。候補版の既記録SHA-256を承認対象として固定。"
     }
   },
-  "placement_approved": false,
-  "placement_verified": false,
-  "cleanup_approved": false,
-  "placement_approval": {
-    "documents": [],
-    "approval_evidence": null
-  },
-  "note": "07承認22件は本文固定。08追加0件完了。09全体レビュー実施、指摘対応案の確認・再承認待ち。10配置・片付け・11実装・公開は未承認。",
-  "additional_selection": {
-    "date": "2026-12-16",
-    "decision": "追加文書なし。CIの独立文書も省略し、既存ENVIRONMENTS/CODING-RULES/TESTINGに従う。現行CI設定は変更しない。実装時にmiseとV2の標準検証・SSGに適合させる。",
-    "approval_evidence": "本人がCIのみを候補にした後、現行CIの存在とVercel連携ステータスの確認を受け、CIドキュメントも不要との意向を示した。",
-    "documents": []
-  },
-  "review_stage": {
-    "status": "changes_proposed_pending_confirmation",
-    "reviewed_commit": "db3a4d4e769053b15cbce723698df9bd7c427025",
-    "review_date": "2026-12-17",
-    "findings": [
+  "placement_plan": {
+    "status": "awaiting_explicit_approval",
+    "decision_revision": "DEC-055",
+    "documents": [
       {
-        "id": "R09-01",
-        "severity": "重大（正式配置の阻害）",
-        "status": "修正案・変更文書の再承認待ち"
+        "path": "REQUIREMENTS.md",
+        "destination": "docs/REQUIREMENTS.md",
+        "sha256": "d7321b373cfdc889e96c23def59057a9917ec042d8c1840469c4a3ac7ed4e73d",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
       },
       {
-        "id": "R09-02",
-        "severity": "重要",
-        "status": "修正案・再承認待ち"
+        "path": "CONTENT-MASTER.md",
+        "destination": "docs/CONTENT-MASTER.md",
+        "sha256": "0379173abd77dadf2a82b2eebe0c90a7badba448c7ead918e05deca96608640e",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
       },
       {
-        "id": "R09-03",
-        "severity": "重要",
-        "status": "修正案・再承認待ち"
+        "path": "TECH-STACK.md",
+        "destination": "docs/TECH-STACK.md",
+        "sha256": "ae4501679f1e5de8d3a02c8c466ae0e3d97fc77a5031b5aa74ed8f70c1ae88c9",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
       },
       {
-        "id": "R09-04",
-        "severity": "重要",
-        "status": "方針追記案・設定変更は11以降"
+        "path": "ARCHITECTURE.md",
+        "destination": "docs/ARCHITECTURE.md",
+        "sha256": "92a2b0261ea02e9a9f35fc67e5d2c0d2dc4013a07d69c682c9e578e6abf73335",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
       },
       {
-        "id": "R09-05",
-        "severity": "重要",
-        "status": "修正案・試作条件は実装時"
+        "path": "DESIGN-CONCEPT.md",
+        "destination": "docs/DESIGN-CONCEPT.md",
+        "sha256": "a3a0ef57151d9539fe2e59afcbaec8df6bffcd1be3cfbd101751152d0262e0de",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
       },
       {
-        "id": "R09-06",
-        "severity": "重要（公開前条件）",
-        "status": "公開前保留。正式配置する原稿の公開可否は本人確認"
+        "path": "DESIGN-SYSTEM.md",
+        "destination": "docs/DESIGN-SYSTEM.md",
+        "sha256": "091c475fa44fe66a50e1e231037eda2138af0b3b703520a807ca0aacc353204d",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
       },
       {
-        "id": "R09-07",
-        "severity": "軽微",
-        "status": "修正案・再承認待ち"
+        "path": "INTERACTION-DESIGN.md",
+        "destination": "docs/INTERACTION-DESIGN.md",
+        "sha256": "ee9e9c9cc06aefd2ee07f26bbc851bf0e937c670e70af0fae31b8d37876809f2",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
+      },
+      {
+        "path": "features/HOME.md",
+        "destination": "docs/features/HOME.md",
+        "sha256": "ab3ede5c5560f660c11021a21ff3c4c106406a81132789fdb3fa7a29ee4af52c",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
+      },
+      {
+        "path": "features/PROFESSIONAL.md",
+        "destination": "docs/features/PROFESSIONAL.md",
+        "sha256": "2f77128fd7e5fbda5f0ec16bd3adc2e78d9393712d6f5d5fc4fc35730b5d14fd",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
+      },
+      {
+        "path": "features/PROJECTS.md",
+        "destination": "docs/features/PROJECTS.md",
+        "sha256": "5195e7bfe0077d10fab85a9b8f34ab0c9c4357cef715f7cf50701f6f72465097",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
+      },
+      {
+        "path": "features/ACTIVITIES.md",
+        "destination": "docs/features/ACTIVITIES.md",
+        "sha256": "90be7966813451ec24516cfe3d215634c1eb08eb573147aba1798dddbaf8b868",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
+      },
+      {
+        "path": "features/ABOUT.md",
+        "destination": "docs/features/ABOUT.md",
+        "sha256": "dc0ede3940785da762c623ffe3fb374b5533583e0c5fdc36e3f14c2f230e8562",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
+      },
+      {
+        "path": "features/CONTACT.md",
+        "destination": "docs/features/CONTACT.md",
+        "sha256": "9e7a9870139cf50dd42155174287c187722098df8e57189624c7c397616d1460",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
+      },
+      {
+        "path": "ENVIRONMENTS.md",
+        "destination": "docs/ENVIRONMENTS.md",
+        "sha256": "4c90b6e1afc94f68103ed1ede7e9ba6c98139abd0b5d2841b1531561173aa74b",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
+      },
+      {
+        "path": "CODING-RULES.md",
+        "destination": "docs/CODING-RULES.md",
+        "sha256": "60f2fb78695afbdd5ba79ba36be56a895f9bf31b7921c923c636fd241e06d1cd",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
+      },
+      {
+        "path": "DOCUMENTATION.md",
+        "destination": "docs/DOCUMENTATION.md",
+        "sha256": "86eb87e1673a0cfc356eadc328163fedcecfbf2b2844acb0cd717dcfb8e01bab",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
+      },
+      {
+        "path": "TESTING.md",
+        "destination": "docs/TESTING.md",
+        "sha256": "151e4f65381e2773b3c89d41144bc865ccc5ea37bb1fa15c8c2911491ffa2772",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
+      },
+      {
+        "path": "DECISION-REGISTER.md",
+        "destination": "docs/DECISION-REGISTER.md",
+        "sha256": "eeebc133ea0869f6c17026dfd768221edde60fdbe63e0b76a2bb2e494f3f2630",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
+      },
+      {
+        "path": "drafts/README.md",
+        "destination": "README.md",
+        "sha256": "6918c637d3c7374c6eff061276de2a050c74db84a3e0de05ca9db100f76fce04",
+        "operation": "replace",
+        "baseline": {
+          "sha256": "14ffef8775bd4f6bf1760ebd44e5d52fca698b1a2b51e0c9cd4c3824487ba3ae",
+          "at_commit": "743559587f031880a45a284af69a3cd6854a25d8"
+        }
+      },
+      {
+        "path": "drafts/docs/README.md",
+        "destination": "docs/README.md",
+        "sha256": "7bf0b239e31b352859cd0534cc0828cc44d58174568ddffb45ec0ea1d1572313",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
+      },
+      {
+        "path": "drafts/AGENTS.md",
+        "destination": "AGENTS.md",
+        "sha256": "ef2c2e70534eae4e34a74981c1a609eac7b6498e45ab12d28115d407491cbb7c",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        }
+      },
+      {
+        "path": "drafts/CLAUDE.md",
+        "destination": "CLAUDE.md",
+        "sha256": "82c2747f97ae1c31de20691d79e7d3cf0459a699d96eb5df8b7f0971fe11ddf1",
+        "operation": "replace",
+        "baseline": {
+          "sha256": "7c29b96f882509442db775d0f72a3cf0933f55ec98a979118d81b1988cf03106",
+          "at_commit": "743559587f031880a45a284af69a3cd6854a25d8"
+        }
       }
     ],
-    "approved_basic_unchanged": true,
-    "passed": false
+    "creates": 20,
+    "replaces": 2,
+    "deletes": 0,
+    "retain_legacy": [
+      "CODING_RULES.md",
+      "FUNCTIONAL_DESIGN.md",
+      "既存コード・CI・Vercel設定",
+      "docs/redesign/の全作業記録（Git追跡）"
+    ],
+    "approval_evidence": null
   }
 }
