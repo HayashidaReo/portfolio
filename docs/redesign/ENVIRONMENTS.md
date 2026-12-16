@@ -1,17 +1,17 @@
 # ENVIRONMENTS — 環境・依存・起動
 
-状態：06基本方針採用・07一括承認待ち。2026-12-16。既存合意のVite/React/TypeScript/SSG/CSS Modules/Vercelを前提とする。以下の具体コマンド・版・環境設定は導入予定で、実行・検証していない。
+状態：基本方針採用・09レビュー反映版。具体コマンド・版・環境設定は導入予定で未検証。
 参照：TECH-STACK.md、ARCHITECTURE.md、TESTING.md。
 
 ## 1. 環境と境界
 | 環境 | 用途 | データ・権限 |
 |---|---|---|
 | ローカル | macOSで設計・実装・確認 | 公開可能な素材か架空fixtureのみ。秘密不要 |
-| テスト | ローカルのユニット・静的ビルド・ブラウザテスト | 隔離した成果物、架空fixture。CIは08で検討 |
+| テスト | ローカルのユニット・静的ビルド・ブラウザテスト | 隔離した成果物、架空fixture。CIは既存GitHub ActionsをV2実装時に更新 |
 | Vercel Preview | 静的出力・実配信・端末確認 | 公開してもよい素材のみ。検索除外・アクセス条件を事前確認 |
 | Vercel Production | 既存公開先 | 本人が承認した成果物のみ。本番設定/DNS/契約変更は別承認 |
 
-DB、認証、CMS、API、送信サービス、実行時外部取得は不要。開発・テストのための実顧客・児童・応募者データを用いない。Previewも公開されうるため非公開素材をpushしない。現在のVercel自動デプロイ、production branch、プラン、用途適合性、既存URLは未確認。費用発生・契約変更・本番切替を自動で行わない。
+DB、認証、CMS、API、送信サービス、実行時外部取得は不要。開発・テストのための実顧客・児童・応募者データを用いない。Previewも公開されうるため非公開素材をpushしない。GitHubのredesign/v2コミットにVercel successを確認済み。本番自動デプロイ条件、production branch、プラン、用途適合性、既存URL一覧は未確認。費用発生・契約変更・本番切替を自動で行わない。
 
 ## 2. 依存・設定
 miseを開発ツール版管理に採用（DEC-052）。Node.js 24 LTSとnpmを初期候補とし、互換性・ライセンス確認後にmise.tomlの[tools]で実版を固定する。mise.tomlを正本とし、.node-version等の独立した二重管理はしない。アプリ依存はnpmのpackage.json/package-lock.jsonで管理しnpm ciで再現する。mise.tomlとnpmの2ファイルをGit管理。Vercelがmiseを直接利用できない場合はホストのNode/npm設定を合わせ、ビルドログで実版を確認する。差異があれば影響を記録し公開前に合意する。公式資料（2026-12-16確認）：https://mise.jdx.dev/lang/node.html、https://mise.jdx.dev/getting-started 。React/Router/R3F等の組合せは初期実装で検証。版を無断で一括更新しない。環境固有の公開originは site/config等に集約。ビルド設定としてSITE_URL等を採用する場合、公開値に限定し、名称・必要環境・検証を追記。VITE_等のクライアント公開変数に秘密を入れない。秘密を必要とする機能は初期対象外。node_modules、生成物、ローカル環境ファイルをコミットしない。
@@ -36,4 +36,4 @@ miseを開発ツール版管理に採用（DEC-052）。Node.js 24 LTSとnpmを�
 npm run系コマンドはmise有効環境で実行し、AI・CI・非対話シェルはmise exec -- npm run <script>を基本とする。mise run setup/dev/check等の薄いタスクは実装時に必要性を検討し、実処理はnpm scriptsに集約する。ブラウザバイナリ導入候補はmise exec -- npx playwright install。採用版の公式手順に従いREADMEを更新。コマンドの正確な定義は実装時に確定。現時点でこのプロジェクトV2のスクリプトは作成していない。
 
 ## 4. 検証・未決事項
-クリーン環境のmise installとmise exec -- npm ci、全標準検証、静的出力先、ホストのURL/404、OS・ブラウザ互換、Vercel契約・費用・公開設定、旧URL移行、公開originを確認。プラン変更や本番デプロイは本人の明示承認が必要。追加のCI・自動デプロイ・監視の独立文書は07承認後08で必要性を検討。
+クリーン環境のmise installとmise exec -- npm ci、全標準検証、静的出力先、ホストのURL/404、OS・ブラウザ互換、Vercel契約・費用・公開設定、旧URL移行、公開originを確認。プラン変更や本番デプロイは本人の明示承認が必要。独立CI・運用等の追加文書は作らない（DEC-054）。既存CIは実装時にmise導入・npm ci・Playwrightブラウザ導入（必要なOS依存含む）・npm run check・実際のSSG成果物パスへ更新し、Vercelとの役割を分離する。CI合格と本番公開承認は別。

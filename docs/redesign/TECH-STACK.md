@@ -1,6 +1,6 @@
 # 技術選定 — Portfolio V2
 
-状態：03基本方針確定・レビュー用草稿（SSG・CSS ModulesとCSS変数・Vercel継続は本人承認済み。具体ライブラリと版は設計・検証対象）。2026-12-16。
+状態：基本方針採用・09レビュー反映版。SSG・CSS Modules＋CSS変数・Vercel・miseは採用済み。具体ライブラリと版は実装時の検証対象。
 依存：[REQUIREMENTS.md](REQUIREMENTS.md) REQ-001〜011、[DECISION-REGISTER.md](DECISION-REGISTER.md) DEC-001〜022（承認状態は決定記録に従う）。
 正式配置予定：docs/TECH-STACK.md。実装・パッケージインストール・契約・性能検証は行っていない。
 
@@ -8,7 +8,7 @@
 
 個人運用の公開ポートフォリオ。閲覧者はログイン不要、日本語のみ、連絡はメール/SNSリンクのみ、初期公開は全22件の掲載完成後。本文と実績はGit管理のTSX/TSで更新。DB、認証、API、CMS、問い合わせフォームは不要。Vite + React + TypeScriptの新規構築は確定済み。個別ページの自由度、3D・動き、SEO・SNS共有、PC・スマホでの操作性を両立する。
 
-本人はReact/TypeScript等の経験あり。開発者は原則本人とAI支援。OS・CIの詳細は06/08。ホスティングは既存Vercelを継続。予算・期限・公開URL・Vercel契約プラン・ドメインの契約状況は未確認。対象ブラウザは現行Chrome/Edge/Firefox/Safari、iOS Safari、Android Chromeを提案（対応下限は06で決める）。WebGLは必須機能にしない。
+本人はReact/TypeScript等の経験あり。開発者は原則本人とAI支援。開発環境とCIはENVIRONMENTS/TESTINGを正本とし、独立CI文書は追加しない。ホスティングは既存Vercelを継続。予算・期限・公開URL・Vercel契約プラン・ドメインの契約状況は未確認。対象ブラウザは現行Chrome/Edge/Firefox/Safari、iOS Safari、Android Chromeを提案（対応下限は06で決める）。WebGLは必須機能にしない。
 
 ## 2. 比較
 | 候補 | 利点 | 欠点・リスク | 費用・運用負担 | 採否 |
@@ -71,7 +71,7 @@ CSS Modulesは表現力でTailwindより優れているという意味ではな�
 
 ## 5. 費用・運用・ライセンス・セキュリティ
 
-静的配信のためDB/認証/メール送信APIの課金は発生する構成にしない。Vercelを継続し、静的ビルド成果物のみの配信を原則とする。出力ディレクトリ、URL/404、プレビューと本番ブランチ、必要な設定を04/06/08で検討する。既存の本番設定、契約、DNS、公開先は今回変更しない。Hobbyは個人・非商用用途限定であるため、仕事の依頼にもつなげるサイトの用途に現行プランが適合するかを公開前に確認する。利用条件に適合するプランを本人と確認し、勝手にアップグレードしない。
+静的配信のためDB/認証/メール送信APIの課金は発生する構成にしない。Vercelを継続し、静的ビルド成果物のみの配信を原則とする。出力ディレクトリ、URL/404、プレビューと本番ブランチ、必要な設定はARCHITECTURE/ENVIRONMENTSに従い実装・公開前に確認する。既存の本番設定、契約、DNS、公開先は今回変更しない。Hobbyは個人・非商用用途限定であるため、仕事の依頼にもつなげるサイトの用途に現行プランが適合するかを公開前に確認する。利用条件に適合するプランを本人と確認し、勝手にアップグレードしない。
 - Cloudflare: https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/ 、 https://developers.cloudflare.com/pages/functions/pricing/ 、 https://developers.cloudflare.com/pages/platform/limits/
 - Vercel: https://vercel.com/docs/plans/hobby 、 https://vercel.com/docs/limits/fair-use-guidelines 、 https://vercel.com/legal/terms （Hobbyの利用条件を2026-12-16に再確認。今回の具体用途に適合するか未確定）、 https://vercel.com/docs/builds/configure-a-build （出力ディレクトリ設定）
 - GitHub Pages: https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features （オンライン事業/取引中心サイト等の制限）
@@ -82,7 +82,7 @@ CSS Modulesは表現力でTailwindより優れているという意味ではな�
 
 ## 6. 更新方針
 
-実装初期に公式のサポート状況・peerDependencies・ライセンスを確認し、mise.tomlにNode/npm実版を固定し、package.json、package-lock.jsonとともにGit管理。mise installとmise exec -- npm ciで再現する。Vercelとの版整合はENVIRONMENTSに従う。Reactとreact-dom、Router関連の版整合に注意する。型検査・ビルド・プリレンダー・3D初期化・E2Eで組合せを検証し、失敗すれば安定版の組合せへ変更する。ライブラリの追加は必要性と影響をレビューする。実行入口、コード規約、CI等の詳細は06/08で作成し、現段階でコード・設定を生成しない。
+実装初期に公式のサポート状況・peerDependencies・ライセンスを確認し、mise.tomlにNode/npm実版を固定し、package.json、package-lock.jsonとともにGit管理。mise installとmise exec -- npm ciで再現する。Vercelとの版整合はENVIRONMENTSに従う。Reactとreact-dom、Router関連の版整合に注意する。型検査・ビルド・プリレンダー・3D初期化・E2Eで組合せを検証し、失敗すれば安定版の組合せへ変更する。ライブラリの追加は必要性と影響をレビューする。実行入口、コード規約、CI等はENVIRONMENTS/CODING-RULES/TESTINGに従う。現段階でコード・設定は生成しない。
 
 ## 7. 決定・未決事項・03ゲート
 
