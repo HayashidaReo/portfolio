@@ -1,0 +1,36 @@
+# ENVIRONMENTS — 環境・依存・起動
+
+状態：06レビュー用草稿。2026-12-16。既存合意のVite/React/TypeScript/SSG/CSS Modules/Vercelを前提とする。以下の具体コマンド・版・環境設定は導入予定で、実行・検証していない。
+参照：TECH-STACK.md、ARCHITECTURE.md、TESTING.md。
+
+## 1. 環境と境界
+| 環境 | 用途 | データ・権限 |
+|---|---|---|
+| ローカル | macOSで設計・実装・確認 | 公開可能な素材か架空fixtureのみ。秘密不要 |
+| テスト | ローカルのユニット・静的ビルド・ブラウザテスト | 隔離した成果物、架空fixture。CIは08で検討 |
+| Vercel Preview | 静的出力・実配信・端末確認 | 公開してもよい素材のみ。検索除外・アクセス条件を事前確認 |
+| Vercel Production | 既存公開先 | 本人が承認した成果物のみ。本番設定/DNS/契約変更は別承認 |
+
+DB、認証、CMS、API、送信サービス、実行時外部取得は不要。開発・テストのための実顧客・児童・応募者データを用いない。Previewも公開されうるため非公開素材をpushしない。現在のVercel自動デプロイ、production branch、プラン、用途適合性、既存URLは未確認。費用発生・契約変更・本番切替を自動で行わない。
+
+## 2. 依存・設定
+Node.js 24 LTSとnpmを候補とし、採用時点の安定版・peerDependencies・ライセンス・環境互換を検証して実版固定。package.json、package-lock.json、.node-version等をGit管理しnpm ciを標準とする。React/Router/R3F等の組合せは初期実装で検証。版を無断で一括更新しない。環境固有の公開originは site/config等に集約。ビルド設定としてSITE_URL等を採用する場合、公開値に限定し、名称・必要環境・検証を追記。VITE_等のクライアント公開変数に秘密を入れない。秘密を必要とする機能は初期対象外。node_modules、生成物、ローカル環境ファイルをコミットしない。
+
+## 3. 起動・標準コマンド（すべて導入予定）
+| コマンド | 用途 |
+|---|---|
+| npm ci | ロックファイルから再現 |
+| npm run dev | 開発サーバー |
+| npm run typecheck | TypeScript型検査・必要なRouter型生成 |
+| npm run lint | ESLint基本検査 |
+| npm run test | Vitest単発実行 |
+| npm run build | 全ルートのSSG成果物生成 |
+| npm run check:static | 生成HTML・内部リンク・sitemap・404・メタ検査 |
+| npm run preview | 生成済み成果物のローカル配信。実ホスト404は別検証 |
+| npm run test:e2e | Playwright、ビルド済み成果物対象 |
+| npm run check | typecheck→lint→test→build→check:static→test:e2eの標準検証 |
+
+初期セットアップでブラウザバイナリを導入する（候補 npx playwright install）。採用版の公式手順に従いREADMEを更新。コマンドの正確な定義は実装時に確定。現時点でこのプロジェクトV2のスクリプトは作成していない。
+
+## 4. 検証・未決事項
+クリーン環境のnpm ci、全標準検証、静的出力先、ホストのURL/404、OS・ブラウザ互換、Vercel契約・費用・公開設定、旧URL移行、公開originを確認。プラン変更や本番デプロイは本人の明示承認が必要。追加のCI・自動デプロイ・監視の独立文書は07承認後08で必要性を検討。
