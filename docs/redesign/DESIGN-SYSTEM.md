@@ -70,7 +70,7 @@ CSS Modules＋CSS変数。ダーク・モノクロ共通UI、Heroに単一のリ
 アイコンはシンプルな線画を基本とする。採用するライブラリは必要量・容量・ライセンスで判断し、現段階では固定しない。
 | 部品 | 用途 | 状態・変種 | 条件・確認 |
 |---|---|---|---|
-| Header/Nav | カテゴリ・About・Contactへの直接導線 | active、hover、focus、モバイル開閉 | 固定/追従はページ設計で確認。操作を隠さない。現在地はaria-current |
+| Header/Nav | カテゴリ・About・Contactへの直接導線 | active、hover、focus、モバイル開閉 | PC常時リンク・狭幅メニュー（DEC-039）。小さな追従ヘッダーを基本案とし、本文・フォーカスを隠さない。現在地はaria-current |
 | Link | 内部/外部/メール | 通常、hover、focus | 本文内リンクは下線等で識別。外部を強制別タブにしない |
 | Button風リンク / Button | 主導線/実際のUI操作 | primary、secondary、hover、focus、必要時disabled | 遷移はa、操作はbutton。タッチ44×44px目標 |
 | Section heading | 情報階層 | 見出し＋補助ラベル | セマンティックな見出し。英語だけに依存しない |
