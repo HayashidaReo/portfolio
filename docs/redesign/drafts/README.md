@@ -1,0 +1,20 @@
+# Portfolio V2
+
+林田怜大のポートフォリオサイト。実務・個人開発・子ども/教育活動の3領域を紹介する。
+
+状態：設計候補版。V2のコード・依存・設定・テストは未実装。既存サイトとは区別する。
+
+## 技術
+Vite / React / TypeScript / SSG / CSS Modules + CSS変数。Homeの炎はR3F/Three.jsの試作で検証。Vercel静的配信。DB、認証、フォームなし。
+
+## 開発環境（実装後の予定）
+mise.tomlでNode/npm実版を固定し、npm lockfileでアプリ依存を管理する。Node 24 LTSは候補。mise設定の内容を確認して信頼設定を行う。
+```sh
+mise install
+mise exec -- npm ci
+mise exec -- npm run dev
+mise exec -- npm run check
+```
+コマンドは導入予定で未検証。[環境](docs/ENVIRONMENTS.md)・[テスト](docs/TESTING.md)。
+
+[文書索引](docs/README.md)・[AI向け開発ルール](AGENTS.md)。本番公開、契約・DNS変更は別承認。

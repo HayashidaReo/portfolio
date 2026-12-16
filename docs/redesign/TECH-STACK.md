@@ -42,7 +42,7 @@ CSS Modulesは表現力でTailwindより優れているという意味ではな�
 
 | 領域 | 技術・版候補 | 理由 | 根拠URL | 状態 |
 |---|---|---|---|---|
-| 開発環境 | Node.js 24 LTS、npm（Nodeと同時に実版固定） | LTSとシンプルな依存管理 | https://nodejs.org/en/about/previous-releases | 推奨 |
+| 開発環境 | mise（採用）、Node.js 24 LTS・npm（実版はmise.tomlで固定予定） | ツール版の再現性、npm lockfileによる依存管理 | https://mise.jdx.dev/lang/node.html 、https://nodejs.org/en/about/previous-releases | mise採用済・版は検証後 |
 | ビルド | Vite 8系を候補、Routerのpeer範囲に合わせる | Vite採用確定、標準的ビルド | https://vite.dev/guide/ 、 https://v8.vite.dev/guide/ | Vite採用済、版未確定 |
 | UI | React / react-dom 19系、同じ版 | TSX、個別ページ、R3Fとの整合 | https://react.dev/versions | React採用済、版未確定 |
 | 言語 | TypeScript 6系候補（互換性不足なら対応安定版） | strict型検査、TSX | https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html | TS採用済、版未確定 |
@@ -82,7 +82,7 @@ CSS Modulesは表現力でTailwindより優れているという意味ではな�
 
 ## 6. 更新方針
 
-実装初期に公式のサポート状況・peerDependencies・ライセンスを確認し、Node版（例 .node-version）、npm版、package.json、package-lock.jsonを記録。ロックファイルをGit管理しnpm ciで再現できるようにする。Reactとreact-dom、Router関連の版整合に注意する。型検査・ビルド・プリレンダー・3D初期化・E2Eで組合せを検証し、失敗すれば安定版の組合せへ変更する。ライブラリの追加は必要性と影響をレビューする。実行入口、コード規約、CI等の詳細は06/08で作成し、現段階でコード・設定を生成しない。
+実装初期に公式のサポート状況・peerDependencies・ライセンスを確認し、mise.tomlにNode/npm実版を固定し、package.json、package-lock.jsonとともにGit管理。mise installとmise exec -- npm ciで再現する。Vercelとの版整合はENVIRONMENTSに従う。Reactとreact-dom、Router関連の版整合に注意する。型検査・ビルド・プリレンダー・3D初期化・E2Eで組合せを検証し、失敗すれば安定版の組合せへ変更する。ライブラリの追加は必要性と影響をレビューする。実行入口、コード規約、CI等の詳細は06/08で作成し、現段階でコード・設定を生成しない。
 
 ## 7. 決定・未決事項・03ゲート
 

@@ -1,6 +1,6 @@
 # CODING-RULES — コーディング規約
 
-状態：06レビュー用草稿。2026-12-16。既存合意を具体化する提案。実装・設定なし。
+状態：06基本方針採用・07一括承認待ち。2026-12-16。既存合意を具体化する提案。実装・設定なし。
 参照：ARCHITECTURE.md、DESIGN-SYSTEM.md、INTERACTION-DESIGN.md、ENVIRONMENTS.md、TESTING.md。
 
 ## 1. 配置・命名・依存
@@ -14,6 +14,8 @@
 | styles/ | tokens.css、global.css、個別CSS Modules。全ページへ漏れる個別ルールを置かない | lint・画面確認 |
 
 コンポーネント名/ファイルはPascalCase、変数・関数・hooksはcamelCase、URLとフォルダのslugはkebab-case。既存の承認済みルート案に従う。TypeScript strictを基本にし、anyや型アサーションでエラーを隠さない。データの欠損はoptional型と明示的な分岐で扱う。例：detailPathがあるカードだけ通常リンク、ない場合は静的article。href="#"を偽リンクにしない。共通化のためだけの抽象層・CMS・状態管理ライブラリを増やさない。
+
+ツール版はmise.toml、アプリ依存はnpm lockfileで管理。AI・非対話シェルではmise exec -- npm等を利用し、グローバルNode/npmを暗黙に使用しない。
 
 ## 2. UI・状態・エラー
 JSに依存せず主要本文とリンクをSSG出力。window/document/WebGL等はビルド時に参照せずクライアント境界で扱う。状態は局所的なReact hooksを優先。装飾の初期化失敗時は静止代替。3DはHomeのみ遅延ロード、停止・画面外・タブ非表示・reduced motion・解放を処理。フレーム毎のReact state更新や全ページへの3D依存を避ける。GSAPは必要箇所のみ、CSSで十分な動きはCSS。スクロールを奪わない。意味のあるHTML、見出し順、alt、キーボード操作、フォーカス、メニューの開閉状態を明示する。色だけで情報を伝えない。エラー時に本文を消さない。外部リンクは検証済みURL、危険なschemeを拒否し、外部HTMLを無検証で挿入しない。ログに秘密・実データを出さない。

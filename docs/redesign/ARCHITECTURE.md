@@ -9,7 +9,7 @@
 ```mermaid
 flowchart TD
   Owner[所有者・AI支援] --> Repo[Git管理 TSX / TS / CSS / 公開素材]
-  Repo --> Build[Node / npm / Vite / Router 静的生成]
+  Repo --> Build[mise管理のNode / npm / Vite / Router 静的生成]
   Build --> Check[ルート・HTML・リンク・素材の検査]
   Check --> Artifact[静的HTML / JS / CSS / 画像 / 404]
   Artifact --> Vercel[Vercel 静的ホスティング]
@@ -17,7 +17,7 @@ flowchart TD
   Browser --> External[公開メール・SNS・制作物の外部リンク]
 ```
 
-ビルド時のみNodeを使う。実行時は配信済み静的ファイルとブラウザのReactに限定。サーバーAPI、DB、認証、CMS、ユーザー書き込み、メール送信機能を置かない。Vercelへのネットワークアクセスは静的ファイル取得が中心で、外部リンクは閲覧者の操作によって遷移する。実行時外部APIの取得を前提に本文を組み立てない。
+ツール版はmise.toml、アプリ依存はnpm lockfileで再現する（DEC-052）。ビルド時のみNodeを使う。実行時は配信済み静的ファイルとブラウザのReactに限定。サーバーAPI、DB、認証、CMS、ユーザー書き込み、メール送信機能を置かない。Vercelへのネットワークアクセスは静的ファイル取得が中心で、外部リンクは閲覧者の操作によって遷移する。実行時外部APIの取得を前提に本文を組み立てない。
 
 ### レイヤー
 | 領域 | 責務 | 依存先 |
