@@ -4,7 +4,7 @@
   "workspace_relative_path": "docs/redesign",
   "project_root_confirmed": true,
   "decision_revision": "DEC-055",
-  "candidate_commit": "254deca78b32bb67c3f1d48f196c32ffb95d30e4",
+  "candidate_commit": "e20ac65caa1835b32d469713797ce5210eef0eca",
   "owned_files": [
     {
       "path": "REQUIREMENTS.md",
@@ -13,9 +13,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "d7321b373cfdc889e96c23def59057a9917ec042d8c1840469c4a3ac7ed4e73d",
-      "previous_approved_sha256": "ffabeb8390708f5cfa3fbb8b766173a38fd8b4ed19f88f9fe29e0573413e3479"
+      "previous_approved_sha256": "ffabeb8390708f5cfa3fbb8b766173a38fd8b4ed19f88f9fe29e0573413e3479",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "04658bb26501f9940082e5c79a02a718ef541aef"
     },
     {
       "path": "CONTENT-MASTER.md",
@@ -24,9 +26,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "0379173abd77dadf2a82b2eebe0c90a7badba448c7ead918e05deca96608640e",
-      "previous_approved_sha256": "7951221ebd439b977246d12c0b037e1bc487e699ab5aee07d28a25250dcf5872"
+      "previous_approved_sha256": "7951221ebd439b977246d12c0b037e1bc487e699ab5aee07d28a25250dcf5872",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "0d62c6a2458656e267a8a38bd80da0f0e602ddd4"
     },
     {
       "path": "TECH-STACK.md",
@@ -35,9 +39,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "ae4501679f1e5de8d3a02c8c466ae0e3d97fc77a5031b5aa74ed8f70c1ae88c9",
-      "previous_approved_sha256": "69ac09d38e04dd9082b87a28a9b831dcba9b9dde0ba0f009e9704305ce348b33"
+      "previous_approved_sha256": "69ac09d38e04dd9082b87a28a9b831dcba9b9dde0ba0f009e9704305ce348b33",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "1ce35c09ea2ba0e3bed0015a9272bc3ce7529e3b"
     },
     {
       "path": "ARCHITECTURE.md",
@@ -46,9 +52,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "92a2b0261ea02e9a9f35fc67e5d2c0d2dc4013a07d69c682c9e578e6abf73335",
-      "previous_approved_sha256": "5d29aecb0b228c2618b7de22fb4e553d6ecc2c0d6e006c0c82acebcc317ec58c"
+      "previous_approved_sha256": "5d29aecb0b228c2618b7de22fb4e553d6ecc2c0d6e006c0c82acebcc317ec58c",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "b7321b65540ae39f349d4aee9a903f8c94800130"
     },
     {
       "path": "DESIGN-CONCEPT.md",
@@ -57,9 +65,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "a3a0ef57151d9539fe2e59afcbaec8df6bffcd1be3cfbd101751152d0262e0de",
-      "previous_approved_sha256": "a0dbd0e5644ba9f0c4fe135ba41f0393795f2128f5e9fc554d6b0bcd57c53dbc"
+      "previous_approved_sha256": "a0dbd0e5644ba9f0c4fe135ba41f0393795f2128f5e9fc554d6b0bcd57c53dbc",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "ad6cf7588f1f4b22bc55d0130566ca7340f67560"
     },
     {
       "path": "DESIGN-SYSTEM.md",
@@ -68,9 +78,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "091c475fa44fe66a50e1e231037eda2138af0b3b703520a807ca0aacc353204d",
-      "previous_approved_sha256": "b2188ffa10e8262a185008ba1fe4c727eb38083d1d6dfd1cb174e005b09f75bc"
+      "previous_approved_sha256": "b2188ffa10e8262a185008ba1fe4c727eb38083d1d6dfd1cb174e005b09f75bc",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "86cc081694f8e8d45fc839d89dd5ee1b2e8abe21"
     },
     {
       "path": "INTERACTION-DESIGN.md",
@@ -79,9 +91,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "ee9e9c9cc06aefd2ee07f26bbc851bf0e937c670e70af0fae31b8d37876809f2",
-      "previous_approved_sha256": "8b3cf99e7c0129b709b122b41c439781182bd8a98a8167ebccd0af99280d7e36"
+      "previous_approved_sha256": "8b3cf99e7c0129b709b122b41c439781182bd8a98a8167ebccd0af99280d7e36",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "ac04e128426f1d9e2e4e991a48b451da4acf946b"
     },
     {
       "path": "features/HOME.md",
@@ -90,9 +104,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "ab3ede5c5560f660c11021a21ff3c4c106406a81132789fdb3fa7a29ee4af52c",
-      "previous_approved_sha256": "39aef7f05e69ece2703e725d53393d68793f25ee32c3e9c1442d67380a5c64b7"
+      "previous_approved_sha256": "39aef7f05e69ece2703e725d53393d68793f25ee32c3e9c1442d67380a5c64b7",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "4f1c6fb4f78576f5104b05406d9e725388857880"
     },
     {
       "path": "features/PROFESSIONAL.md",
@@ -101,9 +117,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "2f77128fd7e5fbda5f0ec16bd3adc2e78d9393712d6f5d5fc4fc35730b5d14fd",
-      "previous_approved_sha256": "19d4ef670f07223d3d34aefaa35102a7e60a5a8e7808c9bb1ef9fff1a202f010"
+      "previous_approved_sha256": "19d4ef670f07223d3d34aefaa35102a7e60a5a8e7808c9bb1ef9fff1a202f010",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "a0132e9e27f08cd89c638ee3e9258921c2aa985e"
     },
     {
       "path": "features/PROJECTS.md",
@@ -112,9 +130,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "5195e7bfe0077d10fab85a9b8f34ab0c9c4357cef715f7cf50701f6f72465097",
-      "previous_approved_sha256": "e40a53c9532b0dc7a88d75db2224609d2f5ec0e3e1fbc65d5abe323029c93385"
+      "previous_approved_sha256": "e40a53c9532b0dc7a88d75db2224609d2f5ec0e3e1fbc65d5abe323029c93385",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "711240e3e5974a2caae3afe2fe0507b04eafed4e"
     },
     {
       "path": "features/ACTIVITIES.md",
@@ -123,9 +143,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "90be7966813451ec24516cfe3d215634c1eb08eb573147aba1798dddbaf8b868",
-      "previous_approved_sha256": "fcf477ebae271e6b67f5fe32ad90e1d600a272fc2f639afda85e2f4e19a6dc84"
+      "previous_approved_sha256": "fcf477ebae271e6b67f5fe32ad90e1d600a272fc2f639afda85e2f4e19a6dc84",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "7ba51f09f0f9ee54e5bbdb7b9a77d291a159ae0f"
     },
     {
       "path": "features/ABOUT.md",
@@ -134,9 +156,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "dc0ede3940785da762c623ffe3fb374b5533583e0c5fdc36e3f14c2f230e8562",
-      "previous_approved_sha256": "2ff14c6a31d3535decbee4453f514b10568a199988f805904876500df445b516"
+      "previous_approved_sha256": "2ff14c6a31d3535decbee4453f514b10568a199988f805904876500df445b516",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "f6b30b288ed7e52067a45ea54464a768f34fc459"
     },
     {
       "path": "features/CONTACT.md",
@@ -145,9 +169,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "9e7a9870139cf50dd42155174287c187722098df8e57189624c7c397616d1460",
-      "previous_approved_sha256": "9a6bd4adf468b77b09fde2c1d5c58f13ef1b749023fbbeafeee34471f3089295"
+      "previous_approved_sha256": "9a6bd4adf468b77b09fde2c1d5c58f13ef1b749023fbbeafeee34471f3089295",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "cf1cb33411a660ec59f260ddcdf8b01eae66a7bc"
     },
     {
       "path": "ENVIRONMENTS.md",
@@ -156,9 +182,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "4c90b6e1afc94f68103ed1ede7e9ba6c98139abd0b5d2841b1531561173aa74b",
-      "previous_approved_sha256": "c57981b736630876afbfe249212d2779902ac8eb11f9b2b38461b1d4263347a0"
+      "previous_approved_sha256": "c57981b736630876afbfe249212d2779902ac8eb11f9b2b38461b1d4263347a0",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "62659ae64e8232347cf4098114ab7b9113ff75d7"
     },
     {
       "path": "CODING-RULES.md",
@@ -167,9 +195,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "60f2fb78695afbdd5ba79ba36be56a895f9bf31b7921c923c636fd241e06d1cd",
-      "previous_approved_sha256": "67e1622610ab1b6760498509e1b57c7127ac30a1427001d764919c2bf5cc7f92"
+      "previous_approved_sha256": "67e1622610ab1b6760498509e1b57c7127ac30a1427001d764919c2bf5cc7f92",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "6e9683d11d257dfc9fb0d567faff950818fdd4dd"
     },
     {
       "path": "DOCUMENTATION.md",
@@ -178,9 +208,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "86eb87e1673a0cfc356eadc328163fedcecfbf2b2844acb0cd717dcfb8e01bab",
-      "previous_approved_sha256": "773ce071fa7f54102b63e4536e141f61c8067d64d2e409b25a61848c96f8ff46"
+      "previous_approved_sha256": "773ce071fa7f54102b63e4536e141f61c8067d64d2e409b25a61848c96f8ff46",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "f29867382011e3d46478f0f6e578720d48aa2a38"
     },
     {
       "path": "TESTING.md",
@@ -189,9 +221,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "151e4f65381e2773b3c89d41144bc865ccc5ea37bb1fa15c8c2911491ffa2772",
-      "previous_approved_sha256": "4b99a2d7aadf59b5be6a20446af0a468876e2f4284874049304adbcc5af08925"
+      "previous_approved_sha256": "4b99a2d7aadf59b5be6a20446af0a468876e2f4284874049304adbcc5af08925",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "6785cec736bb89f9790581058ef38915dc3f0cae"
     },
     {
       "path": "DECISION-REGISTER.md",
@@ -200,9 +234,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "eeebc133ea0869f6c17026dfd768221edde60fdbe63e0b76a2bb2e494f3f2630",
-      "previous_approved_sha256": "c07c84d86b732efd36c34b6f021772565256b4ad6e9ffee3da3ff33a492dce16"
+      "previous_approved_sha256": "c07c84d86b732efd36c34b6f021772565256b4ad6e9ffee3da3ff33a492dce16",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "2684bba33bbe219d8260c315c7278e4273bcfa0d"
     },
     {
       "path": "drafts/README.md",
@@ -212,9 +248,11 @@
         "sha256": "14ffef8775bd4f6bf1760ebd44e5d52fca698b1a2b51e0c9cd4c3824487ba3ae",
         "at_commit": "743559587f031880a45a284af69a3cd6854a25d8"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "6918c637d3c7374c6eff061276de2a050c74db84a3e0de05ca9db100f76fce04",
-      "previous_approved_sha256": "8151378b0593414e427c41a540eb2f93e34fa590760180bc7dbddffb5d9f22d5"
+      "previous_approved_sha256": "8151378b0593414e427c41a540eb2f93e34fa590760180bc7dbddffb5d9f22d5",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "05cc7eab87b5a89678ecc93194d313beb134e575"
     },
     {
       "path": "drafts/docs/README.md",
@@ -223,9 +261,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "7bf0b239e31b352859cd0534cc0828cc44d58174568ddffb45ec0ea1d1572313",
-      "previous_approved_sha256": "e31ee4ef9a3ca6a51057d174977ab0043f8dfb7ab0fc00870bdc795654bfb912"
+      "previous_approved_sha256": "e31ee4ef9a3ca6a51057d174977ab0043f8dfb7ab0fc00870bdc795654bfb912",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "ff32bf3b4ca4dfa6c9a130528a2e68405f2fda71"
     },
     {
       "path": "drafts/AGENTS.md",
@@ -234,9 +274,11 @@
       "baseline": {
         "status": "absent_at_candidate_commit"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "ef2c2e70534eae4e34a74981c1a609eac7b6498e45ab12d28115d407491cbb7c",
-      "previous_approved_sha256": "b5b93e2dcfe71ad76f267a01a54c876da81dbdaa717df239fe42dc0f78ec4220"
+      "previous_approved_sha256": "b5b93e2dcfe71ad76f267a01a54c876da81dbdaa717df239fe42dc0f78ec4220",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "f076873a644683cae0361e358433392a1e746bcc"
     },
     {
       "path": "drafts/CLAUDE.md",
@@ -246,9 +288,11 @@
         "sha256": "7c29b96f882509442db775d0f72a3cf0933f55ec98a979118d81b1988cf03106",
         "at_commit": "743559587f031880a45a284af69a3cd6854a25d8"
       },
-      "status": "reviewed_revision_pending_approval",
+      "status": "placed_verified",
       "sha256": "82c2747f97ae1c31de20691d79e7d3cf0459a699d96eb5df8b7f0971fe11ddf1",
-      "previous_approved_sha256": "29492b3653938da8730e0cd717aba6026a1b02e7f115c41532b18cced2fad094"
+      "previous_approved_sha256": "29492b3653938da8730e0cd717aba6026a1b02e7f115c41532b18cced2fad094",
+      "placed_commit": "174a79218cf429619769022fc0b245324cb0a311",
+      "placed_git_blob_sha": "fb81687e78d2b5904499368ab6b99bce370d0854"
     },
     {
       "path": "README.md",
@@ -256,7 +300,7 @@
       "destination": null,
       "baseline": null,
       "status": "draft",
-      "sha256": "dca1623e86d332663e016434dc46de5fc96f7fc08060445bcd9246a6da0d1105"
+      "sha256": "f17e931b9cea77e1ecff962f283b9eca0847c6f44360a1891996641edc28e025"
     },
     {
       "path": "DOCUMENT-PLAN.md",
@@ -264,7 +308,7 @@
       "destination": null,
       "baseline": null,
       "status": "draft",
-      "sha256": "f9995a68b49fceb1548bfa1a0e55339a9e8b463127a90ac9b967464f7b2ade99"
+      "sha256": "2041a7712c3100b7070dd28c3d517aabe30a9812f508d202c604e6efc84ee6ea"
     },
     {
       "path": "REVIEW.md",
@@ -272,7 +316,7 @@
       "destination": null,
       "baseline": null,
       "status": "draft",
-      "sha256": "cc5d065a313f90e897a65d255c7ed104d33e58a24d3b0d4d3da2270f12a25824"
+      "sha256": "686233f1325ba1edc082327689afd9dd0e59eeea23dc623d52860cdbfe2fe380"
     },
     {
       "path": "MANIFEST.json",
@@ -288,22 +332,390 @@
     "drafts",
     "drafts/docs"
   ],
-  "basic_documents_approved": false,
-  "basic_approval_revision": null,
+  "basic_documents_approved": true,
+  "basic_approval_revision": "DEC-055",
   "additional_stage_status": "completed_no_additional_documents",
   "basic_approval": {
-    "documents": [],
-    "decision_revision": null,
-    "approval_evidence": null
+    "documents": [
+      {
+        "path": "REQUIREMENTS.md",
+        "destination": "docs/REQUIREMENTS.md",
+        "sha256": "d7321b373cfdc889e96c23def59057a9917ec042d8c1840469c4a3ac7ed4e73d",
+        "git_blob_sha": "04658bb26501f9940082e5c79a02a718ef541aef"
+      },
+      {
+        "path": "CONTENT-MASTER.md",
+        "destination": "docs/CONTENT-MASTER.md",
+        "sha256": "0379173abd77dadf2a82b2eebe0c90a7badba448c7ead918e05deca96608640e",
+        "git_blob_sha": "0d62c6a2458656e267a8a38bd80da0f0e602ddd4"
+      },
+      {
+        "path": "TECH-STACK.md",
+        "destination": "docs/TECH-STACK.md",
+        "sha256": "ae4501679f1e5de8d3a02c8c466ae0e3d97fc77a5031b5aa74ed8f70c1ae88c9",
+        "git_blob_sha": "1ce35c09ea2ba0e3bed0015a9272bc3ce7529e3b"
+      },
+      {
+        "path": "ARCHITECTURE.md",
+        "destination": "docs/ARCHITECTURE.md",
+        "sha256": "92a2b0261ea02e9a9f35fc67e5d2c0d2dc4013a07d69c682c9e578e6abf73335",
+        "git_blob_sha": "b7321b65540ae39f349d4aee9a903f8c94800130"
+      },
+      {
+        "path": "DESIGN-CONCEPT.md",
+        "destination": "docs/DESIGN-CONCEPT.md",
+        "sha256": "a3a0ef57151d9539fe2e59afcbaec8df6bffcd1be3cfbd101751152d0262e0de",
+        "git_blob_sha": "ad6cf7588f1f4b22bc55d0130566ca7340f67560"
+      },
+      {
+        "path": "DESIGN-SYSTEM.md",
+        "destination": "docs/DESIGN-SYSTEM.md",
+        "sha256": "091c475fa44fe66a50e1e231037eda2138af0b3b703520a807ca0aacc353204d",
+        "git_blob_sha": "86cc081694f8e8d45fc839d89dd5ee1b2e8abe21"
+      },
+      {
+        "path": "INTERACTION-DESIGN.md",
+        "destination": "docs/INTERACTION-DESIGN.md",
+        "sha256": "ee9e9c9cc06aefd2ee07f26bbc851bf0e937c670e70af0fae31b8d37876809f2",
+        "git_blob_sha": "ac04e128426f1d9e2e4e991a48b451da4acf946b"
+      },
+      {
+        "path": "features/HOME.md",
+        "destination": "docs/features/HOME.md",
+        "sha256": "ab3ede5c5560f660c11021a21ff3c4c106406a81132789fdb3fa7a29ee4af52c",
+        "git_blob_sha": "4f1c6fb4f78576f5104b05406d9e725388857880"
+      },
+      {
+        "path": "features/PROFESSIONAL.md",
+        "destination": "docs/features/PROFESSIONAL.md",
+        "sha256": "2f77128fd7e5fbda5f0ec16bd3adc2e78d9393712d6f5d5fc4fc35730b5d14fd",
+        "git_blob_sha": "a0132e9e27f08cd89c638ee3e9258921c2aa985e"
+      },
+      {
+        "path": "features/PROJECTS.md",
+        "destination": "docs/features/PROJECTS.md",
+        "sha256": "5195e7bfe0077d10fab85a9b8f34ab0c9c4357cef715f7cf50701f6f72465097",
+        "git_blob_sha": "711240e3e5974a2caae3afe2fe0507b04eafed4e"
+      },
+      {
+        "path": "features/ACTIVITIES.md",
+        "destination": "docs/features/ACTIVITIES.md",
+        "sha256": "90be7966813451ec24516cfe3d215634c1eb08eb573147aba1798dddbaf8b868",
+        "git_blob_sha": "7ba51f09f0f9ee54e5bbdb7b9a77d291a159ae0f"
+      },
+      {
+        "path": "features/ABOUT.md",
+        "destination": "docs/features/ABOUT.md",
+        "sha256": "dc0ede3940785da762c623ffe3fb374b5533583e0c5fdc36e3f14c2f230e8562",
+        "git_blob_sha": "f6b30b288ed7e52067a45ea54464a768f34fc459"
+      },
+      {
+        "path": "features/CONTACT.md",
+        "destination": "docs/features/CONTACT.md",
+        "sha256": "9e7a9870139cf50dd42155174287c187722098df8e57189624c7c397616d1460",
+        "git_blob_sha": "cf1cb33411a660ec59f260ddcdf8b01eae66a7bc"
+      },
+      {
+        "path": "ENVIRONMENTS.md",
+        "destination": "docs/ENVIRONMENTS.md",
+        "sha256": "4c90b6e1afc94f68103ed1ede7e9ba6c98139abd0b5d2841b1531561173aa74b",
+        "git_blob_sha": "62659ae64e8232347cf4098114ab7b9113ff75d7"
+      },
+      {
+        "path": "CODING-RULES.md",
+        "destination": "docs/CODING-RULES.md",
+        "sha256": "60f2fb78695afbdd5ba79ba36be56a895f9bf31b7921c923c636fd241e06d1cd",
+        "git_blob_sha": "6e9683d11d257dfc9fb0d567faff950818fdd4dd"
+      },
+      {
+        "path": "DOCUMENTATION.md",
+        "destination": "docs/DOCUMENTATION.md",
+        "sha256": "86eb87e1673a0cfc356eadc328163fedcecfbf2b2844acb0cd717dcfb8e01bab",
+        "git_blob_sha": "f29867382011e3d46478f0f6e578720d48aa2a38"
+      },
+      {
+        "path": "TESTING.md",
+        "destination": "docs/TESTING.md",
+        "sha256": "151e4f65381e2773b3c89d41144bc865ccc5ea37bb1fa15c8c2911491ffa2772",
+        "git_blob_sha": "6785cec736bb89f9790581058ef38915dc3f0cae"
+      },
+      {
+        "path": "DECISION-REGISTER.md",
+        "destination": "docs/DECISION-REGISTER.md",
+        "sha256": "eeebc133ea0869f6c17026dfd768221edde60fdbe63e0b76a2bb2e494f3f2630",
+        "git_blob_sha": "2684bba33bbe219d8260c315c7278e4273bcfa0d"
+      },
+      {
+        "path": "drafts/README.md",
+        "destination": "README.md",
+        "sha256": "6918c637d3c7374c6eff061276de2a050c74db84a3e0de05ca9db100f76fce04",
+        "git_blob_sha": "05cc7eab87b5a89678ecc93194d313beb134e575"
+      },
+      {
+        "path": "drafts/docs/README.md",
+        "destination": "docs/README.md",
+        "sha256": "7bf0b239e31b352859cd0534cc0828cc44d58174568ddffb45ec0ea1d1572313",
+        "git_blob_sha": "ff32bf3b4ca4dfa6c9a130528a2e68405f2fda71"
+      },
+      {
+        "path": "drafts/AGENTS.md",
+        "destination": "AGENTS.md",
+        "sha256": "ef2c2e70534eae4e34a74981c1a609eac7b6498e45ab12d28115d407491cbb7c",
+        "git_blob_sha": "f076873a644683cae0361e358433392a1e746bcc"
+      },
+      {
+        "path": "drafts/CLAUDE.md",
+        "destination": "CLAUDE.md",
+        "sha256": "82c2747f97ae1c31de20691d79e7d3cf0459a699d96eb5df8b7f0971fe11ddf1",
+        "git_blob_sha": "fb81687e78d2b5904499368ab6b99bce370d0854"
+      }
+    ],
+    "decision_revision": "DEC-055",
+    "approval_evidence": {
+      "date": "2026-12-17",
+      "user_message": "いいよ",
+      "context": "直前にDEC-055改訂22文書の正式配置（新規20、README/CLAUDE更新2、削除0、コード変更0）への明示承認を求め、本人が承認。",
+      "approved_commit": "e20ac65caa1835b32d469713797ce5210eef0eca",
+      "decision_revision": "DEC-055"
+    }
   },
-  "placement_approved": false,
-  "placement_verified": false,
+  "placement_approved": true,
+  "placement_verified": true,
   "cleanup_approved": false,
   "placement_approval": {
-    "documents": [],
-    "approval_evidence": null
+    "documents": [
+      {
+        "path": "REQUIREMENTS.md",
+        "destination": "docs/REQUIREMENTS.md",
+        "sha256": "d7321b373cfdc889e96c23def59057a9917ec042d8c1840469c4a3ac7ed4e73d",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "04658bb26501f9940082e5c79a02a718ef541aef"
+      },
+      {
+        "path": "CONTENT-MASTER.md",
+        "destination": "docs/CONTENT-MASTER.md",
+        "sha256": "0379173abd77dadf2a82b2eebe0c90a7badba448c7ead918e05deca96608640e",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "0d62c6a2458656e267a8a38bd80da0f0e602ddd4"
+      },
+      {
+        "path": "TECH-STACK.md",
+        "destination": "docs/TECH-STACK.md",
+        "sha256": "ae4501679f1e5de8d3a02c8c466ae0e3d97fc77a5031b5aa74ed8f70c1ae88c9",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "1ce35c09ea2ba0e3bed0015a9272bc3ce7529e3b"
+      },
+      {
+        "path": "ARCHITECTURE.md",
+        "destination": "docs/ARCHITECTURE.md",
+        "sha256": "92a2b0261ea02e9a9f35fc67e5d2c0d2dc4013a07d69c682c9e578e6abf73335",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "b7321b65540ae39f349d4aee9a903f8c94800130"
+      },
+      {
+        "path": "DESIGN-CONCEPT.md",
+        "destination": "docs/DESIGN-CONCEPT.md",
+        "sha256": "a3a0ef57151d9539fe2e59afcbaec8df6bffcd1be3cfbd101751152d0262e0de",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "ad6cf7588f1f4b22bc55d0130566ca7340f67560"
+      },
+      {
+        "path": "DESIGN-SYSTEM.md",
+        "destination": "docs/DESIGN-SYSTEM.md",
+        "sha256": "091c475fa44fe66a50e1e231037eda2138af0b3b703520a807ca0aacc353204d",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "86cc081694f8e8d45fc839d89dd5ee1b2e8abe21"
+      },
+      {
+        "path": "INTERACTION-DESIGN.md",
+        "destination": "docs/INTERACTION-DESIGN.md",
+        "sha256": "ee9e9c9cc06aefd2ee07f26bbc851bf0e937c670e70af0fae31b8d37876809f2",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "ac04e128426f1d9e2e4e991a48b451da4acf946b"
+      },
+      {
+        "path": "features/HOME.md",
+        "destination": "docs/features/HOME.md",
+        "sha256": "ab3ede5c5560f660c11021a21ff3c4c106406a81132789fdb3fa7a29ee4af52c",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "4f1c6fb4f78576f5104b05406d9e725388857880"
+      },
+      {
+        "path": "features/PROFESSIONAL.md",
+        "destination": "docs/features/PROFESSIONAL.md",
+        "sha256": "2f77128fd7e5fbda5f0ec16bd3adc2e78d9393712d6f5d5fc4fc35730b5d14fd",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "a0132e9e27f08cd89c638ee3e9258921c2aa985e"
+      },
+      {
+        "path": "features/PROJECTS.md",
+        "destination": "docs/features/PROJECTS.md",
+        "sha256": "5195e7bfe0077d10fab85a9b8f34ab0c9c4357cef715f7cf50701f6f72465097",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "711240e3e5974a2caae3afe2fe0507b04eafed4e"
+      },
+      {
+        "path": "features/ACTIVITIES.md",
+        "destination": "docs/features/ACTIVITIES.md",
+        "sha256": "90be7966813451ec24516cfe3d215634c1eb08eb573147aba1798dddbaf8b868",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "7ba51f09f0f9ee54e5bbdb7b9a77d291a159ae0f"
+      },
+      {
+        "path": "features/ABOUT.md",
+        "destination": "docs/features/ABOUT.md",
+        "sha256": "dc0ede3940785da762c623ffe3fb374b5533583e0c5fdc36e3f14c2f230e8562",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "f6b30b288ed7e52067a45ea54464a768f34fc459"
+      },
+      {
+        "path": "features/CONTACT.md",
+        "destination": "docs/features/CONTACT.md",
+        "sha256": "9e7a9870139cf50dd42155174287c187722098df8e57189624c7c397616d1460",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "cf1cb33411a660ec59f260ddcdf8b01eae66a7bc"
+      },
+      {
+        "path": "ENVIRONMENTS.md",
+        "destination": "docs/ENVIRONMENTS.md",
+        "sha256": "4c90b6e1afc94f68103ed1ede7e9ba6c98139abd0b5d2841b1531561173aa74b",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "62659ae64e8232347cf4098114ab7b9113ff75d7"
+      },
+      {
+        "path": "CODING-RULES.md",
+        "destination": "docs/CODING-RULES.md",
+        "sha256": "60f2fb78695afbdd5ba79ba36be56a895f9bf31b7921c923c636fd241e06d1cd",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "6e9683d11d257dfc9fb0d567faff950818fdd4dd"
+      },
+      {
+        "path": "DOCUMENTATION.md",
+        "destination": "docs/DOCUMENTATION.md",
+        "sha256": "86eb87e1673a0cfc356eadc328163fedcecfbf2b2844acb0cd717dcfb8e01bab",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "f29867382011e3d46478f0f6e578720d48aa2a38"
+      },
+      {
+        "path": "TESTING.md",
+        "destination": "docs/TESTING.md",
+        "sha256": "151e4f65381e2773b3c89d41144bc865ccc5ea37bb1fa15c8c2911491ffa2772",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "6785cec736bb89f9790581058ef38915dc3f0cae"
+      },
+      {
+        "path": "DECISION-REGISTER.md",
+        "destination": "docs/DECISION-REGISTER.md",
+        "sha256": "eeebc133ea0869f6c17026dfd768221edde60fdbe63e0b76a2bb2e494f3f2630",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "2684bba33bbe219d8260c315c7278e4273bcfa0d"
+      },
+      {
+        "path": "drafts/README.md",
+        "destination": "README.md",
+        "sha256": "6918c637d3c7374c6eff061276de2a050c74db84a3e0de05ca9db100f76fce04",
+        "operation": "replace",
+        "baseline": {
+          "sha256": "14ffef8775bd4f6bf1760ebd44e5d52fca698b1a2b51e0c9cd4c3824487ba3ae",
+          "at_commit": "743559587f031880a45a284af69a3cd6854a25d8"
+        },
+        "git_blob_sha": "05cc7eab87b5a89678ecc93194d313beb134e575"
+      },
+      {
+        "path": "drafts/docs/README.md",
+        "destination": "docs/README.md",
+        "sha256": "7bf0b239e31b352859cd0534cc0828cc44d58174568ddffb45ec0ea1d1572313",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "ff32bf3b4ca4dfa6c9a130528a2e68405f2fda71"
+      },
+      {
+        "path": "drafts/AGENTS.md",
+        "destination": "AGENTS.md",
+        "sha256": "ef2c2e70534eae4e34a74981c1a609eac7b6498e45ab12d28115d407491cbb7c",
+        "operation": "create",
+        "baseline": {
+          "status": "absent_at_candidate_commit"
+        },
+        "git_blob_sha": "f076873a644683cae0361e358433392a1e746bcc"
+      },
+      {
+        "path": "drafts/CLAUDE.md",
+        "destination": "CLAUDE.md",
+        "sha256": "82c2747f97ae1c31de20691d79e7d3cf0459a699d96eb5df8b7f0971fe11ddf1",
+        "operation": "replace",
+        "baseline": {
+          "sha256": "7c29b96f882509442db775d0f72a3cf0933f55ec98a979118d81b1988cf03106",
+          "at_commit": "743559587f031880a45a284af69a3cd6854a25d8"
+        },
+        "git_blob_sha": "fb81687e78d2b5904499368ab6b99bce370d0854"
+      }
+    ],
+    "approval_evidence": {
+      "date": "2026-12-17",
+      "user_message": "いいよ",
+      "context": "直前にDEC-055改訂22文書の正式配置（新規20、README/CLAUDE更新2、削除0、コード変更0）への明示承認を求め、本人が承認。",
+      "approved_commit": "e20ac65caa1835b32d469713797ce5210eef0eca",
+      "decision_revision": "DEC-055"
+    }
   },
-  "note": "07 DEC-053の承認記録はprevious_basic_approvalに保存。09の修正方針は本人承認済み。改訂22候補の正確なハッシュと10配置先の承認待ち。candidate_commitにはHOME最終整理前の版があるため、最終候補はowned_filesのSHA-256とMANIFESTを含む最新コミットを参照。旧承認を新ハッシュの承認に流用しない。配置・削除・実装・公開は未承認。",
+  "note": "DEC-055改訂22件を本人が承認。10正式配置完了・全blob一致確認。旧規約2件とdocs/redesignの追跡記録を維持。11実装、片付け、main統合、本番公開は未承認。",
   "additional_selection": {
     "date": "2026-12-16",
     "decision": "追加文書なし。CIの独立文書も省略し、既存ENVIRONMENTS/CODING-RULES/TESTINGに従う。現行CI設定は変更しない。実装時にmiseとV2の標準検証・SSGに適合させる。",
@@ -311,7 +723,7 @@
     "documents": []
   },
   "review_stage": {
-    "status": "passed_content_review_pending_reapproval",
+    "status": "passed_and_approved",
     "review_date": "2026-12-17",
     "reviewed_revision": "DEC-055",
     "findings": [
@@ -352,7 +764,7 @@
       }
     ],
     "passed": true,
-    "revision_approval_pending": true,
+    "revision_approval_pending": false,
     "checks": {
       "documents": 22,
       "relative_links": 79,
@@ -495,7 +907,7 @@
     }
   },
   "placement_plan": {
-    "status": "awaiting_explicit_approval",
+    "status": "completed_verified",
     "decision_revision": "DEC-055",
     "documents": [
       {
@@ -709,5 +1121,18 @@
       "docs/redesign/の全作業記録（Git追跡）"
     ],
     "approval_evidence": null
+  },
+  "placement_result": {
+    "status": "verified",
+    "commit": "174a79218cf429619769022fc0b245324cb0a311",
+    "tree": "19021037821a0c7020a718fbfbfdc89aca301d2e",
+    "verified_documents": 22,
+    "added": 20,
+    "replaced": 2,
+    "deleted": 0,
+    "unexpected_changes": 0,
+    "verification": "正式配置先と承認候補コミットのGit blob SHA・modeを22件全て照合。元の候補内容と同一blobのため、記録済みSHA-256の対象と同一バイト列。配置前後の全blob差分も許可された22パスのみ。既存設定・ソースの変更なし。相対リンクは承認版の79件の検査結果を継承。",
+    "cleanup_status": "not_requested_retained",
+    "implementation_status": "not_authorized"
   }
 }

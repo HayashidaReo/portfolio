@@ -79,3 +79,6 @@
 | 置換 | CLAUDE.md | 日本語応答を維持し、旧規約全読込・定型発言からAGENTS参照へ変更 |
 
 維持：CODING_RULES.md、FUNCTIONAL_DESIGN.md等の既存文書（旧版扱い）、既存ソース・package.json・CI・vercel.json・本番設定、docs/redesign/のGit追跡記録。削除0件。既存2文書の変更前内容はGit履歴に残る。配置後は全22件を読み戻し・ハッシュ/リンク検証する。別途明示承認後にだけ配置。実装開始は別承認。
+
+## 10 配置実績（2026-12-17）
+DEC-055改訂候補の一括承認および配置承認取得。上記22件を計画どおり配置（新規20、置換2）。全22件の正式パスのGit blob SHA・modeと候補が一致。配置コミット 174a79218cf429619769022fc0b245324cb0a311。旧版のCODING_RULES.md・FUNCTIONAL_DESIGN.md、既存コード・設定、docs/redesign記録は維持。削除なし。11実装は未承認。
