@@ -219,6 +219,16 @@ test("StudyNote2詳細の公式サイト・一覧導線とキーボード往復"
   await expect(screens).toHaveCount(5);
   for (const screen of await screens.all()) {
     await screen.scrollIntoViewIfNeeded();
+    // 遅延画像はスクロール直後にまだリクエストが始まっていない場合がある。
+    await expect
+      .poll(
+        () =>
+          screen.evaluate(
+            (img: HTMLImageElement) => img.complete && img.naturalWidth > 0,
+          ),
+        { message: (await screen.getAttribute("src")) ?? "StudyNote2" },
+      )
+      .toBe(true);
     await screen.evaluate((img: HTMLImageElement) => img.decode());
   }
 
