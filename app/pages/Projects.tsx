@@ -35,7 +35,7 @@ export default function Projects() {
             アプリと開発の背景を見る <Arrow direction="right" />
           </span>
         </div>
-        <img src={studyNote.cover} width="600" height="440" alt="" />
+        <img src={studyNote.cover} width="512" height="512" alt="" />
       </Link>
       <section className={s.more} id="more">
         <h2>その他の作品</h2>

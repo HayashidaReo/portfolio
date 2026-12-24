@@ -1,7 +1,7 @@
 export const studyNote = {
   id: "study",
   detail: "study",
-  cover: "/works/study.svg",
+  cover: "/studynote2/app-icon.webp",
   label: "個人開発 / 成績管理アプリ",
   name: "StudyNote2",
   description:

@@ -74,8 +74,21 @@
   background: #1b478f;
   text-decoration: none;
 }
-.hero img {
+.icon {
+  display: block;
+  border-radius: 22%;
+  margin-bottom: 16px;
+}
+.features img {
+  display: block;
   width: 100%;
+  height: clamp(280px, 29vw, 460px);
+  object-fit: contain;
+  margin-bottom: 28px;
+}
+.hero > img {
+  justify-self: center;
+  width: min(68%, 290px);
   height: auto;
 }
 .example,
@@ -297,8 +310,8 @@
   .hero {
     padding: 8% 7% 4%;
   }
-  .hero img {
-    max-width: 360px;
+  .hero > img {
+    max-width: 220px;
     justify-self: center;
   }
   .hero h1 {

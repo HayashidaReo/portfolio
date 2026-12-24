@@ -80,6 +80,13 @@ export default function Study() {
       <Meta name={studyNote.name} description={studyNote.description} />
       <header className={s.hero}>
         <div>
+          <img
+            className={s.icon}
+            src={studyNote.cover}
+            width="64"
+            height="64"
+            alt=""
+          />
           <small>個人開発 / iOS・Android</small>
           <h1>StudyNote2</h1>
           <h2>次はどの科目を伸ばそう？</h2>
@@ -90,7 +97,12 @@ export default function Study() {
             StudyNote2 公式サイトへ <Arrow />
           </a>
         </div>
-        <img src={studyNote.cover} width="600" height="440" alt="" />
+        <img
+          src="/studynote2/mulch-univ.png"
+          width="1258"
+          height="2512"
+          alt="志望校を登録した一覧画面"
+        />
       </header>
       <WeightingExample />
       <section className={s.features}>
@@ -98,18 +110,39 @@ export default function Study() {
         <h2>模試が返ってきたら。</h2>
         <ol>
           <li>
+            <img
+              loading="lazy"
+              src="/studynote2/hero-main-screen.png"
+              width="1188"
+              height="2374"
+              alt="記録した成績の詳細と科目別の得点"
+            />
             <h3>成績表から記録する</h3>
             <p>
               成績表を撮影すると、AIが科目名や点数の入力を手伝います。模試や過去問の結果をまとめて残せます。
             </p>
           </li>
           <li>
+            <img
+              loading="lazy"
+              src="/studynote2/graph.png"
+              width="1162"
+              height="2295"
+              alt="科目ごとの得点率を比べる折れ線グラフ"
+            />
             <h3>伸びた科目を見つける</h3>
             <p>
               科目ごとに過去の点数をグラフで振り返れます。合計点が同じでも、前回からどこが伸びたかが分かります。
             </p>
           </li>
           <li>
+            <img
+              loading="lazy"
+              src="/studynote2/simulator.png"
+              width="1277"
+              height="2374"
+              alt="科目の点数を入力して換算後の合計を確認する画面"
+            />
             <h3>得点の目安を立てる</h3>
             <p>
               苦手な科目であと何点取れたら、目標に届くのか。科目別の点数を変えてシミュレーションできます。

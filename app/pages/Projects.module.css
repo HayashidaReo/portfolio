@@ -50,8 +50,10 @@
   font-size: clamp(15px, 1.25vw, 19px);
 }
 .feature img {
-  display: block;
-  width: 100%;
+  justify-self: center;
+  border-radius: 22%;
+  box-shadow: 0 18px 44px #16428729;
+  width: 55%;
   height: auto;
 }
 .feature span {

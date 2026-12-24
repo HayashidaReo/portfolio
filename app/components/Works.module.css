@@ -94,6 +94,12 @@
   background: linear-gradient(110deg, #e2f3ff, #95c4fa);
   color: #143d87;
 }
+.study .art img {
+  inset: 16% 14% auto auto;
+  width: auto;
+  height: 68%;
+  border-radius: 22%;
+}
 .study .art span {
   font-size: 7.6cqw;
 }
@@ -145,6 +151,13 @@
     height: 74%;
     top: 3%;
     object-position: center;
+  }
+  .study .art img {
+    right: 0;
+    left: 0;
+    margin: auto;
+    height: 60%;
+    top: 9%;
   }
   .amerci .art span,
   .study .art span {
