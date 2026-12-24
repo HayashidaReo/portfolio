@@ -6,9 +6,9 @@
   min-height: min(82svh, 900px);
 }
 .hero h1 {
-  font-size: min(8.18vw, 126px);
+  font-size: min(7.9vw, 122px);
   line-height: 0.92;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.052em;
   font-weight: 850;
   margin-left: -0.05em;
 }
@@ -88,7 +88,7 @@
     padding: 46px 0 20px;
   }
   .hero h1 {
-    font-size: 14.5vw;
+    font-size: 14vw;
   }
   .name {
     margin-top: 15px;

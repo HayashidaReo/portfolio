@@ -1,3 +1,4 @@
+import Flame from "./scene/Flame";
 import { Link } from "react-router";
 import { Meta } from "../components/Meta";
 import { Works } from "../components/Works";
@@ -34,7 +35,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div className={s.scene} />
+        <Flame />
       </section>
       <section id="works" className={s.section}>
         <h2>Explore</h2>

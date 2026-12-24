@@ -58,8 +58,3 @@ button {
   cursor: pointer;
   color: inherit;
 }
-@media (prefers-reduced-motion: no-preference) {
-  html:focus-within {
-    scroll-behavior: smooth;
-  }
-}

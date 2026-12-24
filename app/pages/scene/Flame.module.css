@@ -1,0 +1,33 @@
+.frame {
+  position: relative;
+  aspect-ratio: 1;
+  width: 104%;
+  margin-left: -2%;
+  background: center/contain no-repeat url("/flame.png");
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y pinch-zoom;
+}
+.stage > div,
+.stage canvas {
+  touch-action: pan-y pinch-zoom !important;
+}
+.frame button {
+  position: absolute;
+  right: 6%;
+  bottom: 3%;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #777;
+  background: var(--bg);
+  border-radius: 50%;
+  font-size: 15px;
+}
+@media (max-width: 760px) {
+  .frame {
+    width: min(100%, 390px);
+    margin: 0 auto;
+  }
+}
