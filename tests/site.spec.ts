@@ -1,0 +1,73 @@
+import { expect, test } from "@playwright/test";
+import { paths } from "../app/site/paths";
+test("主要導線と直接アクセス、戻る、404", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/");
+  await expect(page.locator("canvas")).toHaveCount(0);
+  await page.getByRole("link", { name: /Amerci/ }).click();
+  await page.getByRole("link", { name: /Excel業務/ }).click();
+  await expect(page).toHaveURL(paths.excel);
+  await page.reload();
+  await expect(page.locator("h1")).toHaveText("Excel業務の自動化");
+  await page.goBack();
+  await expect(page.locator("h1")).toHaveText("Amerci");
+  expect((await page.goto("/not-a-page"))?.status()).toBe(404);
+  await page.getByRole("link", { name: "ホームへ戻る" }).click();
+  await expect(page).toHaveURL("/");
+  expect(errors).toEqual([]);
+});
+test("狭幅でのメニューとEscape", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/");
+  const toggle = page.locator("summary");
+  await toggle.click();
+  await page.keyboard.press("Escape");
+  await expect(toggle).toBeFocused();
+  await expect(page.locator("details")).not.toHaveAttribute("open", "");
+  await toggle.click();
+  await page.getByRole("link", { name: "教育活動", exact: true }).click();
+  await expect(page.locator("h1")).toHaveText("子ども・教育活動");
+});
+test("JSなしの全ページと320px表示", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    baseURL,
+    viewport: { width: 320, height: 720 },
+  });
+  for (const path of Object.values(paths)) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(200);
+    await expect(page.locator("main h1")).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      path,
+    ).toBeLessThanOrEqual(320);
+    await page.locator("summary").click();
+    await expect(page.locator("details nav a")).toHaveCount(5);
+  }
+  await page.close();
+});
+test("WebGLなしで本文と静止画が利用できる", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await page.goto("/");
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator("canvas")).toHaveCount(0);
+  expect((await page.request.get("/flame.png")).ok()).toBeTruthy();
+});
+test("メールのみの連絡先とStudyNote2公式サイト", async ({ page }) => {
+  await page.goto("/contact");
+  await expect(page.locator('main a[href^="mailto:"]')).toHaveAttribute(
+    "href",
+    "mailto:hayashida.dev@gmail.com",
+  );
+  await expect(page.locator('main a[href^="http"]')).toHaveCount(0);
+  await page.goto(paths.study);
+  await expect(page.getByRole("link", { name: /公式サイト/ })).toHaveAttribute(
+    "href",
+    "https://studynote2.com/",
+  );
+});

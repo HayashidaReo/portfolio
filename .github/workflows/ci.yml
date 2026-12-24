@@ -1,49 +1,26 @@
 name: CI
-
 on:
   push:
-    branches:
-      - main
-      - develop
+    branches: [main, develop, redesign/v2]
   pull_request:
-    branches:
-      - main
-      - develop
-
+    branches: [main, develop, redesign/v2]
+permissions:
+  contents: read
 jobs:
-  test-and-build:
-    name: Test and Build
+  verify:
     runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        node-version: [20.x]
-
+    timeout-minutes: 20
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v3
+      - run: mise exec -- node --version && mise exec -- npm --version
+      - run: mise exec -- npm ci
+      - run: mise exec -- npx playwright install --with-deps chromium firefox webkit
+      - run: mise exec -- npm run check
+        env:
+          VITE_SITE_URL: https://portfolio.example
+      - uses: actions/upload-artifact@v4
         with:
-          node-version: ${{ matrix.node-version }}
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run linter
-        run: npm run lint
-
-      - name: Run tests
-        run: npm test -- --run
-
-      - name: Build project
-        run: npm run build
-
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-output
-          path: dist/
+          name: static-test-build
+          path: build/client/
           retention-days: 3
