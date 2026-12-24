@@ -59,7 +59,7 @@ flowchart TD
 
 現時点の案は公開HTML15ルート（Amerci子詳細3件を含む。その他の追加詳細・404は別）。インターン4件は一覧内の簡潔な紹介に決定し、専用詳細ルートは設けない（DEC-043）。旧サイトの詳細URLは移行時に確認し、必要な互換性・リダイレクトを別途設計する。Amerciは親ページ＋3子詳細の4ページ構成を採用済み。StudyNote、フリマネ、イカすメモ、Link App、ゴージャスな国名クイズ、数字当てゲーム、ジャストストップ！、V2ポートフォリオは一覧に簡易掲載。活動一覧のサッカーコーチ・MAGMA RESORTは中規模紹介、学童・塾講師は簡易紹介。他4件の専用ルートは初期対象外。追加する場合は仕様変更として確認する。全22件の掲載は22個の専用ページを意味しない。詳細のない項目はカードを無意味なリンクにしない。存在しないルートは404。
 
-旧URLは現時点では未調査。新規設計に依存させず、公開移行時に外部公開済みのURLだけを調査し、必要に応じて恒久リダイレクトを個別定義する。既存リンク・ドメインを破壊しないことを優先。旧名称は新規ページの見出しに使用しない。
+旧コードから抽出した候補は末尾を参照。新規設計に依存させず、公開移行時に外部公開済みのURLだけを調査し、必要に応じて恒久リダイレクトを個別定義する。既存リンク・ドメインを破壊しないことを優先。旧名称は新規ページの見出しに使用しない。
 
 ## 3. ディレクトリ構成（新規実装時の候補）
 
@@ -180,7 +180,7 @@ type EntrySummary = {
 - sitemap：公開済みの正規URLのみ、404・プレビュー・非掲載を除外。robots.txtと整合。更新日を捏造しない。
 - Vercel：既存プロジェクト継続、静的出力を配信対象にする。実行時Functionsは不要。現行のbuild command/output directory/framework preset/production branch/URL設定は未調査。実装後に静的出力・プレビューの検証を行い、承認後に本番切替。Vercelの自動プレビューが発生する可能性を考慮し、公開前素材はpushしない。プレビューの検索除外・アクセス制御を確認する。
 - 404：未知URLで実際のHTTP 404と復帰導線を提供する。SPA fallbackで全URLを200にしない。ホスト側404.html等の挙動を実機検証し、クライアント内のnot-foundとも一致させる。末尾スラッシュの正規化、直接URL、ルートデータファイル・assetsの配信を確認する。
-- 現行vercel.jsonは全URLをindex.htmlへrewriteしている。V2のSSG・真のHTTP 404と衝突するため実装時に見直し、旧設定をそのまま継承しない。既存CIもNode20/dist/旧scriptsのためENVIRONMENTSとTESTINGに従い更新する。GitHub上のVercel successは連携動作の証拠だが本番自動公開条件・CI合格は未確認。
+- 旧版のvercel.jsonは全URLをindex.htmlへrewriteするためV2から除外済み。既存CIもNode20/dist/旧scriptsのためENVIRONMENTSとTESTINGに従い更新する。GitHub上のVercel successは連携動作の証拠だが本番自動公開条件・CI合格は未確認。
 - HTTPS、キャッシュ、ハッシュ付き資産、セキュリティヘッダーは実装・公開前に確認。更新時に旧HTMLと新アセットの不整合を避け、ロールバック方法を確認。既存本番やDNS・プランを勝手に変更しない。Hobbyの用途適合性を公開前に確認する。
 
 ## 6. インタラクションの境界
@@ -208,4 +208,24 @@ HTML/CSSでコンテンツとナビゲーションを先に成立させ、演出
 
 新規実績は一覧メタ情報、必要なら専用TSX/CSS/ルート/SEO/素材を追加。公開前に件数・表示順・ルート・プリレンダー・sitemapを検証。本文の表現・レイアウト変更は原則当該ページのファイルに限定。既存の共通部品へ強制的に合わせない。
 
-基本構成・責務・最小共通化・15ルートを採用済み。代表・掲載粒度は各Featureと決定記録に従う。現行URL一覧、Vercel本番条件・プラン、公開連絡先、画像許可、ライブラリ実版・互換性は保留し、実装・公開前に確認する。独立CI/運用/実装計画文書は初期追加しない。実装・本番公開は別承認。
+基本構成・責務・最小共通化・15ルートを採用済み。代表・掲載粒度は各Featureと決定記録に従う。実配信中のURL一覧、Vercel本番条件・プラン、公開連絡先、画像許可、ライブラリ実版・互換性は保留し、実装・公開前に確認する。独立CI/運用/実装計画文書は初期追加しない。実装・本番公開は別承認。
+
+## 旧サイトからの移行候補（未確定）
+
+旧版 8d6af40 の src/data とセクションIDから抽出。実際の公開履歴と移行先を確認してから転送を設定する。複数のIDはカンマ区切り。下表の転送元を新規公開ルートやsitemapに加えない。
+
+| 旧パスの接頭辞 | ID | 移行先案 |
+|---|---|---|
+| /works/ | studynote2 | /projects/studynote2 |
+| /works/ | matchub | /professional/nikken-next |
+| /works/ | amerci-official-app | /professional/amerci/mobile-app |
+| /works/ | studynote, flima-manager, ikasu-memo, link-app, country-quiz, number-guessing-game, just-stop | /projects の対応項目 |
+| /works/ | portfolio-website | 旧版とV2の違いを明示できれば /projects、なければ404 |
+| /works/ | warikan-app, matching-app, github-app | 非掲載のため404 |
+| /careers/ | Amerci | /professional/amerci |
+| /careers/ | teamlab, starup, gonmura, nagase | /professional の対応項目 |
+| /careers/ | university | 旧詳細の公開有無を確認。対応する経歴があれば /about |
+| /# | about, contact, career, works | 順に /about、/contact、/professional、Homeの3領域入口 |
+| /# | skills, social | 対応情報の有無を確認し、なければHomeで主要導線を表示 |
+
+ハッシュはサーバーに届かない。Home内の対応位置に旧IDを残すか、ブラウザ側で補助し、JS無効でも通常リンクから移動可能にする。旧版のpublicやdistを一括で持ち込まず、使用許可を確認した素材だけを選ぶ。
