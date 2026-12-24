@@ -1,3 +1,4 @@
+import { Arrow } from "../components/Arrow";
 import Flame from "./scene/Flame";
 import { Link } from "react-router";
 import { Meta } from "../components/Meta";
@@ -14,24 +15,24 @@ export default function Home() {
       />
       <section className={s.hero}>
         <div>
-          <h1>
+          <div className={s.name}>林田 怜大</div>
+          <h1 lang="en">
             REO
             <br />
             HAYASHIDA.
           </h1>
-          <div className={s.name}>林田 怜大</div>
           <h2>好奇心を、原動力に。</h2>
           <p>
-            システム開発、個人開発、子どもたちとの活動。
+            仕事では業務システム、個人では学習アプリを開発。
             <br />
-            興味を持ったことを、自分の手で形にしています。
+            キャンプでは子どもたちと一緒に山や海へ。
           </p>
           <div className={s.actions}>
             <a href="#works">
-              実績・活動を見る <span aria-hidden>↓</span>
+              実績・活動を見る <Arrow direction="down" />
             </a>
             <Link to="/about">
-              プロフィール <span aria-hidden>↗</span>
+              プロフィール <Arrow />
             </Link>
           </div>
         </div>
@@ -46,7 +47,7 @@ export default function Home() {
                 0{i + 1} / {sections[c][1]}
               </small>
               <h3>
-                {sections[c][0]} <span aria-hidden>↗</span>
+                {sections[c][0]} <Arrow />
               </h3>
               <p>{sections[c][2]}</p>
             </Link>
