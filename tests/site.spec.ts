@@ -94,3 +94,33 @@ test("ホームの活動領域と代表実績、メールの導線", async ({ pa
     "mailto:hayashida.dev@gmail.com",
   );
 });
+
+test("代表6件の図と境界幅でのレイアウト", async ({ page }) => {
+  await page.goto("/");
+  const images = page.locator("main img");
+  await expect(images).toHaveCount(6);
+  for (const image of await images.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        image.evaluate(
+          (element) =>
+            element instanceof HTMLImageElement && element.naturalWidth > 0,
+        ),
+      )
+      .toBe(true);
+  }
+  for (const width of [320, 375, 700, 701, 760, 761, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      String(width),
+    ).toBeLessThanOrEqual(width);
+    const lines = await page
+      .locator("h1")
+      .evaluate(
+        (el) => el.clientHeight / parseFloat(getComputedStyle(el).lineHeight),
+      );
+    expect(lines, String(width)).toBeCloseTo(2, 1);
+  }
+});

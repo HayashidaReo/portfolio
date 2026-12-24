@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 410">
+ <defs>
+  <linearGradient id="red" x2=".9" y2=".4"><stop stop-color="#f49c6e"/><stop offset=".5" stop-color="#f5552d"/><stop offset="1" stop-color="#ad1510"/></linearGradient>
+  <path id="wave" d="M-100 330C180 390 260-70 480 20S660 300 840 120"/>
+  <g id="band"><use href="#wave"/><use href="#wave" y="8"/><use href="#wave" y="16"/><use href="#wave" y="24"/><use href="#wave" y="32"/><use href="#wave" y="40"/></g>
+  <g id="flow"><use href="#band"/><use href="#band" transform="translate(2 48) skewX(3)"/><use href="#band" transform="translate(4 96) skewX(6)"/><use href="#band" transform="translate(6 144) skewX(9)"/></g>
+ </defs>
+ <path fill="#260c0a" d="M0 0h700v410H0z"/>
+ <g fill="none" stroke="url(#red)" stroke-width="2.6"><use href="#flow"/><use href="#flow" transform="translate(740 28) scale(-1 .88)" opacity=".7"/></g>
+</svg>

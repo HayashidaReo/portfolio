@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { paths } from "../site/paths";
 import type { Entry } from "../content/entries";
 import s from "./Works.module.css";
+import { Arrow } from "./Arrow";
 export function Works({ items }: { items: Entry[] }) {
   return (
     <div className={s.list}>
@@ -9,10 +10,12 @@ export function Works({ items }: { items: Entry[] }) {
         item.detail ? (
           <Link className={s[item.id]} key={item.id} to={paths[item.detail]}>
             <div className={s.art} aria-hidden>
+              <img src={item.cover} alt="" loading="lazy" />
               <span>{item.name}</span>
             </div>
+            <small>{item.label}</small>
             <h3>
-              {item.name} <span aria-hidden>↗</span>
+              {item.name} <Arrow />
             </h3>
             <p>{item.description}</p>
           </Link>

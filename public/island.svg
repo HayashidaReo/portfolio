@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440"><path fill="#597d93" d="M0 0h800v440H0z"/><circle fill="#ffe3a9" cx="210" cy="105" r="53"/><path fill="#194860" d="M0 255h800v185H0z"/><path fill="#163440" d="M260 310 430 250 480 210 520 225 570 155 620 175 790 310Z"/><path stroke="#a9cfdd" stroke-width="5" d="M120 285h170m-215 50h116m-30 43h120m244-34h140m-37 56h90"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470">
+ <defs>
+  <linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#3c6380"/><stop offset=".6" stop-color="#ed9873"/></linearGradient>
+  <linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#3c7486"/><stop offset="1" stop-color="#122f48"/></linearGradient>
+  <path id="gull" d="M0 0q15-2 20 8Q30-2 42 0" fill="none" stroke="#1a3341" stroke-width="3"/>
+ </defs>
+ <path fill="url(#sunset)" d="M0 0h800v470H0z"/>
+ <circle fill="#ffdda0" cx="178" cy="132" r="72"/>
+ <path fill="#ffc69e" opacity=".6" d="M0 137h216l-59-8-70-4-87 9ZM131 166h267l-121-11-61 6Z"/>
+ <use href="#gull" x="443" y="89"/><use href="#gull" transform="translate(499 64) scale(.72)"/><use href="#gull" transform="translate(486 119) scale(.48)"/>
+ <path fill="#51607a" d="M0 232 81 246 134 259 428 241 514 183 614 217 800 178V307H0Z"/>
+ <path fill="url(#ocean)" d="M0 263h800v207H0z"/>
+ <path stroke="#ffcf91" stroke-linecap="round" opacity=".78" stroke-width="4" d="M96 269h159m-122 8h84m-132 9h152m-72 10h105m-165 12h77m-36 12h78m-117 11h121m-53 13h72m-124 21h87m-21 12h42m-85 26h72"/>
+ <path fill="#172f40" d="M243 315 356 293 450 226 493 229 559 168 603 157 652 187 699 246 800 282V315Z"/>
+ <path fill="#285056" d="M518 305 603 157 652 187 699 246 800 282V314Z"/>
+ <path fill="#ddb27e" d="M257 312 770 304 800 314 261 323Z"/>
+ <path fill="#ffdc9a" d="M523 342 571 280 619 342Z"/><path fill="#c0784a" d="M571 280 630 286 683 341 619 342Z"/><path fill="#603826" d="M542 344 571 296 598 344Z"/>
+ <path fill="#102637" d="M800 334 487 342 356 372 537 409 312 470H800Z"/>
+ <path stroke="#85b1b9" stroke-width="3" d="M27 352h73m188 40h116M38 435h187m-10-65h94"/>
+</svg>

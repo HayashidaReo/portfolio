@@ -22,13 +22,14 @@ export type Entry = {
   id: string;
   name: string;
   description: string;
-  detail?: Page;
-};
+} & ({ detail: Page; cover: string; label: string } | { detail?: never });
 export const entries: Record<Category, Entry[]> = {
   professional: [
     {
       id: "amerci",
       detail: "amerci",
+      cover: "/works/amerci.svg",
+      label: "実務 / 業務改善・アプリ開発",
       name: "Amerci",
       description:
         "店舗の発注・在庫管理を支えるシステムの改善と再構築、公式アプリの開発。",
@@ -36,6 +37,8 @@ export const entries: Record<Category, Entry[]> = {
     {
       id: "magma",
       detail: "magma",
+      cover: "/works/magma.svg",
+      label: "実務 / 採用管理システム",
       name: "MAGMA HIRE",
       description:
         "採用にまつわる複雑な業務を整理し、採用管理システムを設計・開発。",
@@ -43,6 +46,8 @@ export const entries: Record<Category, Entry[]> = {
     {
       id: "nikken",
       detail: "nikken",
+      cover: "/works/nikken.svg",
+      label: "実務 / 大会運営システム",
       name: "NIKKEN NEXT",
       description:
         "日本拳法の大会運営を支えるシステムを、運営側と協働して開発。",
@@ -75,6 +80,8 @@ export const entries: Record<Category, Entry[]> = {
     {
       id: "study",
       detail: "study",
+      cover: "/works/study.svg",
+      label: "個人開発 / 成績管理アプリ",
       name: "StudyNote2",
       description:
         "テストの結果を記録し、成績の変化を振り返るための学習アプリ。",
@@ -126,6 +133,8 @@ export const entries: Record<Category, Entry[]> = {
     {
       id: "nature",
       detail: "nature",
+      cover: "/hills.svg",
+      label: "教育活動 / 自然体験",
       name: "自然学校",
       description:
         "宿泊を伴う自然体験で、子ども一人ひとりの支援から全体運営までを経験。",
@@ -133,6 +142,8 @@ export const entries: Record<Category, Entry[]> = {
     {
       id: "pal",
       detail: "pal",
+      cover: "/island.svg",
+      label: "教育活動 / キャンプ運営",
       name: "People Active Life",
       description:
         "無人島や雪山を舞台に、子どもたちと過ごすキャンプの企画と運営。",
