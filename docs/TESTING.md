@@ -87,3 +87,10 @@ macOSで `mise exec -- npm run check` を実行。型検査・Lint・Vitest 2件
 
 - StudyNote2詳細で公式アイコンと画面4点の読み込みを検査。ACT-01・04の一覧の代表2件、その他4件の見出し、#resort、キーボードによる一覧・詳細間の往復を確認。JS無効時は全ページで320px幅の見出しと横幅を検査。
 - Chromiumで個人開発と教育活動の一覧・詳細計5ページを320、375、760、761、850、851、1024、1440 CSS pxで確認。ページの横はみ出しなし。実機・本番配信・教育活動の原稿や素材の公開承認は未確認。
+
+## 2026-12-24 フェーズ16（cb3d4c5、0535aad）
+
+macOSで `mise exec -- npm run check` を実行。型検査・Lint・Vitest 2件・静的生成と15ページの検査が合格。Chromium 19件、WebKit 18件が合格。Firefoxは起動時の `Could not find profile folder.` で18件を実行できず、全体は未合格。
+
+- Aboutの氏名、趣味4件、3領域とStudyNote2へのリンクを検査。JavaScript無効でAboutからContactへ移動し、メール表記とフォームがないことを確認。メールからホームへのリンクにTab（macOS WebKitはOption+Tab）で移動し、Enterでホームに戻る操作を確認。メール送信はしていない。
+- Chromiumで両ページの幅320、375、760、761、850、1024、1440、1920 CSS pxを確認。横はみ出し、アドレスの折り返しなし。実機・本番環境・About原稿と素材の本人確認は未実施。
