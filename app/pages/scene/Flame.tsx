@@ -32,7 +32,8 @@ export default function Flame() {
   const [ready, setReady] = useState(false);
   const fail = useCallback(() => setFailed(true), []);
   const show = useCallback(() => setReady(true), []);
-  const running = enabled && visible && !failed && !paused;
+  const mounted = enabled && !failed && !paused && (visible || ready);
+  const running = mounted && visible;
   useEffect(() => {
     setPaused(pausedDuringVisit);
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -69,7 +70,7 @@ export default function Flame() {
     };
   }, [fail]);
   useEffect(() => {
-    if (!running) {
+    if (!mounted) {
       setReady(false);
       return;
     }
@@ -77,18 +78,18 @@ export default function Flame() {
       const timer = setTimeout(fail, 8000);
       return () => clearTimeout(timer);
     }
-  }, [running, ready, fail]);
+  }, [mounted, ready, fail]);
   return (
     <div ref={frame} className={s.frame}>
       <div
         aria-hidden
         className={s.stage}
-        style={{ opacity: ready && running ? 1 : 0 }}
+        style={{ opacity: ready && mounted ? 1 : 0 }}
       >
-        {running && (
+        {mounted && (
           <Boundary onFail={fail}>
             <Suspense fallback={null}>
-              <FlameCanvas onReady={show} onFail={fail} />
+              <FlameCanvas active={running} onReady={show} onFail={fail} />
             </Suspense>
           </Boundary>
         )}
@@ -102,7 +103,17 @@ export default function Flame() {
             setPaused(!paused);
           }}
         >
-          <span aria-hidden>{paused ? "▶" : "Ⅱ"}</span>
+          <svg
+            aria-hidden
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="currentColor"
+          >
+            <path
+              d={paused ? "M4 2 14 8 4 14Z" : "M4 2H6V14H4ZM10 2H12V14H10Z"}
+            />
+          </svg>
         </button>
       )}
     </div>

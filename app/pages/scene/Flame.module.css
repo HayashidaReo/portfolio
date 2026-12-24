@@ -31,3 +31,16 @@
     margin: 0 auto;
   }
 }
+.frame button {
+  display: grid;
+  place-items: center;
+}
+.frame button:hover {
+  background: #292929;
+  border-color: #eee;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage {
+    transition: opacity 0.18s ease-out;
+  }
+}

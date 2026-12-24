@@ -27,32 +27,34 @@ float swirl(vec2 p){
 void main(){
   vec2 p=vUv-vec2(.50,.15);
   float y=max(0.,p.y);
-  float t=time*.38;
+  float t=time*.32;
   float x=p.x-lean*y*y*.14;
-  float bend=swirl(vec2(y*3.2-t,.28*t+7.))*.52*y;
+  float bend=swirl(vec2(y*3.2-t,.28*t+7.))*.43*y;
   vec2 flow=vec2((x-bend)*5.,y*3.6-t);
   float a=swirl(flow+vec2(t*.09,0.));
   float b=swirl(flow*1.8+vec2(4.*a,t*.65));
-  float w=x-bend+(a*.33+b*.115)*(.27+y);
+  float w=x-bend+(a*.33+b*.115)*(.14+y);
   float h=y+.17*a+.12*b;
   float base=smoothstep(-.018,.05,p.y-2.45*w*w-.009*a);
   float heat=0.;
   // Thin hot edges around each tongue, tapering into a common base.
   for(int i=0;i<5;i++){
     float k=float(i)-2.;
-    float life=.72-.144*abs(k)+.058*sin(t*2.+k*4.);
+    float life=.76-.122*abs(k)+.065*sin(t*2.+k*4.)+.05*sin(k*7.2+t*3.3);
     float rise=clamp(h/life,0.,1.);
-    float center=k*(.037+y*.047)+sin(k*3.7+y*12.-t*1.7)*y*.046;
+    float center=k*(.032+y*.089)+sin(k*3.7+y*12.-t*1.7)*y*.074;
     float radius=(.054+.025*sin(9.*y+k))*(1.-rise);
-    float d=abs(w-center+b*.023*k)-radius;
+    // The outer sheets fold at different speeds as the hot gas rises.
+    float fold=sin(19.*y-3.3*t+k*1.9+5.*a);
+    float d=abs(w-center+b*.036*k+fold*y*.035)-radius;
     float edge=exp(-abs(d)*175.);
     float body=1.-smoothstep(-.009,.009,d);
-    heat+=(.67*edge+.26*body+.14*exp(-abs(d)*45.))*(1.-smoothstep(.33,1.,rise));
+    heat+=(.74*edge+.15*body+.105*exp(-abs(d)*40.))*(1.-smoothstep(.35,1.,rise))*(.87+.23*fold);
   }
-  heat=base*(heat+1.1*exp(-55.*w*w-9.*y));
-  vec3 glow=vec3(.35,.096,.012)*exp(-length(p*vec2(5.,3.4)-vec2(0.,.6))*1.55);
-  glow+=vec3(.55,.15,.01)*exp(-length(p*vec2(7.,72.)));
-  vec3 color=vec3(1.-exp(-heat*4.),1.-exp(-heat*1.05),1.-exp(-heat*heat*.25));
+  heat=base*(heat+1.25*exp(-94.*w*w-7.*y));
+  vec3 glow=vec3(.42,.11,.018)*exp(-length(p*vec2(5.,3.4)-vec2(0.,.6))*1.55);
+  glow+=vec3(.46,.12,.016)*exp(-length(p*vec2(9.,95.)));
+  vec3 color=vec3(1.-exp(-heat*4.),1.-exp(-heat*1.05),1.-exp(-heat*heat*.34));
   float fade=1.-smoothstep(.33,.5,max(abs(vUv.x-.5),abs(vUv.y-.5)));
   gl_FragColor=vec4(vec3(12./255.)+(color+glow)*fade,1.);
 }
