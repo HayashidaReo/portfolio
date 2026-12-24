@@ -1,3 +1,5 @@
+import "./styles/global.css";
+import { Shell } from "./components/Shell";
 import { Links, Outlet, Scripts, ScrollRestoration } from "react-router";
 import type { ReactNode } from "react";
 export function Layout({ children }: { children: ReactNode }) {
@@ -18,5 +20,9 @@ export function Layout({ children }: { children: ReactNode }) {
   );
 }
 export default function App() {
-  return <Outlet />;
+  return (
+    <Shell>
+      <Outlet />
+    </Shell>
+  );
 }

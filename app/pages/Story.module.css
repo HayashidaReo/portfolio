@@ -1,0 +1,65 @@
+.page {
+  padding: clamp(55px, 8vw, 128px) 0 24px;
+}
+.page small {
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.page h1 {
+  font-size: clamp(36px, 6.5vw, 100px);
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+  margin: 24px 0 32px;
+  text-wrap: balance;
+}
+.page > p {
+  font-size: clamp(17px, 1.65vw, 25px);
+  max-width: 38em;
+}
+.page > section {
+  margin: 64px 0;
+}
+.page > section:has(> h2) {
+  max-width: 860px;
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+}
+.page h2 {
+  font-size: clamp(24px, 3vw, 42px);
+  letter-spacing: -0.035em;
+  margin-bottom: 20px;
+}
+.page a:not(:has(h3)) {
+  display: inline-block;
+  padding: 14px 0;
+  margin-right: 24px;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.page img {
+  width: 100%;
+  display: block;
+  max-width: 920px;
+  margin: 56px 0 0;
+}
+.page ol {
+  padding: 0;
+  list-style-position: inside;
+}
+.page li {
+  font-size: clamp(17px, 2vw, 28px);
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.page dl {
+  display: grid;
+  gap: 12px 32px;
+  grid-template-columns: auto 1fr;
+  line-height: 2;
+}
+.page dd {
+  margin: 0;
+  color: var(--muted);
+}

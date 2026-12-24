@@ -1,0 +1,99 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 54px 28px;
+  margin-top: 40px;
+}
+.list h3 {
+  font-size: clamp(21px, 2.2vw, 36px);
+  letter-spacing: -0.04em;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+.list article {
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+}
+.list p {
+  font-size: 15px;
+  max-width: 48em;
+}
+.art {
+  background: #202020;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2;
+  overflow: hidden;
+  margin-bottom: 22px;
+  container-type: inline-size;
+}
+.art span {
+  font-size: 9cqw;
+  letter-spacing: -0.065em;
+  font-weight: 800;
+}
+.amerci,
+.study {
+  grid-column: 1/-1;
+}
+.amerci .art,
+.study .art {
+  aspect-ratio: 3;
+}
+.amerci .art {
+  background: repeating-linear-gradient(
+    120deg,
+    #e8e2d5,
+    #d7cebd 20%,
+    #e8e2d5 40%
+  );
+  color: #473529;
+}
+.amerci .art span {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 15cqw;
+}
+.magma .art {
+  background: repeating-radial-gradient(
+    ellipse at 10% 120%,
+    #371810 0,
+    #84362b 6%,
+    #421d15 7%
+  );
+}
+.nikken .art {
+  background: linear-gradient(
+    120deg,
+    #161b30 42%,
+    #465377 42% 55%,
+    #161b30 55%
+  );
+  font-style: italic;
+}
+.study .art {
+  background:
+    radial-gradient(circle at 68% 140%, #cdefff 0 30%, transparent 31%),
+    linear-gradient(130deg, #82c7fe, #dceeff);
+  color: #154484;
+}
+.nature .art,
+.pal .art {
+  background: url("/hills.svg") center/cover;
+  text-shadow: 0 2px 16px #121d1c;
+}
+.pal .art {
+  background-image: url("/island.svg");
+}
+@media (max-width: 700px) {
+  .list {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .amerci .art,
+  .study .art {
+    aspect-ratio: 2;
+  }
+}
