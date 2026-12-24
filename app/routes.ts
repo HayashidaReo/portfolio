@@ -2,7 +2,8 @@ import { index, route, type RouteConfig } from "@react-router/dev/routes";
 import { paths as p } from "./site/paths";
 export default [
   index("pages/Home.tsx"),
-  ...(["professional", "projects", "activities"] as const).map((id) =>
+  route(p.professional, "pages/Professional.tsx"),
+  ...(["projects", "activities"] as const).map((id) =>
     route(p[id], "pages/Category.tsx", { id }),
   ),
   route(p.amerci, "pages/Amerci.tsx"),

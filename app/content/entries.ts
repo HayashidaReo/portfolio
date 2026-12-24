@@ -50,30 +50,31 @@ export const entries: Record<Category, Entry[]> = {
       label: "実務 / 大会運営システム",
       name: "NIKKEN NEXT",
       description:
-        "日本拳法の大会運営を支えるシステムを、運営側と協働して開発。",
+        "大会運営側と方針を相談し、日本拳法の大会運営支援システムを単独で開発。",
     },
     {
       id: "starup",
       name: "STARUP",
-      description: "ReactとNext.jsを使い、SaaSの不具合修正と機能改善を担当。",
+      description:
+        "SaaSの不具合修正と機能改善を担当しました。ReactとNext.jsを使った開発を通じて、既存のTypeScriptコードを読み解く経験を積みました。",
     },
     {
       id: "teamlab",
       name: "チームラボ",
       description:
-        "Flutterの通知画面をデータ層からUIまで実装。デザイナーと仕様を調整しました。",
+        "Flutterで通知画面を担当しました。デザイナーと表示の仕様を調整しながら、データの取得から画面表示までを実装しました。",
     },
     {
       id: "gonmura",
       name: "Gonmura",
       description:
-        "管理画面を設計・実装し、Firebaseで扱うFAQのデータ構造を改善。",
+        "Flutterで管理画面を設計・実装しました。FAQの管理方法を見直し、Firebaseに保存するデータ構造の変更を提案して実装しました。",
     },
     {
       id: "nagase",
       name: "ナガセ",
       description:
-        "PythonとDjangoでバッチ処理を任意に実行する機能を提案・実装し、手順を文書化。",
+        "必要なタイミングでバッチ処理を実行できる機能を提案し、PythonとDjangoで実装しました。運用する人のために、実行手順も文書にまとめました。",
     },
   ],
   projects: [
