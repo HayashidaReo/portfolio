@@ -3,9 +3,8 @@ import { paths as p } from "./site/paths";
 export default [
   index("pages/Home.tsx"),
   route(p.professional, "pages/Professional.tsx"),
-  ...(["projects", "activities"] as const).map((id) =>
-    route(p[id], "pages/Category.tsx", { id }),
-  ),
+  route(p.projects, "pages/Projects.tsx"),
+  route(p.activities, "pages/Category.tsx", { id: "activities" }),
   route(p.amerci, "pages/Amerci.tsx"),
   route(p.excel, "pages/Excel.tsx"),
   route(p.flutter, "pages/Flutter.tsx"),

@@ -1,3 +1,4 @@
+import { studyNote, archive } from "./projects";
 import type { Page } from "../site/paths";
 export const categories = ["professional", "projects", "activities"] as const;
 export type Category = (typeof categories)[number];
@@ -77,59 +78,7 @@ export const entries: Record<Category, Entry[]> = {
         "必要なタイミングでバッチ処理を実行できる機能を提案し、PythonとDjangoで実装しました。運用する人のために、実行手順も文書にまとめました。",
     },
   ],
-  projects: [
-    {
-      id: "study",
-      detail: "study",
-      cover: "/works/study.svg",
-      label: "個人開発 / 成績管理アプリ",
-      name: "StudyNote2",
-      description:
-        "テストの結果を記録し、成績の変化を振り返るための学習アプリ。",
-    },
-    {
-      id: "portfolio",
-      name: "Portfolio V2",
-      description:
-        "実務、個人開発、教育活動をつなぐこのサイト。Reactと静的生成で開発中。",
-    },
-    {
-      id: "link",
-      name: "Link App",
-      description: "子ども同士の関わりをネットワーク図で可視化するWebアプリ。",
-    },
-    {
-      id: "flima",
-      name: "フリマネ",
-      description: "フリマの出品・在庫・売上を管理するiOSアプリ。",
-    },
-    {
-      id: "country",
-      name: "ゴージャスな国名クイズ",
-      description: "クイズで世界の国の名前を覚えるゲーム。",
-    },
-    {
-      id: "numbers",
-      name: "数字当てゲーム",
-      description: "ヒントをもとに正解の数字を推理するゲーム。",
-    },
-    {
-      id: "memo",
-      name: "イカすメモ",
-      description: "ゲームで使う装備の組み合わせを記録するメモアプリ。",
-    },
-    {
-      id: "stop",
-      name: "ジャストストップ！",
-      description: "ストップウォッチをちょうど5秒で止めるゲーム。",
-    },
-    {
-      id: "studynote",
-      name: "StudyNote",
-      description:
-        "高校時代に欲しかった成績管理アプリ。Swiftを学びながら制作。",
-    },
-  ],
+  projects: [studyNote, ...archive],
   activities: [
     {
       id: "nature",
