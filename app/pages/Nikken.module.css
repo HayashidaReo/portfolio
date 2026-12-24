@@ -1,0 +1,113 @@
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: clamp(330px, 35vw, 550px);
+  padding: 5%;
+  background:
+    linear-gradient(90deg, #101d38 2%, #101d38f2 41%, transparent 74%),
+    url("/works/nikken.svg") right -6vw top 65% / 65% auto no-repeat,
+    #101d38;
+  border-bottom: 4px solid #9bbef4;
+  margin-bottom: clamp(40px, 6vw, 96px);
+}
+.hero h1 {
+  font-size: clamp(46px, 7.6vw, 120px);
+  font-weight: 800;
+  word-spacing: 0.05em;
+  font-style: italic;
+  letter-spacing: -0.045em;
+  margin: 24px 0;
+}
+.hero p {
+  font-weight: 550;
+  font-size: clamp(17px, 1.65vw, 28px);
+  color: #ebf2fc;
+  line-height: 1.7;
+}
+.hero small,
+.roles small,
+.flow small {
+  color: #aacaff;
+}
+.roles h2,
+.flow h2 {
+  margin-top: 16px;
+}
+.flow {
+  padding: clamp(26px, 4vw, 62px);
+  background: #101c32;
+  margin-bottom: clamp(50px, 7vw, 112px);
+}
+.flow > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  margin-top: 32px;
+}
+.flow h3 {
+  margin-bottom: 12px;
+  font-size: clamp(18px, 1.55vw, 25px);
+}
+.flow p {
+  color: #c4d3e9;
+}
+.roles dl {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2.4fr;
+  line-height: 1.9;
+  margin: 36px 0 0;
+}
+.roles dl > * {
+  padding: 26px 12px 26px 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.roles dt {
+  color: #aacaff;
+}
+.roles dd:nth-of-type(even) {
+  color: var(--muted);
+}
+.roles dd:nth-of-type(odd) {
+  font-weight: 650;
+}
+@media (max-width: 760px) {
+  .hero {
+    background:
+      linear-gradient(#101d38 0%, #101d38 48%, transparent 75%),
+      url("/works/nikken.svg") center bottom -9vw / 100% auto no-repeat,
+      #101d38;
+    align-items: flex-start;
+    min-height: clamp(330px, 92vw, 605px);
+    padding: 36px 6%;
+  }
+  .hero h1 {
+    font-size: 10.7vw;
+    margin: 16px 0;
+  }
+  .hero p {
+    font-size: 14px;
+  }
+  .hero small {
+    font-size: 11px;
+  }
+  .flow > div,
+  .roles dl {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .flow section + section {
+    margin-top: 26px;
+  }
+  .roles dt {
+    padding: 22px 0 0;
+    font-size: 14px;
+  }
+  .roles dd {
+    border: 0;
+    padding: 8px 0 20px;
+  }
+  .roles dd:nth-of-type(odd) {
+    padding-bottom: 0;
+  }
+}
