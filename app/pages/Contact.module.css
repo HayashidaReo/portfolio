@@ -1,0 +1,72 @@
+.page {
+  padding-top: clamp(60px, 9vw, 144px);
+}
+.page header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8%;
+  margin-bottom: clamp(48px, 7vw, 110px);
+}
+.page h1 {
+  font-size: clamp(68px, 11vw, 168px);
+  line-height: 1;
+  letter-spacing: -0.075em;
+}
+.page p {
+  max-width: 23em;
+  font-size: clamp(15px, 1.28vw, 20px);
+  margin-bottom: 0.35em;
+}
+.email {
+  display: flex;
+  gap: 0.35em;
+  align-items: center;
+  justify-content: space-between;
+  border-block: 1px solid var(--line);
+  padding: 0.72em 0;
+  font-size: clamp(18px, 6vw, 92px);
+  font-weight: 520;
+  letter-spacing: -0.055em;
+}
+.email span {
+  user-select: all;
+}
+.email svg {
+  flex: none;
+  width: 1.32em;
+  height: 1.32em;
+  background: white;
+  color: #111;
+  border-radius: 50%;
+  padding: 0.22em;
+}
+.email:hover {
+  text-decoration: none;
+  color: #ffda95;
+}
+.email:hover svg {
+  background: #ffda95;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 14px;
+  margin-top: clamp(36px, 5vw, 76px);
+}
+@media (max-width: 760px) {
+  .page header {
+    display: block;
+  }
+  .page h1 {
+    font-size: 18vw;
+  }
+  .page p {
+    margin-top: 28px;
+  }
+  .email {
+    padding: 1.35em 0;
+    font-size: 6.4vw;
+  }
+}

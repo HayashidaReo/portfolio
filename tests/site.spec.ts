@@ -301,3 +301,52 @@ test("自然学校とPALの詳細、相互リンク、キーボード往復", as
   await returnToActivities.press("Enter");
   await expect(page).toHaveURL(paths.activities);
 });
+
+test("Aboutの趣味4件と開発・教育活動への導線", async ({ page }) => {
+  await page.goto(paths.about);
+  await expect(page.locator("main h1")).toHaveText("林田 怜大");
+  await expect(page.locator("main dt")).toHaveText([
+    "スキー",
+    "サッカー",
+    "AIで競馬予想",
+    "音楽鑑賞",
+  ]);
+  for (const path of [
+    paths.study,
+    paths.professional,
+    paths.projects,
+    paths.activities,
+  ]) {
+    await expect(page.locator(`main a[href="${path}"]`)).toHaveCount(1);
+  }
+});
+
+test("JSなしでAboutからContactへ進み、メールを確認してホームへ戻る", async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  try {
+    await page.goto(paths.about);
+    const contact = page.locator(`main a[href="${paths.contact}"]`);
+    await contact.focus();
+    await contact.press("Enter");
+    await expect(page).toHaveURL(paths.contact);
+    const mail = page.locator('main a[href^="mailto:"]');
+    await expect(mail).toHaveText("hayashida.dev@gmail.com");
+    await expect(page.locator("main form")).toHaveCount(0);
+    await mail.focus();
+    // macOSのWebKitではリンクを含めたフォーカス移動にOption+Tabを使う。
+    const useOption =
+      browser.browserType().name() === "webkit" &&
+      process.platform === "darwin";
+    await page.keyboard.press(useOption ? "Alt+Tab" : "Tab");
+    const homeLink = page.locator(`main a[href="${paths.home}"]`);
+    await expect(homeLink).toBeFocused();
+    await homeLink.press("Enter");
+    await expect(page).toHaveURL(paths.home);
+    await expect(page.locator("main h1")).toBeVisible();
+  } finally {
+    await page.close();
+  }
+});
