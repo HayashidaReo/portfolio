@@ -71,3 +71,26 @@ test("メールのみの連絡先とStudyNote2公式サイト", async ({ page })
     "https://studynote2.com/",
   );
 });
+
+test("代表実績から履歴で戻ると元のリンクにフォーカスする", async ({ page }) => {
+  await page.goto("/");
+  const card = page.locator('main a[href="/activities/pal"]');
+  await card.focus();
+  await card.press("Enter");
+  await expect(page).toHaveURL(paths.pal);
+  await expect(page.locator("main")).toBeFocused();
+  await page.goBack();
+  await expect(card).toBeFocused();
+  await expect(card).toBeInViewport();
+});
+test("ホームの活動領域と代表実績、メールの導線", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "実績・活動を見る" }).click();
+  await expect(page.locator("#works h2")).toBeInViewport();
+  await expect(page.locator("#works a")).toHaveCount(3);
+  await expect(page.locator("main a:has(h3)")).toHaveCount(9);
+  await expect(page.locator('#contact a[href^="mailto:"]')).toHaveAttribute(
+    "href",
+    "mailto:hayashida.dev@gmail.com",
+  );
+});

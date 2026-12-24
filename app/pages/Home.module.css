@@ -90,7 +90,7 @@
 .categories {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 5%;
+  gap: 0;
 }
 .categories small {
   color: var(--muted);
@@ -139,7 +139,7 @@
   }
   .categories {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 0;
   }
   .section {
     padding: 38px 0 62px;
@@ -173,5 +173,146 @@
   }
   .actions {
     margin-top: 22px;
+  }
+}
+
+.section h2 small {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  margin-left: 14px;
+  vertical-align: middle;
+  color: var(--muted);
+}
+.section h2 span {
+  color: var(--muted);
+  display: inline-block;
+}
+.categoryLabel {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.categories a {
+  padding: 16px clamp(18px, 2.8vw, 48px);
+}
+.categories a:first-child {
+  padding-left: 0;
+}
+.categories a:last-child {
+  padding-right: 0;
+}
+.categories a + a {
+  border-left: 1px solid var(--line);
+}
+.categories h3 {
+  align-items: center;
+  margin: 32px 0 16px;
+}
+.categories a:hover,
+.contact h2 a:hover {
+  text-decoration: none;
+}
+.categories a:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.about,
+.contact {
+  border-top: 1px solid var(--line);
+  padding: clamp(44px, 7vw, 110px) 0;
+}
+.about {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+}
+.about h2,
+.contact h2 {
+  font-size: clamp(44px, 6vw, 96px);
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+.about h3 {
+  font-size: clamp(20px, 2vw, 32px);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+.about p {
+  max-width: 35em;
+}
+.about a,
+.contact > a {
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 18px;
+  border-bottom: 1px solid #aaa;
+  font-weight: 550;
+}
+.about a:hover,
+.contact > a:hover {
+  text-decoration: none;
+  border-color: white;
+}
+.contact {
+  padding-bottom: 0;
+}
+.contact h2 a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(62px, 11vw, 166px);
+  margin-bottom: 26px;
+}
+.contact h2 svg {
+  width: 0.78em;
+}
+.contact > a {
+  font-size: clamp(18px, 2.1vw, 36px);
+  letter-spacing: -0.025em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .categories h3 svg,
+  .about a svg,
+  .contact svg {
+    transition: transform 0.18s;
+  }
+  .categories a:hover h3 svg,
+  .about a:hover svg,
+  .contact a:hover svg {
+    transform: translate(3px, -3px);
+  }
+}
+@media (max-width: 760px) {
+  .categories a,
+  .categories a:first-child,
+  .categories a:last-child {
+    padding: 26px 0;
+  }
+  .categories a:first-child {
+    padding-top: 0;
+  }
+  .categories a + a {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+  .categories h3 {
+    margin: 14px 0 8px;
+    font-size: 22px;
+  }
+  .categoryLabel > svg {
+    width: 28px;
+    height: 28px;
+  }
+  .about {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .about p,
+  .contact p {
+    font-size: 14px;
+  }
+  .section h2 {
+    font-size: clamp(32px, 9vw, 46px);
   }
 }

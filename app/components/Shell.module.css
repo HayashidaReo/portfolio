@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 86px;
+  min-height: 78px;
 }
 .logo {
   font-size: 29px;
@@ -48,7 +48,10 @@
 .footer {
   border-top: 1px solid var(--line);
   font-size: 14px;
-  margin-top: 110px;
+  margin-top: 76px;
+  padding: 32px 0;
+  gap: 24px;
+  flex-wrap: wrap;
 }
 .skip {
   position: fixed;
@@ -60,6 +63,40 @@
 }
 .skip:focus {
   top: 10px;
+}
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(18px, 3vw, 50px);
+}
+.footer a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.footer > a:last-child {
+  justify-content: center;
+  border: 1px solid #888;
+  border-radius: 50%;
+  width: 44px;
+  font-size: 21px;
+}
+.footer > a:last-child:hover,
+.bar nav a:last-child:hover {
+  background: #eee;
+  color: #111;
+  text-decoration: none;
+}
+.bar nav a:last-child svg {
+  font-size: 17px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .footer a,
+  .bar nav a {
+    transition:
+      color 0.16s,
+      background 0.16s;
+  }
 }
 @media (max-width: 760px) {
   .bar {
@@ -88,16 +125,42 @@
   .bar details[open] summary:after {
     content: " －";
   }
+  .footer {
+    margin-top: 55px;
+    gap: 18px;
+    font-size: 13px;
+  }
+  .footer nav {
+    order: -1;
+    width: 100%;
+    gap: 8px;
+    justify-content: space-between;
+  }
   .bar nav {
     position: absolute;
     inset: 100% 0 auto;
-    padding: 24px 6%;
+    padding: 12px 6% 24px;
     background: var(--bg);
     border-bottom: 1px solid var(--line);
     align-items: stretch;
     flex-direction: column;
     gap: 6px;
-    max-height: 75dvh;
+    max-height: calc(100dvh - 66px);
     overflow: auto;
+  }
+}
+.bar summary {
+  min-height: 44px;
+}
+@media (max-width: 760px) {
+  .bar nav a {
+    font-size: 18px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+  .bar nav a:last-child {
+    margin-top: 12px;
+    justify-content: space-between;
+    min-height: 50px;
   }
 }
