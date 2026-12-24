@@ -124,3 +124,64 @@ test("代表6件の図と境界幅でのレイアウト", async ({ page }) => {
     expect(lines, String(width)).toBeCloseTo(2, 1);
   }
 });
+
+test("実務一覧の代表3件とインターン4件", async ({ page }) => {
+  await page.goto(paths.professional);
+  await expect(page.locator("main h1")).toBeVisible();
+
+  for (const path of [paths.amerci, paths.magma, paths.nikken]) {
+    await expect(page.locator(`main a[href="${path}"]`)).toHaveCount(1);
+  }
+  const internships = page.locator("#internships article");
+  await expect(internships).toHaveCount(4);
+  await expect(internships.locator("a,button")).toHaveCount(0);
+  for (const name of ["チームラボ", "STARUP", "Gonmura", "ナガセ"]) {
+    await expect(page.locator("#internships")).toContainText(name);
+  }
+});
+
+test("Amerciの親子導線と代表詳細の一覧への戻り導線", async ({ page }) => {
+  await page.goto(paths.amerci);
+  for (const path of [paths.excel, paths.flutter, paths.mobile]) {
+    await expect(page.locator(`main a[href="${path}"]`)).toHaveCount(1);
+  }
+  await expect(
+    page.locator(`main a[href="${paths.professional}"]`),
+  ).toHaveCount(1);
+
+  for (const path of [paths.excel, paths.flutter, paths.mobile]) {
+    await page.goto(path);
+    await expect(page.locator(`main a[href="${paths.amerci}"]`)).toHaveCount(1);
+    await expect(
+      page.locator(`main a[href="${paths.professional}"]`),
+    ).toHaveCount(1);
+  }
+  for (const [path, name, role] of [
+    [paths.magma, "MAGMA HIRE", /担当|役割/],
+    [paths.nikken, "NIKKEN NEXT", /自分で実装|方向性|運用/],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator("main h1")).toHaveText(name);
+    await expect(
+      page.locator(`main a[href="${paths.professional}"]`),
+    ).toHaveCount(1);
+    await expect(page.locator("main")).toContainText(role);
+  }
+});
+
+test("キーボードで実務一覧から子詳細を経由して戻る", async ({ page }) => {
+  await page.goto(paths.professional);
+  for (const target of [
+    paths.amerci,
+    paths.flutter,
+    paths.mobile,
+    paths.amerci,
+    paths.professional,
+  ]) {
+    const link = page.locator(`main a[href="${target}"]`);
+    await link.focus();
+    await link.press("Enter");
+    await expect(page).toHaveURL(target);
+    await expect(page.locator("main")).toBeFocused();
+  }
+});
