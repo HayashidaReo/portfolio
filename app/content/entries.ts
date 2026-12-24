@@ -1,3 +1,4 @@
+import { activities } from "./activities";
 import { studyNote, archive } from "./projects";
 import type { Page } from "../site/paths";
 export const categories = ["professional", "projects", "activities"] as const;
@@ -79,48 +80,7 @@ export const entries: Record<Category, Entry[]> = {
     },
   ],
   projects: [studyNote, ...archive],
-  activities: [
-    {
-      id: "nature",
-      detail: "nature",
-      cover: "/hills.svg",
-      label: "教育活動 / 自然体験",
-      name: "自然学校",
-      description:
-        "宿泊を伴う自然体験で、子ども一人ひとりの支援から全体運営までを経験。",
-    },
-    {
-      id: "pal",
-      detail: "pal",
-      cover: "/island.svg",
-      label: "教育活動 / キャンプ運営",
-      name: "People Active Life",
-      description:
-        "無人島や雪山を舞台に、子どもたちと過ごすキャンプの企画と運営。",
-    },
-    {
-      id: "soccer",
-      name: "サッカーコーチ",
-      description:
-        "年代の違う子どもたちを指導。初めて参加する子にも声をかけ、輪に入りやすい練習を心がけています。",
-    },
-    {
-      id: "resort",
-      name: "MAGMA RESORT",
-      description:
-        "滞在型リゾートで子どもたちの遊びを支え、子ども自身がお店を開く縁日の進行を担当。",
-    },
-    {
-      id: "after-school",
-      name: "学童保育",
-      description: "放課後の子どもたちを迎え、遊びと見守りを担当。",
-    },
-    {
-      id: "teacher",
-      name: "塾講師",
-      description: "小学生から高校生まで、算数や数学、理科などを指導。",
-    },
-  ],
+  activities: [...activities],
 };
 export const featured = categories.flatMap((category) =>
   entries[category].filter((item) => item.detail),

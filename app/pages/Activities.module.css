@@ -1,0 +1,183 @@
+.page {
+  --space: clamp(56px, 7vw, 110px);
+  --accent: #badebe;
+  padding-top: clamp(44px, 6vw, 90px);
+}
+.page small {
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+}
+.page h1 {
+  font-size: clamp(32px, 6vw, 94px);
+  line-height: 1.14;
+  letter-spacing: -0.055em;
+  margin: 16px 0 24px;
+  text-wrap: balance;
+}
+.page > p,
+.hero p {
+  font-size: clamp(16px, 1.5vw, 22px);
+  line-height: 1.95;
+}
+.page h2 {
+  font-size: clamp(25px, 3vw, 46px);
+  line-height: 1.45;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.more,
+.chapter,
+.roles,
+.end {
+  margin-top: var(--space);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(30px, 4vw, 62px);
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px 32px;
+  margin-top: 34px;
+}
+.grid img,
+.hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.grid img {
+  margin-bottom: 24px;
+}
+.grid h3,
+.roles dt {
+  font-size: clamp(20px, 2vw, 30px);
+  letter-spacing: -0.035em;
+  margin-bottom: 12px;
+  font-weight: 650;
+}
+.grid article:not(:has(img)) {
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+}
+.grid p,
+.chapter p,
+.roles dd {
+  line-height: 2;
+  text-wrap: pretty;
+}
+.contact,
+.end a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  font-weight: 600;
+}
+.contact {
+  margin-top: var(--space);
+}
+.hero,
+.chapter {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 6%;
+}
+.hero figure {
+  margin: 0;
+}
+.hero figcaption {
+  text-align: right;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 10px;
+}
+.pal {
+  --accent: #ffc88d;
+}
+.pal h1 {
+  font-size: clamp(42px, 5.7vw, 88px);
+}
+.hero small,
+.roles dt,
+.chapter small {
+  color: var(--accent);
+}
+.roles dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+  margin: 38px 0 0;
+}
+.roles dt:before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+.roles dl div {
+  border-top: 1px solid var(--accent);
+  padding-right: 10px;
+}
+.roles dt {
+  margin-top: -6px;
+}
+.roles dd {
+  margin: 0;
+  color: var(--muted);
+}
+.chapter {
+  align-items: start;
+}
+.chapter h2 {
+  margin-top: 12px;
+}
+.chapter p + p {
+  margin-top: 1em;
+}
+.end {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+@media (max-width: 760px) {
+  .grid,
+  .hero,
+  .chapter,
+  .roles dl {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .roles dl div {
+    border-top: 0;
+    border-left: 1px solid var(--accent);
+    padding: 0 0 28px 22px;
+  }
+  .roles dl div:last-child {
+    padding-bottom: 0;
+    border-color: transparent;
+  }
+  .roles dl {
+    gap: 0;
+  }
+  .roles dt {
+    position: relative;
+    margin-top: 0;
+    line-height: 1.2;
+  }
+  .roles dt:before {
+    position: absolute;
+    left: -28.5px;
+    top: 0;
+  }
+  .chapter {
+    gap: 18px;
+  }
+}

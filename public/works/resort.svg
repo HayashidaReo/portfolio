@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">
+ <defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#51447e"/><stop offset="1" stop-color="#ff9c74"/></linearGradient>
+ <g id="lamp"><rect x="-7" width="14" height="34" fill="#462d42"/><rect x="-12" y="4" width="24" height="26" rx="9" fill="#ffda89"/></g>
+ <g id="stall"><path fill="#763951" d="M-85 0h170v125H-85z"/><path fill="#ffc27f" d="M-77 0H77v78H-77z"/><path fill="#ea6251" d="M-100 25-76-14H76l24 39v11h-200zM-82 85H82v40H-82z"/><path fill="#ffe0ae" d="M-78 36v-12l18-38h20l-12 38v12zm65 0v-50h26v50zm65 0v-12l-12-38h20l18 38v12z"/><circle cx="-43" cy="66" r="12" fill="#428b95"/><circle cx="-21" cy="66" r="12" fill="#df5146"/><circle cx="-32" cy="48" r="12" fill="#ffe491"/><use href="#lamp" x="54" y="35"/></g>
+ </defs>
+ <rect width="640" height="240" fill="url(#sky)"/>
+ <path fill="#342d51" d="M0 82 129 145 204 98 374 167 580 89 640 124V240H0"/>
+ <path d="M0 0Q320 92 640 0" stroke="#382537" stroke-width="4" fill="none"/>
+ <use href="#lamp" x="50" y="11"/><use href="#lamp" x="140" y="31"/><use href="#lamp" x="230" y="42"/><use href="#lamp" x="320" y="46"/><use href="#lamp" x="410" y="42"/><use href="#lamp" x="500" y="31"/><use href="#lamp" x="590" y="11"/>
+ <use href="#stall" x="87" y="144"/><use href="#stall" x="553" y="144"/><use href="#stall" x="320" y="115"/>
+</svg>

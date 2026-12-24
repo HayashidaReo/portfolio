@@ -208,6 +208,13 @@ test("StudyNote2詳細の公式サイト・一覧導線とキーボード往復"
     page.locator('main a[href="https://studynote2.com/"]'),
   ).toHaveCount(1);
 
+  const screens = page.locator('main img[src^="/studynote2/"]');
+  await expect(screens).toHaveCount(5);
+  for (const screen of await screens.all()) {
+    await screen.scrollIntoViewIfNeeded();
+    await screen.evaluate((img: HTMLImageElement) => img.decode());
+  }
+
   const returnLink = page.locator(`main a[href="${paths.projects}"]`);
   await expect(returnLink).toHaveCount(1);
   await returnLink.focus();
@@ -249,4 +256,48 @@ test("StudyNote2の換算例はJSなしでも配点と目標との差が切り�
   } finally {
     await page.close();
   }
+});
+
+test("教育活動一覧の代表2件とその他4件", async ({ page }) => {
+  await page.goto(paths.activities);
+  await expect(page.locator(`main a[href="${paths.nature}"]`)).toHaveCount(1);
+  await expect(page.locator(`main a[href="${paths.pal}"]`)).toHaveCount(1);
+  await expect(page.locator("#more article")).toHaveCount(4);
+  await expect(page.locator("#resort")).toHaveText(/MAGMA RESORT/);
+  await expect(page.locator("#more h3")).toHaveText([
+    "サッカーコーチ",
+    "MAGMA RESORT",
+    "学童保育",
+    "塾講師",
+  ]);
+});
+
+test("自然学校とPALの詳細、相互リンク、キーボード往復", async ({ page }) => {
+  await page.goto(paths.activities);
+  const natureLink = page.locator(`main a[href="${paths.nature}"]`);
+  await natureLink.focus();
+  await natureLink.press("Enter");
+  await expect(page).toHaveURL(paths.nature);
+  await expect(page.locator("main h1")).toContainText("自然学校");
+  await expect(page.locator(`main a[href="${paths.activities}"]`)).toHaveCount(
+    1,
+  );
+  const palLink = page.locator(`main a[href="${paths.pal}"]`);
+  await expect(palLink).toHaveCount(1);
+  await palLink.focus();
+  await palLink.press("Enter");
+  await expect(page).toHaveURL(paths.pal);
+  await expect(page.locator("main h1")).toContainText("People Active Life");
+  await expect(page.locator(`main a[href="${paths.activities}"]`)).toHaveCount(
+    1,
+  );
+  const backToNature = page.locator(`main a[href="${paths.nature}"]`);
+  await expect(backToNature).toHaveCount(1);
+  await backToNature.focus();
+  await backToNature.press("Enter");
+  await expect(page).toHaveURL(paths.nature);
+  const returnToActivities = page.locator(`main a[href="${paths.activities}"]`);
+  await returnToActivities.focus();
+  await returnToActivities.press("Enter");
+  await expect(page).toHaveURL(paths.activities);
 });

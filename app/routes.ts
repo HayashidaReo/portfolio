@@ -4,7 +4,7 @@ export default [
   index("pages/Home.tsx"),
   route(p.professional, "pages/Professional.tsx"),
   route(p.projects, "pages/Projects.tsx"),
-  route(p.activities, "pages/Category.tsx", { id: "activities" }),
+  route(p.activities, "pages/Activities.tsx", { id: "activities" }),
   route(p.amerci, "pages/Amerci.tsx"),
   route(p.excel, "pages/Excel.tsx"),
   route(p.flutter, "pages/Flutter.tsx"),

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">
+ <defs>
+  <pattern id="grass" width="160" height="240" patternUnits="userSpaceOnUse"><rect width="160" height="240" fill="#327562"/><rect width="80" height="240" fill="#41846d"/></pattern>
+  <g id="cone"><ellipse cy="9" rx="19" ry="6" fill="#204942"/><path d="M-13 8 0-22 13 8Q0 14-13 8" fill="#ff8951"/><path d="M-6-8h12l3 7h-18" fill="#ffebbf"/></g>
+ </defs>
+ <rect width="640" height="240" fill="url(#grass)"/>
+ <path d="M36 0v240M36 40h113v160H36M320 0v240m0-183a63 63 0 1 1-.1 0M604 0v240m0-200H491v160h113" fill="none" stroke="#c5e4c7" stroke-width="4"/>
+ <use href="#cone" x="218" y="61"/><use href="#cone" x="218" y="174"/><use href="#cone" x="422" y="61"/><use href="#cone" x="422" y="174"/>
+ <ellipse cx="330" cy="144" rx="40" ry="17" fill="#174b43"/>
+ <circle cx="320" cy="120" r="36" fill="#fff6de"/>
+ <path d="m320 106 14 10-5 16h-18l-5-16zM305 87q15-6 30 0l-15 9zM285 111l12 5-8 18zm70 0-12 5 8 18zm-58 36 13-7 6 15zm46 0-13-7-6 15z" fill="#142f3a"/>
+</svg>
