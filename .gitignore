@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.react-router/
+build/
+test-results/
+playwright-report/
+output/playwright/
+.playwright-cli/
