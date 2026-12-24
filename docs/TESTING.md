@@ -42,7 +42,7 @@ npmコマンドはmise有効環境で実行。AI・CIはmise exec -- npm run <sc
 Core Web Vitalsは本来フィールド75パーセンタイルの目標。現段階は未実測。開発時には本番相当ビルドでHomeと代表詳細をモバイル/デスクトップ条件でキャッシュ冷・各3回を候補にLighthouse等を用い、中央値・条件・ツール版を記録。INPは実際の操作計測や公開後フィールドデータで確認し、ラボTBTで代用して合格とはしない。フィールドデータが不足なら評価不能と記録。3D予算・実端末負荷は試作で確認し、性能悪化時は表現を簡略化する。一般ページの初期JS/画像予算は初期ビルド後に根拠を示して確定し、性能閾値の緩和は本人承認。
 
 ## 5. 標準検証・完了
-変更後は原則mise exec -- npm run check（ENVIRONMENTSの順序を想定）と変更固有のケース。文章だけの変更でもリンク・静的HTML・表現を確認。実装前の文書コミットには存在しないコマンドを要求しない。fixtureは架空データ・隔離・後片付け。テスト0件・未実行・skipを合格扱いせず、実行コマンド、対象、環境、結果、失敗理由、残るリスクを報告。公開はテスト合格だけで許可せず、本人による原稿・素材・連絡先・ホスト・プラン・デプロイ承認を必須とする。独立CI文書は追加しない。V2実装時に既存GitHub Actionsをmise・npm ci・Playwrightの必要ブラウザ/OS依存導入・npm run check・実際のSSG出力に対応させる。Vercelの成功ステータスをCI合格の代用としない。プレビューのHTTP・実ホスト404・本番条件を別確認。CI定義は追加済み。GitHub上での実行は未確認。
+変更後は原則mise exec -- npm run check（ENVIRONMENTSの順序を想定）と変更固有のケース。文章だけの変更でもリンク・静的HTML・表現を確認。実装前の文書コミットには存在しないコマンドを要求しない。fixtureは架空データ・隔離・後片付け。テスト0件・未実行・skipを合格扱いせず、実行コマンド、対象、環境、結果、失敗理由、残るリスクを報告。公開はテスト合格だけで許可せず、本人による原稿・素材・連絡先・ホスト・プラン・デプロイ承認を必須とする。独立CI文書は追加しない。V2実装時に既存GitHub Actionsをmise・npm ci・Playwrightの必要ブラウザ/OS依存導入・npm run check・実際のSSG出力に対応させる。Vercelの成功ステータスをCI合格の代用としない。プレビューのHTTP・実ホスト404・本番条件を別確認。CI定義は追加済み。GitHub上の実行結果は末尾の公開前レビューを参照。
 
 ## 移行と初見レビュー（追加検証案）
 
@@ -114,3 +114,10 @@ Playwrightで毎回新規ブラウザコンテキストを作り、静的プレ�
 | StudyNote2 1280 | 2356515 | 1366279 | 44 | 0.00080 |
 
 StudyNote2画面4点の合計は1,926,021 Bから935,096 Bに削減。元PNGとWebPを復号して寸法と全画素のRGBA値の一致を確認。遅延読込のFlameCanvas単体はgzipで242,070 B。実配信時の圧縮方式や他のチャンクを含む増分は未確認。
+
+## 2026-12-24 公開前レビュー（b588735）
+
+- [GitHub Actions 187af7d](https://github.com/HayashidaReo/portfolio/actions/runs/51540321716) と [e91ea4d](https://github.com/HayashidaReo/portfolio/actions/runs/51541034394) は各54件合格、FirefoxのStudyNote2画像のデコード検査1件が `Invalid image request` で失敗。遅延読込の開始前にデコードする可能性があり、スクロール後にcompleteとnaturalWidthを待ってから従来のデコード検査を実行するよう修正。サイトの画像、読込方法は変更していない。
+- ローカルでCIと同じ検証用originを指定して標準検証。型・Lint・Vitest 2件・ビルド・静的検査とChromium、WebKit計37件合格。macOSのFirefoxは引き続きプロファイルの起動エラーで18件実行できず。修正対象をChromiumとWebKitで各5回再実行し全件合格。
+- ローカルのDockerで mcr.microsoft.com/playwright:v1.66.1-noble を使用。検証用originで生成した静的出力、テストと実行用ファイルを読み取り専用で渡し、外部通信なしでPlaywright 55件合格。Firefoxで修正対象をさらに5回連続で実行して全件合格。GitHub上での修正後の再実行は未実施。
+- 検証用originあり・なしの2回のビルドで15ページの見出し、メタ情報、内部リンク、参照アセット、404を確認。指定時はcanonicalとog:urlが一致し、sitemapが正規15件のみ。未指定時は3項目を省略。404はどちらも対象外。全ページnoindex、robots.txtは全体をクロール拒否。実機・初見レビュー・実ホストの旧URL転送と404は未検証。

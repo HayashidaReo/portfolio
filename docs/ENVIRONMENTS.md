@@ -1,6 +1,6 @@
 # ENVIRONMENTS — 環境・依存・起動
 
-状態：2026-12-24 ローカル開発環境を導入。CI・Vercel実配信は未検証。
+状態：2026-12-24 ローカル開発環境を導入。CIと配信状況の確認結果は末尾を参照。
 参照：TECH-STACK.md、ARCHITECTURE.md、TESTING.md。
 
 ## 1. 環境と境界
@@ -11,7 +11,7 @@
 | Vercel Preview | 静的出力・実配信・端末確認 | 公開してもよい素材のみ。検索除外・アクセス条件を事前確認 |
 | Vercel Production | 既存公開先 | 本人が承認した成果物のみ。本番設定/DNS/契約変更は別承認 |
 
-DB、認証、CMS、API、送信サービス、実行時外部取得は不要。開発・テストのための実顧客・児童・応募者データを用いない。Previewも公開されうるため非公開素材をpushしない。GitHubのredesign/v2コミットにVercel successを確認済み。本番自動デプロイ条件、production branch、プラン、用途適合性、既存URL一覧は未確認。費用発生・契約変更・本番切替を自動で行わない。
+DB、認証、CMS、API、送信サービス、実行時外部取得は不要。開発・テストのための実顧客・児童・応募者データを用いない。Previewも公開されうるため非公開素材をpushしない。過去にVercelの成功履歴あり。最新の確認結果は末尾を参照。本番自動デプロイ条件、production branch、プラン、用途適合性、既存URL一覧は未確認。費用発生・契約変更・本番切替を自動で行わない。
 
 ## 2. 依存・設定
 miseを開発ツール版管理に採用（DEC-052）。Node.js 24.24.0とnpm 11.21.3をmise.tomlに固定。mise.tomlを正本とし、.node-version等の独立した二重管理はしない。アプリ依存はnpmのpackage.json/package-lock.jsonで管理しnpm ciで再現する。mise.tomlとnpmの2ファイルをGit管理。Vercelがmiseを直接利用できない場合はホストのNode/npm設定を合わせ、ビルドログで実版を確認する。差異があれば影響を記録し公開前に合意する。公式資料（2026-12-16確認）：https://mise.jdx.dev/lang/node.html、https://mise.jdx.dev/getting-started 。React/Router/R3F等の組合せは初期実装で検証。版を無断で一括更新しない。環境固有の公開originは site/config等に集約。ビルド設定としてSITE_URL等を採用する場合、公開値に限定し、名称・必要環境・検証を追記。VITE_等のクライアント公開変数に秘密を入れない。秘密を必要とする機能は初期対象外。node_modules、生成物、ローカル環境ファイルをコミットしない。
@@ -47,3 +47,10 @@ npm run系コマンドはmise有効環境で実行し、AI・CI・非対話シ�
 ## 11のビルド設定
 
 `VITE_SITE_URL` は末尾スラッシュなしのHTTPS origin。ビルド時の環境変数として渡す。未指定時はcanonical、og:url、sitemapを省略する。CIでは検査専用に https://portfolio.example を指定するため、CIの成果物は本番に配信しない。公開URLの確定後に本番用originで再生成する。現在は全環境でnoindexとrobots.txtの検索除外を設定している。公開前に404の除外を保ちながら公開ページの検索設定を見直す。
+
+## 2026-12-24 公開前の配信確認
+
+- GitHubのリポジトリは公開、既定ブランチはmain。redesign/v2の資料も公開されている。検索除外はアクセス制御にならない。
+- e91ea4d の [Vercelデプロイ](https://vercel.com/hayashidas-projects-61403224/portfolio/BCHmi6UhcfB1u9hfCvkjiw4gqPys) は失敗。CLI未認証でログを確認できず、原因は未確定。ビルドコマンド、出力先 build/client、Node/npm版、production branch、プランと用途、共有範囲を管理画面で確認する。設定は変更していない。
+- 旧サイトのトップと /works/studynote2 はHTTP 200。旧版にはすべてのパスをindex.htmlに送る設定があるため、200だけでは個々のページの有効性は判断できない。[移行表](ARCHITECTURE.md)は候補のまま。旧設定を一括で復元せず、転送・直リンク・未知URLの404をPreviewで検証する。
+- 本番originと検索公開方針は未決定。共有カードの画像は未設定。公開する場合は正規15件の検索設定とrobots.txtを整合させ、404とPreviewの検索除外を維持する。

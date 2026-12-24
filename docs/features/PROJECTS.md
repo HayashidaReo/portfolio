@@ -58,6 +58,6 @@ StudyNote2のアプリ紹介型、独自公式サイトへのリンク必須、�
 ## 7. フェーズ14の実装（2026-12-24）
 
 - [個人開発のデータ](../../app/content/projects.ts) にStudyNote2と簡易紹介8件を集約。Portfolio V2は開発中と表示。他7件の期間は旧サイトの開発記録をもとにした初稿で、現在の配信状況は未確認。各作品の記号は自作。
-- [StudyNote2公式サイト](https://studynote2.com/) で傾斜配点、成績表の入力支援、グラフ、得点シミュレーションを確認。公式サイトへの導線は冒頭、配信先は末尾に配置。[Google Play](https://play.google.com/store/apps/details?id=com.hayashida.studynote2) の掲載ページを確認。[App Store](https://apps.apple.com/jp/app/id6740814731) は公式サイトのリンク先IDと検索結果が一致。短縮URLへの直接取得はHTTP 429のため公開前に再確認する。
+- [StudyNote2公式サイト](https://studynote2.com/) で傾斜配点、成績表の入力支援、グラフ、得点シミュレーションを確認。公式サイトへの導線は冒頭、配信先は末尾に配置。[Google Play](https://play.google.com/store/apps/details?id=com.hayashida.studynote2) の掲載ページを確認。[App Store](https://apps.apple.com/jp/app/id6740814731) は公式サイトのリンク先IDと検索結果が一致。短縮URLへの初回取得はHTTP 429。2026-12-24の再確認で公式サイト・両ストアともリダイレクト追跡後HTTP 200を確認。
 - 2026-12-24 本人許可により[公式サイト](https://studynote2.com/)の assets/store/app-icon.webp と assets/ 配下の mulch-univ.png、hero-main-screen.png、graph.png、simulator.png を public/studynote2/ に保存。画面4点は同名の可逆WebPに変換し、寸法・全画素のRGBA値が一致することを検証。Home・一覧にはアイコン、詳細にはアイコンと画面4点を使用。配点の説明図には架空の2校を使い、実在校の合格基準や実際のアプリ画面と区別する。入力内容の保存や外部送信はない。
 - 開発経緯は旧版のStudyNote・StudyNote2原稿に基づく。現在の技術構成、開発時期、機能紹介と素材の公開条件は本人確認後に[公開確認表](../CONTENT-MASTER.md)を更新する。
