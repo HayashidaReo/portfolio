@@ -185,3 +185,68 @@ test("キーボードで実務一覧から子詳細を経由して戻る", async
     await expect(page.locator("main")).toBeFocused();
   }
 });
+
+test("個人開発一覧の代表詳細とその他8件", async ({ page }) => {
+  await page.goto(paths.projects);
+  await expect(page.locator(`main a[href="${paths.study}"]`)).toHaveCount(1);
+
+  const otherProjects = page.locator("#more article");
+  await expect(otherProjects).toHaveCount(8);
+  await expect(otherProjects.locator('a[href^="/projects/"]')).toHaveCount(0);
+});
+
+test("StudyNote2詳細の公式サイト・一覧導線とキーボード往復", async ({
+  page,
+}) => {
+  await page.goto(paths.projects);
+  const studyLink = page.locator(`main a[href="${paths.study}"]`);
+  await studyLink.focus();
+  await studyLink.press("Enter");
+  await expect(page).toHaveURL(paths.study);
+  await expect(page.locator("main h1")).toHaveText("StudyNote2");
+  await expect(
+    page.locator('main a[href="https://studynote2.com/"]'),
+  ).toHaveCount(1);
+
+  const returnLink = page.locator(`main a[href="${paths.projects}"]`);
+  await expect(returnLink).toHaveCount(1);
+  await returnLink.focus();
+  await returnLink.press("Enter");
+  await expect(page).toHaveURL(paths.projects);
+  await expect(page.locator("main h1")).toBeVisible();
+});
+
+test("StudyNote2の換算例はJSなしでも配点と目標との差が切り替わる", async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    baseURL,
+    viewport: { width: 320, height: 780 },
+  });
+  try {
+    await page.goto(paths.study);
+    const example = page.getByRole("group", { name: "志望校別の配点換算" });
+    const english = example.getByRole("radio", { name: /A大学/ });
+    const math = example.getByRole("radio", { name: /B大学/ });
+    await expect(english).toBeChecked();
+    await expect(example.getByText("220", { exact: true })).toBeVisible();
+    await expect(example.getByText("10点", { exact: true })).toBeVisible();
+    await english.focus();
+    await english.press("ArrowRight");
+    await expect(math).toBeChecked();
+    await expect(example.getByText("200", { exact: true })).toBeVisible();
+    await expect(example.getByText("30点", { exact: true })).toBeVisible();
+    await expect(example.getByText("220", { exact: true })).toBeHidden();
+    await expect(page.getByRole("link", { name: "App Store" })).toHaveAttribute(
+      "href",
+      /apps\.apple\.com\/jp\/app\/id6740814731$/,
+    );
+    await expect(
+      page.getByRole("link", { name: "Google Play" }),
+    ).toHaveAttribute("href", /id=com\.hayashida\.studynote2$/);
+  } finally {
+    await page.close();
+  }
+});
