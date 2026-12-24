@@ -1,6 +1,6 @@
 # ENVIRONMENTS — 環境・依存・起動
 
-状態：基本方針採用・09レビュー反映版。具体コマンド・版・環境設定は導入予定で未検証。
+状態：2026-12-24 ローカル開発環境を導入。CI・Vercel実配信は未検証。
 参照：TECH-STACK.md、ARCHITECTURE.md、TESTING.md。
 
 ## 1. 環境と境界
@@ -14,9 +14,9 @@
 DB、認証、CMS、API、送信サービス、実行時外部取得は不要。開発・テストのための実顧客・児童・応募者データを用いない。Previewも公開されうるため非公開素材をpushしない。GitHubのredesign/v2コミットにVercel successを確認済み。本番自動デプロイ条件、production branch、プラン、用途適合性、既存URL一覧は未確認。費用発生・契約変更・本番切替を自動で行わない。
 
 ## 2. 依存・設定
-miseを開発ツール版管理に採用（DEC-052）。Node.js 24 LTSとnpmを初期候補とし、互換性・ライセンス確認後にmise.tomlの[tools]で実版を固定する。mise.tomlを正本とし、.node-version等の独立した二重管理はしない。アプリ依存はnpmのpackage.json/package-lock.jsonで管理しnpm ciで再現する。mise.tomlとnpmの2ファイルをGit管理。Vercelがmiseを直接利用できない場合はホストのNode/npm設定を合わせ、ビルドログで実版を確認する。差異があれば影響を記録し公開前に合意する。公式資料（2026-12-16確認）：https://mise.jdx.dev/lang/node.html、https://mise.jdx.dev/getting-started 。React/Router/R3F等の組合せは初期実装で検証。版を無断で一括更新しない。環境固有の公開originは site/config等に集約。ビルド設定としてSITE_URL等を採用する場合、公開値に限定し、名称・必要環境・検証を追記。VITE_等のクライアント公開変数に秘密を入れない。秘密を必要とする機能は初期対象外。node_modules、生成物、ローカル環境ファイルをコミットしない。
+miseを開発ツール版管理に採用（DEC-052）。Node.js 24.24.0とnpm 11.21.3をmise.tomlに固定。mise.tomlを正本とし、.node-version等の独立した二重管理はしない。アプリ依存はnpmのpackage.json/package-lock.jsonで管理しnpm ciで再現する。mise.tomlとnpmの2ファイルをGit管理。Vercelがmiseを直接利用できない場合はホストのNode/npm設定を合わせ、ビルドログで実版を確認する。差異があれば影響を記録し公開前に合意する。公式資料（2026-12-16確認）：https://mise.jdx.dev/lang/node.html、https://mise.jdx.dev/getting-started 。React/Router/R3F等の組合せは初期実装で検証。版を無断で一括更新しない。環境固有の公開originは site/config等に集約。ビルド設定としてSITE_URL等を採用する場合、公開値に限定し、名称・必要環境・検証を追記。VITE_等のクライアント公開変数に秘密を入れない。秘密を必要とする機能は初期対象外。node_modules、生成物、ローカル環境ファイルをコミットしない。
 
-## 3. 起動・標準コマンド（すべて導入予定）
+## 3. 起動・標準コマンド
 | コマンド | 用途 |
 |---|---|
 | mise trust（設定内容確認後） | 信頼設定 |
@@ -33,7 +33,7 @@ miseを開発ツール版管理に採用（DEC-052）。Node.js 24 LTSとnpmを�
 | npm run test:e2e | Playwright、ビルド済み成果物対象 |
 | npm run check | typecheck→lint→test→build→check:static→test:e2eの標準検証 |
 
-npm run系コマンドはmise有効環境で実行し、AI・CI・非対話シェルはmise exec -- npm run <script>を基本とする。mise run setup/dev/check等の薄いタスクは実装時に必要性を検討し、実処理はnpm scriptsに集約する。ブラウザバイナリ導入候補はmise exec -- npx playwright install。採用版の公式手順に従いREADMEを更新。コマンドの正確な定義は実装時に確定。現時点でこのプロジェクトV2のスクリプトは作成していない。
+npm run系コマンドはmise有効環境で実行し、AI・CI・非対話シェルはmise exec -- npm run <script>を基本とする。mise run setup/dev/check等の薄いタスクは実装時に必要性を検討し、実処理はnpm scriptsに集約する。ブラウザバイナリ導入候補はmise exec -- npx playwright install。採用版の公式手順に従いREADMEを更新。スクリプトは [package.json](../package.json) に定義。
 
 ## 4. 検証・未決事項
 クリーン環境のmise installとmise exec -- npm ci、全標準検証、静的出力先、ホストのURL/404、OS・ブラウザ互換、Vercel契約・費用・公開設定、旧URL移行、公開originを確認。プラン変更や本番デプロイは本人の明示承認が必要。独立CI・運用等の追加文書は作らない（DEC-054）。既存CIは実装時にmise導入・npm ci・Playwrightブラウザ導入（必要なOS依存含む）・npm run check・実際のSSG成果物パスへ更新し、Vercelとの役割を分離する。CI合格と本番公開承認は別。
@@ -43,3 +43,7 @@ npm run系コマンドはmise有効環境で実行し、AI・CI・非対話シ�
 1. 公開承認前に現行本番のURL・デプロイ識別子・設定差分・復旧方法と権限を確認する。旧コードのタグだけでは配信設定を復元できない。Previewで移行表とT-01〜07、T-09を確認し、初見レビュー結果も共有する。
 2. 本人承認後の切替直後に、本番でHome、一覧、各代表詳細、Contact、旧URL、404を確認する。画像・JSの取得、canonical、検索除外設定の残存も確認する。
 3. 主要ページ不通、連絡不能、誤公開があれば本人に報告し、影響範囲を特定する。復旧先に同じ問題や掲載不可の情報がないことを確認し、本人の承認範囲で直前の正常な配信へ戻す。安全な復旧先がない場合は対象の公開停止を優先する。復旧後は同じ経路を再確認して記録する。
+
+## 11のビルド設定
+
+`VITE_SITE_URL` は末尾スラッシュなしのHTTPS origin。ビルド時の環境変数として渡す。未指定時はcanonical、og:url、sitemapを省略する。CIでは検査専用に https://portfolio.example を指定するため、CIの成果物は本番に配信しない。公開URLの確定後に本番用originで再生成する。現在は全環境でnoindexとrobots.txtの検索除外を設定している。公開前に404の除外を保ちながら公開ページの検索設定を見直す。

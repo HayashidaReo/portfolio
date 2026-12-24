@@ -1,6 +1,6 @@
 # CODING-RULES — コーディング規約
 
-状態：基本方針採用・09レビュー反映版。V2実装・設定は未着手。
+状態：基本方針採用・09レビュー反映版。実装状況はDECISION-REGISTERを参照。
 参照：ARCHITECTURE.md、DESIGN-SYSTEM.md、INTERACTION-DESIGN.md、ENVIRONMENTS.md、TESTING.md。
 
 ## 1. 配置・命名・依存

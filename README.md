@@ -1,22 +1,32 @@
 # Portfolio V2
 
-林田怜大のポートフォリオサイト。実務・個人開発・子ども/教育活動の3領域を紹介する。
+林田怜大の実務、個人開発、子ども・教育活動を紹介するサイト。初期実装は15ページと404。掲載候補22件の原稿・素材はレビュー中。本番未公開。
 
-状態：V2基本設計。実装・依存・設定・テストは別途開始・検証する。進捗は [決定記録](docs/DECISION-REGISTER.md) を正本とする。
+## ローカル開発
 
-現行サイト（旧版）：[Portfolio Site](https://hysd-portfolio.vercel.app/)（既存README記載のURL。現況は公開移行前に確認）。V2はゼロから構築し、旧版のAtomic Design・Tailwind・Markdown本文・外部フォームの規約は継承しない。旧版の参照元は main の `8d6af40`（ローカルタグ `portfolio-v1`、別作業ツリー `../Portfolio-old`）。V2側は旧実装を整理済み。現在は起動・ビルド不可。旧CIは11の環境構築で更新する。
+[ツール設定](mise.toml)を確認してから初回のセットアップを行う。
 
-## 技術
-Vite / React / TypeScript / SSG / CSS Modules + CSS変数。Homeの炎はR3F/Three.jsの試作で検証。Vercel静的配信。DB、認証、フォームなし。
-
-## 開発環境（実装後の予定）
-mise.tomlでNode/npm実版を固定し、npm lockfileでアプリ依存を管理する。Node 24 LTSは候補。mise設定の内容を確認して信頼設定を行う。
 ```sh
+mise trust
 mise install
 mise exec -- npm ci
+mise exec -- npx playwright install chromium firefox webkit
 mise exec -- npm run dev
-mise exec -- npm run check
 ```
-コマンドは導入予定で未検証。[環境](docs/ENVIRONMENTS.md)・[テスト](docs/TESTING.md)。
 
-[文書索引](docs/README.md)・[AI向け開発ルール](AGENTS.md)。本番公開、契約・DNS変更は別承認。
+## 検証とプレビュー
+
+```sh
+mise exec -- npm run check
+mise exec -- npm run preview
+```
+
+型検査、Lint、Vitest、SSG、静的検査、Playwrightの順で実行する。生成先は `build/client`。プレビューは [ローカル配信](http://127.0.0.1:4173/) を使用する。ビルドだけ行う場合は `mise exec -- npm run build`。
+
+React Router、React、TypeScript、Vite、CSS Modulesを使用。Homeの炎はThree.jsとReact Three Fiberで遅延描画する。動き軽減時やWebGL非対応時は静止画を表示する。
+
+- [ページ構成](app/site/paths.ts)・[掲載項目](app/content/entries.ts)・[連絡先と公式サイト](app/site/links.ts)
+- [設計書](docs/README.md)・[進捗と保留事項](docs/DECISION-REGISTER.md)・[検証結果](docs/TESTING.md)・[開発規約](AGENTS.md)
+- [旧サイト](https://hysd-portfolio.vercel.app/) の参照元は main の `8d6af40`。ローカルタグは `portfolio-v1`、別作業ツリーは `../Portfolio-old`。
+
+公開前のため検索除外を有効化している。[環境設定](docs/ENVIRONMENTS.md)と原稿の公開許可を確認する。本番公開、main統合、契約・DNS変更は別承認。
