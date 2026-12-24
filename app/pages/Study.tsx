@@ -98,7 +98,7 @@ export default function Study() {
           </a>
         </div>
         <img
-          src="/studynote2/mulch-univ.png"
+          src="/studynote2/mulch-univ.webp"
           width="1258"
           height="2512"
           alt="志望校を登録した一覧画面"
@@ -112,7 +112,7 @@ export default function Study() {
           <li>
             <img
               loading="lazy"
-              src="/studynote2/hero-main-screen.png"
+              src="/studynote2/hero-main-screen.webp"
               width="1188"
               height="2374"
               alt="記録した成績の詳細と科目別の得点"
@@ -125,7 +125,7 @@ export default function Study() {
           <li>
             <img
               loading="lazy"
-              src="/studynote2/graph.png"
+              src="/studynote2/graph.webp"
               width="1162"
               height="2295"
               alt="科目ごとの得点率を比べる折れ線グラフ"
@@ -138,7 +138,7 @@ export default function Study() {
           <li>
             <img
               loading="lazy"
-              src="/studynote2/simulator.png"
+              src="/studynote2/simulator.webp"
               width="1277"
               height="2374"
               alt="科目の点数を入力して換算後の合計を確認する画面"
