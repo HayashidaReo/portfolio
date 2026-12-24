@@ -10,19 +10,19 @@ const work = [
     to: paths.excel,
     title: "Excel業務の自動化",
     label: "Excel / VBA / Python",
-    text: "発注書の作成やラベルの印刷など、毎日の手作業を減らす。",
+    text: "Excelのレジを改修した時代の仕事です。発注書の自動作成、QRラベルの発行、BASEとの在庫連携、賞味期限の自動割引などを、一つずつ作りました。",
   },
   {
     to: paths.flutter,
     title: "Flutterでの再構築",
     label: "Flutter",
-    text: "発注から在庫管理までの流れを踏まえ、店舗スタッフが使うシステムを組み直す。",
+    text: "Excelの機能を引き継ぎつつ、スマートフォンでのスキャン、売上分析、勤怠・給与の計算を加えて、Flutterで作り直しました。更新は自動で店に届きます。",
   },
   {
     to: paths.mobile,
     title: "Amerci公式アプリ",
     label: "Flutter / Firebase",
-    text: "買い物をする人に向けて、商品の情報やポイントをスマートフォンに届ける。",
+    text: "来店したお客様向けに、ポイントとプッシュ通知のアプリを提案して開発しました。ポイントはレジと連携していて、今はFlutterのレジから自動で反映されます。",
   },
 ];
 export default function Amerci() {
@@ -37,9 +37,9 @@ export default function Amerci() {
           <small>Retail systems</small>
           <h1>Amerci</h1>
           <p>
-            売り場で働きながら、
+            アルバイト先で提案した
             <br />
-            お店の仕組みをつくる。
+            業務改善とアプリ開発
           </p>
         </div>
         <img src="/works/amerci.svg" alt="" />
@@ -47,11 +47,19 @@ export default function Amerci() {
       <section className={s.split}>
         <div>
           <small>Background</small>
-          <h2>始まりは、店頭の仕事。</h2>
+          <h2>レジにある商品情報を発注にも使いたい</h2>
         </div>
-        <p>
-          接客やレジ、納品を担当するうちに、同じ情報を何度も扱う作業が気になりました。そこで、普段使っていたExcelの改善を提案しました。やがて仕事は、業務システム全体の再構築や、お客様が使うアプリの開発へと広がりました。
-        </p>
+        <div>
+          <p>
+            Amerciは食品や雑貨を扱うセレクトショップです。私がここで最初に担当したのは、接客やレジ、商品の納品作業でした。
+          </p>
+          <p>
+            レジには商品名も金額も登録してあります。ところが発注のときは、同じ商品名をWordに打ち込み、金額を手で計算していました。レジのデータをそのまま使えれば、入力も計算も省けます。こうした作業を改善したいとオーナーに提案し、お店で使っていたExcelとVBAのシステムを改修し始めました。
+          </p>
+          <p>
+            自分でレジに立つので、納品のときにどの操作に時間がかかるか、値引きシールを貼った商品を会計でどう扱うかも分かります。開発する範囲は発注から、店頭での値引きやネットショップの在庫管理にまで広がりました。
+          </p>
+        </div>
       </section>
       <section className={a.chapters}>
         <h2>ひとつの店舗、3つの開発</h2>
