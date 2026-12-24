@@ -1,0 +1,26 @@
+.page {
+  padding: clamp(60px, 9vw, 144px) 0;
+}
+.page span {
+  font-size: clamp(88px, 14vw, 212px);
+  font-weight: 750;
+  letter-spacing: -0.075em;
+  line-height: 1;
+}
+.page h1 {
+  font-size: clamp(22px, 3.4vw, 54px);
+  letter-spacing: -0.045em;
+  margin: 32px 0 16px;
+}
+.page a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 32px;
+  border-bottom: 1px solid var(--muted);
+  font-weight: 600;
+}
+.page a:hover {
+  border-color: white;
+  text-decoration: none;
+}

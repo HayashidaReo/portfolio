@@ -11,7 +11,23 @@ const titles = new Set(),
 const origin = env.VITE_SITE_URL;
 for (const path of routes) {
   const html = read(path + "/index.html");
-  assert.match(html, /<h1[ >]/, path);
+  const headings = [...html.matchAll(/<h([1-6])[ >]/g)].map((match) =>
+    Number(match[1]),
+  );
+  assert.equal(headings.filter((n) => n === 1).length, 1, path);
+  let previous = 0;
+  for (const level of headings) {
+    assert(
+      level <= previous + 1,
+      path + " heading h" + previous + " -> h" + level,
+    );
+    previous = level;
+  }
+  for (const [tag] of html.matchAll(/<img [^>]*>/g)) {
+    assert.match(tag, / alt="[^"]*"/, path + " " + tag);
+    const src = tag.match(/ src="([^"]+)"/)?.[1];
+    assert(src?.startsWith("/") && existsSync(root + src), path + " -> " + src);
+  }
   assert.match(html, /<html lang="ja"/);
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
   const desc = html.match(/<meta name="description" content="([^"]+)"/)?.[1];

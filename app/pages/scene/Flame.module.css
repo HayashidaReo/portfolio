@@ -1,8 +1,7 @@
 .frame {
   position: relative;
   aspect-ratio: 1;
-  width: 104%;
-  margin-left: -2%;
+  width: 100%;
   background: center/contain no-repeat url("/flame.png");
 }
 .stage {

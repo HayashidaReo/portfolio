@@ -15,7 +15,8 @@ export default function Activities() {
       <small>{label}</small>
       <h1>{name}</h1>
       <p>{description}</p>
-      <section aria-label="自然体験とキャンプ">
+      <section className={s.more} aria-labelledby="camps">
+        <h2 id="camps">自然体験とキャンプ</h2>
         <Works items={items.filter((item) => item.detail)} />
       </section>
       <section id="more" className={s.more}>

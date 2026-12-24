@@ -32,8 +32,10 @@ main {
   min-height: 65vh;
   overflow-wrap: anywhere;
 }
-main:focus {
-  outline: none;
+main:focus-visible {
+  outline: 2px solid #aaa;
+  outline-offset: 8px;
+  box-shadow: none;
 }
 a {
   color: inherit;

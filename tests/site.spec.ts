@@ -45,6 +45,13 @@ test("JSなしの全ページと320px表示", async ({ browser, baseURL }) => {
     ).toBeLessThanOrEqual(320);
     await page.locator("summary").click();
     await expect(page.locator("details nav a")).toHaveCount(5);
+    const menuBottom = await page
+      .locator("details nav")
+      .evaluate((el) => el.getBoundingClientRect().bottom);
+    const mainTop = await page
+      .locator("main")
+      .evaluate((el) => el.getBoundingClientRect().top);
+    expect(menuBottom, path).toBeLessThanOrEqual(mainTop + 1);
   }
   await page.close();
 });
@@ -238,11 +245,13 @@ test("StudyNote2の換算例はJSなしでも配点と目標との差が切り�
     const english = example.getByRole("radio", { name: /A大学/ });
     const math = example.getByRole("radio", { name: /B大学/ });
     await expect(english).toBeChecked();
+    await expect(english).toHaveAccessibleDescription(/220.*あと10点/);
     await expect(example.getByText("220", { exact: true })).toBeVisible();
     await expect(example.getByText("10点", { exact: true })).toBeVisible();
     await english.focus();
     await english.press("ArrowRight");
     await expect(math).toBeChecked();
+    await expect(math).toHaveAccessibleDescription(/200.*あと30点/);
     await expect(example.getByText("200", { exact: true })).toBeVisible();
     await expect(example.getByText("30点", { exact: true })).toBeVisible();
     await expect(example.getByText("220", { exact: true })).toBeHidden();

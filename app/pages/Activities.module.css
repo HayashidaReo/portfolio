@@ -28,6 +28,9 @@
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
+.page > p + .more {
+  margin-top: clamp(36px, 4vw, 60px);
+}
 .more,
 .chapter,
 .roles,

@@ -28,11 +28,22 @@ function WeightingExample() {
         <p>架空の点数を使った説明図</p>
         <div className={s.options}>
           <label>
-            <input type="radio" name="school" value="english" defaultChecked />
+            <input
+              type="radio"
+              name="school"
+              value="english"
+              aria-describedby="score-english goal-english"
+              defaultChecked
+            />
             A大学<span>英語重視</span>
           </label>
           <label>
-            <input type="radio" name="school" value="math" />
+            <input
+              type="radio"
+              name="school"
+              value="math"
+              aria-describedby="score-math goal-math"
+            />
             B大学<span>数学重視</span>
           </label>
         </div>
@@ -47,7 +58,7 @@ function WeightingExample() {
           const total = englishPoints + mathPoints;
           return (
             <div key={id} className={s.result} data-school={id}>
-              <div className={s.score}>
+              <div id={`score-${id}`} className={s.score}>
                 <strong>{total}</strong> / 300点
               </div>
               <div className={s.chart} aria-hidden="true">
@@ -64,7 +75,7 @@ function WeightingExample() {
                   60点 × {math} = <b>{mathPoints}点</b>
                 </dd>
               </dl>
-              <p>
+              <p id={`goal-${id}`}>
                 目標の230点まで、あと<strong>{230 - total}点</strong>
               </p>
             </div>
