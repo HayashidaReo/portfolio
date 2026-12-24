@@ -6,6 +6,7 @@ V2の正式文書索引。進捗・許可・保留事項はDECISION-REGISTERを�
 |---|---|---|
 | [REQUIREMENTS.md](REQUIREMENTS.md) | 要件・AC | 要件変更 |
 | [CONTENT-MASTER.md](CONTENT-MASTER.md) | 掲載候補・事実・公開条件 | 原稿・素材 |
+| [INTERVIEW-RECORD.md](INTERVIEW-RECORD.md) | インタビュー回答の参考記録（逐語録ではない・非正本） | 原稿の背景確認 |
 | [TECH-STACK.md](TECH-STACK.md) | 技術選定 | 依存変更 |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | 構成・URL・SSG | ページ追加 |
 | [DESIGN-CONCEPT.md](DESIGN-CONCEPT.md) | 世界観 | UI方針 |
@@ -23,4 +24,4 @@ V2の正式文書索引。進捗・許可・保留事項はDECISION-REGISTERを�
 | [TESTING.md](TESTING.md) | AC・テスト・性能 | 検証・公開 |
 | [DECISION-REGISTER.md](DECISION-REGISTER.md) | 判断・保留 | 設計変更 |
 
-入口：[プロジェクトREADME](../README.md)、[AGENTS](../AGENTS.md)、[CLAUDE](../CLAUDE.md)。DB/認証/API/CMSは対象外。独立追加文書は0件。必要な変更は既存の正本へ反映する。採用済みは実装済み・検証済みを意味しない。
+入口：[プロジェクトREADME](../README.md)、[AGENTS](../AGENTS.md)、[CLAUDE](../CLAUDE.md)。DB/認証/API/CMSは対象外。初期設計の独立追加文書は0件。インタビュー記録は後日の参考資料であり、設計の正本には含めない。必要な変更は既存の正本へ反映する。採用済みは実装済み・検証済みを意味しない。
