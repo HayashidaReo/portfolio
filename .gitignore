@@ -29,3 +29,6 @@ test-results/
 playwright-report/
 output/playwright/
 .playwright-cli/
+
+# Local media originals
+/temp_image/

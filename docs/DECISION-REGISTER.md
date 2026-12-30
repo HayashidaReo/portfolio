@@ -41,17 +41,17 @@
 | DEC-035 | HomeのHeroはPCで左右分割型A（左に氏名・コピー・導線、右に炎） | 採用済・実装済み：760px以下は縦配置（主要リンクの後に炎） |
 | DEC-036 | HomeのHero直後に3つの活動領域への入口を置き、その後に独立した代表実績セクションを配置（案A） | 採用済・実装済み |
 | DEC-037 | Home代表6件はAmerci→MAGMA HIRE→NIKKEN NEXT→StudyNote2→自然学校→PAL。AmerciとStudyNote2は大きめ、自然学校とPALは同等 | 採用済・実装済み：Amerci・StudyNote2は全幅、他は2列 |
-| DEC-038 | 自然学校・PALは撮影禁止のため活動写真なし。Home・一覧・詳細等をイラスト、図解、数値・文字で構成し実際の写真と区別 | 採用済・実装済み：自作イラストに「イメージイラスト」と表記 |
+| DEC-038 | 自然学校・PALは撮影禁止のため活動写真なし。Home・一覧・詳細等をイラスト、図解、数値・文字で構成し実際の写真と区別 | 写真の扱いはDEC-062で更新 |
 | DEC-039 | 共通ヘッダーはPCでリンク常時表示、スマホ・狭幅でメニュー型。小さな追従ヘッダーを基本案とする | 採用済・実装済み：sticky、760pxで切替、MENU（details） |
 | DEC-040 | Homeの紹介文・主要導線の方向性を採用し05-4を完了 | 採用済・実装済み。文言の正本は Home.tsx |
 | DEC-041 | 実務・インターン7件の一覧・詳細ページ、Amerciの3開発の分割方式 | 採用済・実装済み：[features/PROFESSIONAL.md](features/PROFESSIONAL.md)。原稿・素材・期間の承認は保留 |
 | DEC-042 | Amerciは親ページ＋既存Excel改善・Flutterリプレイス・公式アプリの独立3子詳細（計4ページ） | 採用済・実装済み |
-| DEC-043 | インターン4件は実務一覧内で簡潔に紹介し、専用詳細を作らない。自ら開発した制作物を主要実績として重視 | 採用済・実装済み。期間は未掲載 |
+| DEC-043 | インターン4件は実務一覧内で簡潔に紹介し、専用詳細を作らない。自ら開発した制作物を主要実績として重視 | 採用済・実装済み。期間は表示 |
 | DEC-044 | 代表実務の詳細はExcel改善・Flutter再構築・公式アプリ・MAGMA HIRE・NIKKEN NEXTの内容に応じた個別デザインとする | 採用済・実装済み |
 | DEC-045 | 個人開発一覧とStudyNote2の専用詳細、その他8件の簡潔紹介 | 採用済・実装済み：[features/PROJECTS.md](features/PROJECTS.md)。原稿・期間の承認は保留 |
 | DEC-046 | StudyNote2はアプリ紹介優先Aを採用し、独自公式サイトへのリンクを設置。詳細は後で決める | 採用済・実装済み：公式サイト https://studynote2.com/、公式画像は本人許可済み |
 | DEC-047 | 子ども・教育活動6件の一覧・自然学校/PALの代表詳細・その他4件の掲載粒度 | 採用済・実装済み：[features/ACTIVITIES.md](features/ACTIVITIES.md)。原稿・数値の承認は保留 |
-| DEC-048 | 教育活動はイラスト重視A。自然学校とPALは写真なし、図解・数値は補助とする | 採用済・実装済み |
+| DEC-048 | 教育活動はイラスト重視A。自然学校とPALは写真なし、図解・数値は補助とする | 写真の扱いはDEC-062で更新 |
 | DEC-049 | Aboutの生い立ち・価値観・趣味とContactの外部連絡導線 | 採用済・実装済み：[features/ABOUT.md](features/ABOUT.md)、[features/CONTACT.md](features/CONTACT.md) |
 | DEC-050 | Aboutはストーリー型A、Contactは簡潔なリンク型。05のページ基本方針完了 | 採用済・実装済み |
 | DEC-051 | 最小構成の環境・実装規約・文書管理・テスト戦略・安全な変更境界 | 06基本方針採用（mise追加・07進行指示）：[ENVIRONMENTS.md](ENVIRONMENTS.md)、[CODING-RULES.md](CODING-RULES.md)、[DOCUMENTATION.md](DOCUMENTATION.md)、[TESTING.md](TESTING.md)。一括承認は別。ツール版・コマンド未導入 |
@@ -65,6 +65,7 @@
 | DEC-059 | Contactはメールのみ、SNSなし。StudyNote2公式URLは https://studynote2.com/ | 2026-12-24 本人指定。app/site/links.ts に反映し、公式ページのHTTP 200とタイトルを確認 |
 | DEC-060 | UIUX改善：詳細ページ冒頭のパンくず（Shellで自動生成）、文字サイズのrem化（ブラウザ設定に追従）、本文・ラベルの最小サイズ引き上げ | 2026-12-30 本人の改善指示により実装。DESIGN-SYSTEMに部品として記載。E2E（Chromium・WebKit）合格 |
 | DEC-061 | 文書の整理：実装を正として全正本を更新。計画段階の候補・案の比較・フェーズ記録を集約し、正式配置前の草稿 docs/redesign/（26件）を削除 | 2026-12-30 本人指示（「実装側を正として良い」）。過去の記録はgit履歴で参照 |
+| DEC-062 | 自然学校・PALは本人提供・使用許可済みの児童が写らない写真のみ使用可。大会素材は顔・選手名・所属などを隠す。Aboutにスキー・ライブの写真を追加 | 2026-12-30 本人指示により実装。選手名などの処理は個人特定を避けるための実装判断。公開前の確認はCONTENT-MASTER参照 |
 
 ## 未決事項
 | ID | 質問・確認 | 影響 | 状態 |

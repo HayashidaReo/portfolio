@@ -42,7 +42,7 @@ app/
 │   ├── paths.ts        # 公開ルートの正本
 │   └── links.ts        # 公開メール、StudyNote2公式サイト・ストアURL
 └── styles/global.css   # リセット、Interの読み込み、共通CSS変数、フォーカス表示
-public/                 # 自作SVG、炎の静止画、StudyNote2公式画像（許可済み）
+public/                 # 自作SVG、炎の静止画、StudyNote2公式画像、photos/ のWebPと無音動画、nikken/ の架空試合デモ
 scripts/                # output.mjs（404.html・sitemap・robots）、check.mjs、preview.mjs
 tests/                  # content.test.ts（Vitest）、site.spec.ts / flame.spec.ts（Playwright）
 ```
@@ -103,7 +103,7 @@ GSAP等のアニメーションライブラリは使っていない。DOM参照�
 
 ## 7. 素材と公開境界
 
-public には公開許可済みの素材だけを置く（自作SVG、炎の静止画、本人許可済みのStudyNote2公式画像）。本人の顔写真、自然学校・PALの写真、実データ・社内画面は置かない。HTML・JS・公開ブランチはすべて公開情報として扱う。トラッキングや外部埋め込みはない。
+public には公開許可済みの素材だけを置く（自作SVG、炎の静止画、本人許可済みのStudyNote2公式画像）。原本の temp_image/ はGit対象外。本人の顔写真、個人情報・社内画面は置かない。自然学校・PALは本人提供・使用許可済みの児童が写らない写真のみ使用可。HTML・JS・公開ブランチはすべて公開情報として扱う。トラッキングや外部埋め込みはない。
 
 ## 8. 変更手順
 

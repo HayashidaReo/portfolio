@@ -43,6 +43,12 @@ for (const path of routes) {
   }
   for (const [, href] of html.matchAll(/<a [^>]*href="([^"]+)"/g)) {
     if (/^(https:|mailto:)/.test(href)) continue;
+    if (/^\/nikken\/[a-z-]+\.webp$/.test(href)) {
+      const image = readFileSync(root + href);
+      assert.equal(image.toString("ascii", 0, 4), "RIFF", href);
+      assert.equal(image.toString("ascii", 8, 12), "WEBP", href);
+      continue;
+    }
     const [target, hash] = href.split("#");
     assert(routes.includes(target || path), path + " -> " + href);
     if (hash)
