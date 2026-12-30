@@ -4,8 +4,8 @@
   min-height: clamp(330px, 35vw, 550px);
   padding: 5%;
   background:
-    linear-gradient(90deg, #101d38 2%, #101d38f2 41%, transparent 74%),
-    url("/works/nikken.svg") right -6vw top 65% / 65% auto no-repeat,
+    linear-gradient(95deg, #08142afc, #08142ac9 48%, #08142a24),
+    url("/photos/arena.webp") center / cover no-repeat,
     #101d38;
   border-bottom: 4px solid #9bbef4;
   margin-bottom: clamp(40px, 6vw, 96px);
@@ -51,31 +51,14 @@
 .flow p {
   color: #c4d3e9;
 }
-.roles dl {
-  display: grid;
-  grid-template-columns: 1fr 2fr 2.4fr;
-  line-height: 1.9;
-  margin: 36px 0 0;
-}
-.roles dl > * {
-  padding: 26px 12px 26px 0;
-  margin: 0;
-  border-top: 1px solid var(--line);
-}
-.roles dt {
-  color: #aacaff;
-}
-.roles dd:nth-of-type(even) {
-  color: var(--muted);
-}
-.roles dd:nth-of-type(odd) {
-  font-weight: 650;
+.roles p {
+  margin-top: 20px;
 }
 @media (max-width: 760px) {
   .hero {
     background:
-      linear-gradient(#101d38 0%, #101d38 48%, transparent 75%),
-      url("/works/nikken.svg") center bottom -9vw / 100% auto no-repeat,
+      linear-gradient(#08142afc, #08142ad9 52%, #08142a33),
+      url("/photos/arena.webp") center / cover no-repeat,
       #101d38;
     align-items: flex-start;
     min-height: clamp(330px, 92vw, 605px);
@@ -91,23 +74,134 @@
   .hero small {
     font-size: 0.75rem;
   }
-  .flow > div,
-  .roles dl {
+  .flow > div {
     grid-template-columns: 1fr;
     gap: 0;
   }
   .flow section + section {
     margin-top: 26px;
   }
-  .roles dt {
-    padding: 22px 0 0;
-    font-size: 0.875rem;
+}
+.media {
+  margin: 0 auto clamp(44px, 6vw, 84px);
+  max-width: 960px;
+}
+.media video,
+.media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #101c32;
+}
+
+.displays {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0 auto clamp(44px, 6vw, 84px);
+  max-width: 960px;
+}
+.displays .media {
+  margin: 0;
+}
+.displays img {
+  aspect-ratio: 512/264;
+  object-fit: cover;
+}
+.roles .media {
+  margin: 36px 0 0;
+  max-width: none;
+}
+@media (max-width: 640px) {
+  .displays {
+    grid-template-columns: 1fr;
   }
-  .roles dd {
-    border: 0;
-    padding: 8px 0 20px;
+}
+.demo {
+  margin-bottom: clamp(50px, 7vw, 112px);
+}
+.demo small {
+  color: #aacaff;
+  margin-bottom: 16px;
+}
+.demo p {
+  margin: 16px 0 30px;
+  max-width: 48em;
+}
+.demo figure {
+  margin: 0;
+  min-width: 0;
+}
+.demo img,
+.demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.demo video {
+  margin-top: 24px;
+  aspect-ratio: auto 16/5;
+  background:
+    url("/nikken/op.webp") left center / 50% auto no-repeat,
+    url("/nikken/display.webp") right center / 50% auto no-repeat;
+}
+.demo .note,
+.demo figcaption {
+  margin: 12px 0 26px;
+  font-size: 0.875rem;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.demo details {
+  border-top: 1px solid var(--line);
+}
+.demo details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.demo summary {
+  padding: 20px 0;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.65;
+}
+.demo summary::marker {
+  color: #aacaff;
+}
+.demo summary:hover {
+  color: #aacaff;
+}
+.devices {
+  display: grid;
+  column-gap: clamp(16px, 2vw, 32px);
+  grid-template-columns: 3.8fr 1fr;
+}
+.bracket {
+  overflow: auto;
+  margin-bottom: 24px;
+}
+.bracket img {
+  min-width: 760px;
+}
+@media (max-width: 760px) {
+  .demo video {
+    aspect-ratio: auto 4/5;
+    background-size: 100% 50%;
+    background-position: top, bottom;
   }
-  .roles dd:nth-of-type(odd) {
-    padding-bottom: 0;
+  .devices {
+    grid-template-columns: minmax(0, 1fr);
   }
+  .devices figure:last-child {
+    margin-top: 24px;
+    width: min(80%, 310px);
+    justify-self: center;
+  }
+}
+.admin {
+  max-width: 960px;
+  margin-inline: auto;
+}
+.admin a {
+  display: block;
+  cursor: zoom-in;
 }

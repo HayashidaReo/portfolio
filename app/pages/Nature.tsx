@@ -19,11 +19,11 @@ export default function Nature() {
         <figure>
           <img
             src={nature.cover}
-            width="800"
-            height="470"
-            alt="山あいの森を抜ける小道"
+            width="1200"
+            height="800"
+            alt="薪を囲むキャンプファイヤーの炎"
           />
-          <figcaption>自然学校のイメージイラスト</figcaption>
+          <figcaption>自然学校のキャンプファイヤー</figcaption>
         </figure>
       </header>
       <section className={s.roles}>
@@ -81,6 +81,22 @@ export default function Nature() {
           </p>
         </div>
       </section>
+      <figure className={s.night}>
+        <img
+          src="/photos/lights.webp"
+          loading="lazy"
+          alt="小さな灯りが並ぶ夜の道"
+          width="1080"
+          height="608"
+        />
+        <img
+          src="/photos/embers.webp"
+          loading="lazy"
+          alt="火が落ちて赤く光る薪"
+          width="1080"
+          height="608"
+        />
+      </figure>
       <nav className={s.end} aria-label="教育活動のページ">
         <Link to={paths.activities}>← 教育活動一覧へ</Link>
         <Link to={paths.pal}>PALの活動へ →</Link>

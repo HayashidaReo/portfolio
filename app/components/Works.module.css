@@ -168,3 +168,12 @@
     font-size: 11cqw;
   }
 }
+.nature .art::after,
+.pal .art::after,
+.nikken .art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent, #05102088 48%, #05102088);
+}

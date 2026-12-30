@@ -77,6 +77,29 @@ export default function About() {
           <div>
             <dt>スキー</dt>
             <dd>スキーの検定に挑戦しています。</dd>
+            <dd className={s.ski}>
+              <img
+                src="/photos/skiing.webp"
+                alt="斜面をターンしながら滑る様子"
+                width="480"
+                height="640"
+                loading="lazy"
+              />
+              <img
+                src="/photos/slope.webp"
+                alt="ゲレンデから見下ろす雪山"
+                width="800"
+                height="500"
+                loading="lazy"
+              />
+              <img
+                src="/photos/gear.webp"
+                alt="愛用のブーツとストック、ヘルメット"
+                width="800"
+                height="500"
+                loading="lazy"
+              />
+            </dd>
           </div>
           <div>
             <dt>サッカー</dt>
@@ -93,6 +116,15 @@ export default function About() {
           <div>
             <dt>音楽鑑賞</dt>
             <dd>Mrs. GREEN APPLEをよく聴きます。</dd>
+            <dd className={s.music}>
+              <img
+                src="/photos/concert.webp"
+                alt="ライブ会場のゲート前でタオルを広げた記念写真"
+                width="960"
+                height="720"
+                loading="lazy"
+              />
+            </dd>
           </div>
         </dl>
       </section>

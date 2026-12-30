@@ -24,6 +24,7 @@ export type Entry = {
   id: string;
   name: string;
   description: string;
+  period?: string;
 } & ({ detail: Page; cover: string; label: string } | { detail?: never });
 export const entries: Record<Category, Entry[]> = {
   professional: [
@@ -48,7 +49,7 @@ export const entries: Record<Category, Entry[]> = {
     {
       id: "nikken",
       detail: "nikken",
-      cover: "/works/nikken.svg",
+      cover: "/photos/arena.webp",
       label: "実務 / 大会運営システム",
       name: "NIKKEN NEXT",
       description:
@@ -57,24 +58,28 @@ export const entries: Record<Category, Entry[]> = {
     {
       id: "starup",
       name: "STARUP",
+      period: "2025.09–2026.04",
       description:
         "React・Next.js・TypeScriptは、いずれも実務では初めてでした。Flutterで慣れていた画面の組み立て方や状態管理と比べながら、既存のSaaSの不具合を修正しました。仕様を決めるところから関わりたいと上司に伝え、管理画面の要件定義から設計、実装までを担当しました。",
     },
     {
       id: "teamlab",
       name: "チームラボ",
+      period: "2025.08（2週間）",
       description:
-        "Flutterでお知らせ画面のAPI連携と表示を担当しました。横に並ぶバナーの高さを長い文章に合わせると、短いものは余白だらけになります。全件の高さを事前に計算する方法も試しましたが、件数が増えるほど表示が遅くなるおそれがありました。そこでデザイナーに両案の難点を伝え、タイトルと本文の行数に上限を設けることにしました。",
+        "利用者の多いアプリで、Flutterによるお知らせ画面のAPI連携と表示を担当しました。横に並ぶバナーは、高さを長い文章に合わせると短いものが余白だらけになり、全件の高さを事前に計算すると件数に応じて表示が遅くなるおそれがありました。そこでデザイナーに両案の難点を伝え、タイトルと本文の行数に上限を設けて解決しました。リリース後の運用も見据えた設計や、品質を保つ仕組みなど、チームでの開発を学びました。",
     },
     {
       id: "gonmura",
       name: "Gonmura",
+      period: "2025.02–2025.07",
       description:
-        "Flutterで管理画面を作る中で、FAQの質問を別のカテゴリに移すだけでも、一度削除して登録し直す必要があることに気づきました。そこで、Firebase上で質問とカテゴリを別々に保存し、IDで紐づける方法を提案しました。実装も担当し、カテゴリの変更はIDの書き換えだけで済むようになりました。",
+        "インターンで初めてFlutterを使い、新規開発を中心に、マッチングアプリ、介護施設の顧客管理アプリ、建築会社とお客様をつなぐアプリなどを作りました。AIコーディングエージェントが広まり始めた時期だったので、その最新技術もキャッチアップしながら開発を進めました。",
     },
     {
       id: "nagase",
       name: "ナガセ",
+      period: "2024.01–2025.02",
       description:
         "受講後のアンケートを集計し、Excelのレポートを毎月自動で作る処理をPythonで開発しました。月の途中にも発行依頼が何度も来たので、講座名と閉講年月を指定すればいつでも発行できるようにする案を出し、実装しました。他のメンバーも依頼に対応できるよう、操作手順をまとめて共有しました。",
     },

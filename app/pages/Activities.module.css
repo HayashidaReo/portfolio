@@ -184,3 +184,56 @@
     gap: 18px;
   }
 }
+.night,
+.album > div {
+  display: grid;
+  gap: clamp(12px, 2vw, 26px);
+  margin: clamp(26px, 4vw, 56px) 0 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.night img,
+.album img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.album {
+  margin-top: var(--space);
+}
+.album > div {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.album figure {
+  margin: 0;
+  grid-column: span 2;
+}
+.album figure:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.album figcaption,
+.landscape figcaption {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.landscape {
+  margin: 0 0 18px;
+}
+.landscape img {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .night {
+    grid-template-columns: 1fr;
+  }
+  .album > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 22px;
+  }
+  .album figure:nth-child(n) {
+    grid-column: span 1;
+  }
+  .album figure:first-child {
+    grid-column: 1/-1;
+  }
+}

@@ -1,7 +1,7 @@
 export const nature = {
   id: "nature",
   detail: "nature",
-  cover: "/hills.svg",
+  cover: "/photos/fire.webp",
   label: "教育活動 / 自然体験",
   name: "自然学校",
   description:
@@ -10,7 +10,7 @@ export const nature = {
 export const pal = {
   id: "pal",
   detail: "pal",
-  cover: "/island.svg",
+  cover: "/photos/sea.webp",
   label: "教育活動 / キャンプ運営",
   name: "People Active Life",
   description:

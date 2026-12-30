@@ -15,44 +15,103 @@ export default function Nikken() {
           <small>日本拳法大会運営支援システム</small>
           <h1>NIKKEN NEXT</h1>
           <p>
-            大会運営を担うNIKKEN NEXTと方針を決め、
+            日本拳法の試合で使う得点板から、
             <br />
-            設計と実装は私一人で担当しました。
+            大会全体の進行を支えるシステムへ。
           </p>
         </div>
       </header>
+      <section className={n.demo}>
+        <small>Scoreboard demo</small>
+        <h2>運営席の手元と、観客席から見える得点板</h2>
+        <figure>
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            aria-label="得点操作と観客用の表示が連動するデモ（無音）"
+          >
+            <source
+              media="(max-width: 760px)"
+              src="/nikken/narrow.webm"
+              type="video/webm"
+            />
+            <source
+              media="(max-width: 760px)"
+              src="/nikken/narrow.mp4"
+              type="video/mp4"
+            />
+            <source src="/nikken/wide.webm" type="video/webm" />
+            <source src="/nikken/wide.mp4" type="video/mp4" />
+          </video>
+          <figcaption>操作デモの選手名・団体名は架空です。</figcaption>
+        </figure>
+      </section>
+      <section className={n.flow}>
+        <small>On the court</small>
+        <h2>3回の大会で見えてきたこと</h2>
+        <div>
+          <section>
+            <h3>試合は再開したのに、時計が止まっていた</h3>
+            <p>
+              得点を入力したあと、タイマーが止まったまま試合が進んでしまうことがありました。数字の変化を追わなくても気づけるように、タイマーの動作中は操作画面の時計の枠を毎秒緑色に点滅させています。
+            </p>
+          </section>
+          <section>
+            <h3>入力を間違えたとき、何点まで戻せばいいか</h3>
+            <p>
+              得点ボタンを押し間違えて、正しい点数が分からなくなったこともありました。今は、試合の残り時間と一緒に、赤と白のどちらを何点から何点に変えたかが履歴に残ります。反則や時計の停止・再開も、順を追って見返せます。
+            </p>
+          </section>
+        </div>
+      </section>
       <section className={s.split}>
         <div>
           <small>Starting point</small>
-          <h2>最初に作ったのはWebの得点板です</h2>
+          <h2>始まりは、一試合分の得点板</h2>
         </div>
         <div>
           <p>
-            日本拳法の大会では、紙での運営に手間がかかり、既存の得点板も操作しづらいという課題がありました。まずはパソコンで得点を操作し、観客には外部モニターやプロジェクターで試合の状況を見せられるようにしました。
+            紙での進行管理に手がかかる。今使っている得点板も操作しづらい。大会を運営するNIKKEN
+            NEXTと相談し、まずは得点板をブラウザで作りました。
           </p>
           <p>
-            大会全体を登録しなくても、選手名を入力するだけですぐに得点をつけられるモードも作りました。一方で、大会ごとに参加者をまとめて登録して管理することもできます。
+            赤と白の選手名を入れれば、その場で試合を始められます。大会の準備が整う前でも、得点板だけで使えるようにしたかったからです。
           </p>
           <p>
-            運営側と相談していて分かったのが、会場になる体育館によってはネットが安定しないことです。試合中に得点を入れるたびにサーバーからの応答を待っていたら、通信の都合で試合を止めることになります。そこで、得点を記録する部分から設計を見直しました。
+            そこから、参加選手の一括登録やトーナメント表、複数のコートを見渡せる試合一覧へと、作る範囲が広がりました。
           </p>
         </div>
       </section>
 
+      <figure className={n.media}>
+        <video
+          controls
+          playsInline
+          preload="none"
+          poster="/photos/courts.webp"
+          aria-label="大会の得点一覧と会場の様子（無音）"
+          width="960"
+          height="540"
+        >
+          <source src="/photos/courts.webm" type="video/webm" />
+          <source src="/photos/courts.mp4" type="video/mp4" />
+        </video>
+      </figure>
       <section className={n.flow}>
         <small>Offline first</small>
-        <h2>会場での記録と、端末間の共有</h2>
+        <h2>体育館の電波が途切れても、試合は続く</h2>
         <div>
           <section>
-            <h3>会場の端末で記録</h3>
+            <h3>コートの得点板はそのまま動く</h3>
             <p>
-              得点を入れたら、まず会場の端末に保存します。ブラウザ内のデータベース（IndexedDB）をDexie.jsから使うことで、ネットに接続していない間も入力と保存を続けられるようにしました。
+              運営の方に聞くと、体育館によってはネットが不安定でした。そこで、運営席のパソコン内で操作画面と得点板をつなぎました。得点や残り時間はBroadcastChannelで直接やり取りするので、ネットが切れても更新できます。
             </p>
           </section>
           <section>
-            <h3>接続時にデータを共有</h3>
+            <h3>スマホへの配信は、通信が戻ったら再開</h3>
             <p>
-              端末同士のデータ共有にはFirebaseを使いました。通信が戻ったときに別の端末での変更と競合するおそれがあるので、オフライン中に編集した内容は、操作する人が手動で送信する仕様にしました。
+              一方、スマホで見る試合一覧には通信が必要です。ライブ公開中に接続が切れたら、手元に最新の得点を残し、通信が戻ったときに自動で送ります。
             </p>
           </section>
         </div>
@@ -60,38 +119,148 @@ export default function Nikken() {
       <section className={s.split}>
         <div>
           <small>Scoreboard</small>
-          <h2>観客用の画面をどう映すか</h2>
+          <h2>モニターをつなぎ直したら、得点板も元の場所へ</h2>
         </div>
         <div>
           <p>
-            操作する人には得点を変更するボタンが必要ですが、観客が見たいのは試合の得点や残り時間です。そこで、操作用と観客用の画面を分け、パソコンにつないだ外部モニターに観客用の画面を映しました。
+            外部モニターとの接続が一度切れると、ウィンドウの位置や表示倍率がリセットされることがありました。運営席で設定をやり直している間、観客に見えていたのはパソコンの壁紙です。
           </p>
           <p>
-            外部画面の制御にはPresentation
-            APIを使いました。対応していないブラウザでは、別のタブに得点板を開き、Broadcast
-            Channel
-            APIで操作画面から変更を伝える方式に切り替わります。どちらも得点の表示にサーバーを経由しません。大会用のパソコン向けにはElectronのアプリも作りました。起動すると外部モニターを見つけて、得点板を自動でそこに表示します。
+            そこで、大会用のデスクトップアプリをElectronで作り、画面の配置を自動化しました。モニターをつなぎ直すと、アプリが接続を検出し、操作画面は手元のパソコンに、得点板は外部モニターに全画面で表示します。
           </p>
         </div>
       </section>
+      <figure className={n.media}>
+        <video
+          controls
+          playsInline
+          preload="none"
+          poster="/photos/timer.webp"
+          aria-label="日本拳法の試合と運営席の得点板（無音）"
+          width="960"
+          height="540"
+        >
+          <source src="/photos/timer.webm" type="video/webm" />
+          <source src="/photos/timer.mp4" type="video/mp4" />
+        </video>
+      </figure>
+      <div className={n.displays}>
+        <figure className={n.media}>
+          <img
+            src="/photos/next.webp"
+            alt="運営席のモニターに「次の試合 F-11」と表示された様子"
+            width="512"
+            height="264"
+            loading="lazy"
+          />
+        </figure>
+        <figure className={n.media}>
+          <img
+            src="/photos/score.webp"
+            alt="運営席の隣で、得点が1対0、残り時間が14秒と表示されたモニター"
+            width="1152"
+            height="560"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+      <section className={n.demo}>
+        <small>Tournament demo</small>
+        <h2>ほかのコートは、今何試合目？</h2>
+        <p>
+          出番を待つ選手がコートまで足を運ばなくても、今どの試合が進んでいるか、手元のスマホで分かります。
+        </p>
+        <div className={n.devices}>
+          <figure>
+            <img
+              src="/nikken/live.webp"
+              width="1920"
+              height="1095"
+              loading="lazy"
+              alt="AからDまでの4コートの試合番号と得点が並ぶパソコン画面"
+            />
+          </figure>
+          <figure>
+            <img
+              src="/nikken/mobile.webp"
+              width="585"
+              height="1266"
+              loading="lazy"
+              alt="同じ4試合を2列で表示したスマホ画面"
+            />
+          </figure>
+        </div>
+        <p className={n.note}>掲載画面には架空の大会データを使っています。</p>
+        <details>
+          <summary>16人のトーナメント表を見る</summary>
+          <div
+            className={n.bracket}
+            tabIndex={0}
+            role="region"
+            aria-label="個人戦トーナメント表（横にスクロールできます）"
+          >
+            <img
+              src="/nikken/draw.webp"
+              width="1920"
+              height="1368"
+              loading="lazy"
+              alt="16人の対戦の組み合わせと決勝までの勝ち上がりを示すトーナメント表"
+            />
+          </div>
+        </details>
+        <details>
+          <summary>大会一覧と選手登録の画面を見る</summary>
+          <div className={n.admin}>
+            <figure>
+              <a
+                href="/nikken/events.webp"
+                aria-label="大会設定の画像を拡大表示"
+              >
+                <img
+                  loading="lazy"
+                  src="/nikken/events.webp"
+                  width="1848"
+                  height="2348"
+                  alt="開催日と会場を表示し、並び順を選べる大会一覧"
+                />
+              </a>
+              <figcaption>大会ごとの試合時間とコートの設定</figcaption>
+            </figure>
+            <figure>
+              <a
+                href="/nikken/roster.webp"
+                aria-label="選手登録の画像を拡大表示"
+              >
+                <img
+                  loading="lazy"
+                  src="/nikken/roster.webp"
+                  width="1488"
+                  height="1446"
+                  alt="チーム情報と選手ごとの氏名、都道府県、表示名の編集欄"
+                />
+              </a>
+              <figcaption>チームごとの選手登録</figcaption>
+            </figure>
+          </div>
+        </details>
+      </section>
       <section className={n.roles}>
         <small>Collaboration</small>
-        <h2>開発と運営の分担</h2>
-        <dl>
-          <dt>方針の検討</dt>
-          <dd>林田 怜大 × NIKKEN NEXT</dd>
-          <dd>
-            実際の大会での使い方をもとに、システムの方向性を一緒に検討しました。
-          </dd>
-          <dt>設計・実装</dt>
-          <dd>林田 怜大</dd>
-          <dd>
-            システム開発全般を一人で担当し、コードはすべて自分で実装しました。
-          </dd>
-          <dt>大会での運用</dt>
-          <dd>NIKKEN NEXT</dd>
-          <dd>大会当日にシステムを使用し、会場での運用を担当しました。</dd>
-        </dl>
+        <h2>NIKKEN NEXTと一緒に</h2>
+        <p>
+          どんな機能が必要かは、大会当日の流れをよく知るNIKKEN
+          NEXTと相談して決めました。設計から実装までは私が一人で担当し、大会での運用はNIKKEN
+          NEXTが担っています。
+        </p>
+        <figure className={n.media}>
+          <img
+            src="/photos/entrance.webp"
+            alt="日本拳法総合選手権大会の横断幕が掲げられた会場の入口"
+            width="1200"
+            height="560"
+            loading="lazy"
+          />
+        </figure>
       </section>
       <CaseLinks />
     </article>

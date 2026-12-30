@@ -19,11 +19,11 @@ export default function Pal() {
         <figure>
           <img
             src={pal.cover}
-            width="800"
-            height="470"
-            alt="夕暮れの海とテント"
+            width="1200"
+            height="800"
+            alt="青空の下に広がる海"
           />
-          <figcaption>キャンプのイメージイラスト</figcaption>
+          <figcaption>海キャンプ</figcaption>
         </figure>
       </header>
       <section className={s.chapter}>
@@ -46,6 +46,29 @@ export default function Pal() {
         <p>
           しまなみ海道のサイクリングや海での活動にも参加しています。スキーキャンプでは子どもたちに滑り方を教えました。長いキャンプでは、初日に難しかったことが最終日にはできるようになることもあります。その過程をすぐそばで見られるのが楽しみです。
         </p>
+      </section>
+      <section className={s.album}>
+        <h2>海から山まで、PALでの活動</h2>
+        <div>
+          {[
+            ["cycling", "しまなみ海道サイクリング", "海に架かる橋と船"],
+            ["island", "無人島キャンプ", "島の木々に囲まれた広場"],
+            ["cooking", "野外炊飯", "薪の火で焼いた餃子"],
+            ["hike", "登山", "山の尾根に続く岩場"],
+            ["harvest", "稲刈り", "実った稲穂"],
+          ].map(([image, caption, alt]) => (
+            <figure key={image}>
+              <img
+                src={`/photos/${image}.webp`}
+                alt={alt}
+                width="720"
+                height="540"
+                loading="lazy"
+              />
+              <figcaption>{caption}</figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
       <section className={s.roles}>
         <h2>キャンプでの役割</h2>

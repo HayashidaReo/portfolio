@@ -26,9 +26,21 @@ export default function Activities() {
             .filter((item) => !item.detail)
             .map((item) => (
               <article key={item.id} id={item.id}>
-                {(item.id === "soccer" || item.id === "resort") && (
+                {item.id === "resort" && (
+                  <figure className={s.landscape}>
+                    <img
+                      src="/photos/mountains.webp"
+                      alt="田園の向こうに広がる山並み"
+                      width="960"
+                      height="360"
+                      loading="lazy"
+                    />
+                    <figcaption>山梨で撮影した周辺の風景</figcaption>
+                  </figure>
+                )}
+                {item.id === "soccer" && (
                   <img
-                    src={`/works/${item.id}.svg`}
+                    src="/works/soccer.svg"
                     alt=""
                     width="640"
                     height="240"

@@ -46,7 +46,7 @@ test("主要導線と直接アクセス、戻る、404", async ({ page }) => {
 test("狭幅でのメニューとEscape", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto("/");
-  const toggle = page.locator("summary");
+  const toggle = page.locator("header summary");
   await toggle.click();
   await page.keyboard.press("Escape");
   await expect(toggle).toBeFocused();
@@ -69,7 +69,7 @@ test("JSなしの全ページと320px表示", async ({ browser, baseURL }) => {
       await page.evaluate(() => document.documentElement.scrollWidth),
       path,
     ).toBeLessThanOrEqual(320);
-    await page.locator("summary").click();
+    await page.locator("header summary").click();
     await expect(page.locator("details nav a")).toHaveCount(5);
     const menuBottom = await page
       .locator("details nav")
@@ -401,3 +401,66 @@ test("JSなしでAboutからContactへ進み、メールを確認してホーム
     await page.close();
   }
 });
+
+test("大会の無音動画は手動再生で、ポスターと映像を読み込める", async ({
+  page,
+}) => {
+  await page.goto(paths.nikken);
+  const clips = page.locator("main video[poster]");
+  await expect(clips).toHaveCount(2);
+  for (const name of ["courts", "timer"]) {
+    const clip = clips.and(page.locator(`[poster="/photos/${name}.webp"]`));
+    await expect(clip).toHaveAttribute("controls", "");
+    await expect(clip).toHaveAttribute("preload", "none");
+    await expect(clip).not.toHaveAttribute("autoplay");
+    const size = await clip.evaluate(async (video: HTMLVideoElement) => {
+      const poster = new Image();
+      poster.src = video.poster;
+      await poster.decode();
+      await video.play();
+      video.pause();
+      return [
+        poster.naturalWidth,
+        poster.naturalHeight,
+        video.videoWidth,
+        video.videoHeight,
+      ];
+    });
+    expect(size).toEqual([960, 540, 960, 540]);
+  }
+});
+
+for (const width of [390, 1280]) {
+  test(`得点板デモの連動動画と架空の大会画面（${width}px）`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 860 });
+    await page.goto(paths.nikken);
+    const clip = page.getByLabel(
+      "得点操作と観客用の表示が連動するデモ（無音）",
+    );
+    await expect(page.locator("main video")).toHaveCount(3);
+    await expect(clip).toHaveAttribute("controls", "");
+    await expect(clip).not.toHaveAttribute("autoplay");
+    const dimensions = await clip.evaluate(async (v: HTMLVideoElement) => {
+      await v.play();
+      v.pause();
+      return [v.videoWidth, v.videoHeight];
+    });
+    expect(dimensions).toEqual(width === 390 ? [960, 1200] : [1920, 600]);
+    for (const item of await page.locator("main details summary").all())
+      await item.click();
+    const images = page.locator('main img[src^="/nikken/"]');
+    await expect(page.getByText("操作画面と得点板を静止画で見る")).toHaveCount(
+      0,
+    );
+    await expect(images).toHaveCount(5);
+    for (const image of await images.all()) {
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate((img: HTMLImageElement) => img.decode());
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  });
+}

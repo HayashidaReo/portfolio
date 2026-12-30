@@ -21,6 +21,7 @@ export function Works({ items }: { items: Entry[] }) {
           </Link>
         ) : (
           <article key={item.id} id={item.id}>
+            {item.period && <small>{item.period}</small>}
             <h3>{item.name}</h3>
             <p>{item.description}</p>
           </article>
