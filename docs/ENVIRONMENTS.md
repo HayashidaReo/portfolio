@@ -1,56 +1,55 @@
 # ENVIRONMENTS — 環境・依存・起動
 
-状態：2026-12-24 ローカル開発環境を導入。CIと配信状況の確認結果は末尾を参照。
-参照：TECH-STACK.md、ARCHITECTURE.md、TESTING.md。
+状態：ローカル開発環境とCIは構築済み。Vercelの配信設定は未確認（2026-12-30時点）。
+参照：[TECH-STACK.md](TECH-STACK.md)、[ARCHITECTURE.md](ARCHITECTURE.md)、[TESTING.md](TESTING.md)。
 
-## 1. 環境と境界
-| 環境 | 用途 | データ・権限 |
+## 1. 環境
+| 環境 | 用途 | 状態 |
 |---|---|---|
-| ローカル | macOSで設計・実装・確認 | 公開可能な素材か架空fixtureのみ。秘密不要 |
-| テスト | ローカルのユニット・静的ビルド・ブラウザテスト | 隔離した成果物、架空fixture。CIは既存GitHub ActionsをV2実装時に更新 |
-| Vercel Preview | 静的出力・実配信・端末確認 | 公開してもよい素材のみ。検索除外・アクセス条件を事前確認 |
-| Vercel Production | 既存公開先 | 本人が承認した成果物のみ。本番設定/DNS/契約変更は別承認 |
+| ローカル | macOSで実装・確認 | 構築済み。公開可能な素材だけを扱う |
+| CI | GitHub Actions（[ci.yml](../.github/workflows/ci.yml)）。main・develop・redesign/v2へのpush/PRで `npm run check` | 構築済み。成果物は検査専用 |
+| Vercel Preview / Production | 静的出力の配信 | 設定未確認。直近のデプロイは失敗 |
 
-DB、認証、CMS、API、送信サービス、実行時外部取得は不要。開発・テストのための実顧客・児童・応募者データを用いない。Previewも公開されうるため非公開素材をpushしない。過去にVercelの成功履歴あり。最新の確認結果は末尾を参照。本番自動デプロイ条件、production branch、プラン、用途適合性、既存URL一覧は未確認。費用発生・契約変更・本番切替を自動で行わない。
+DB・認証・CMS・API・送信サービス・実行時の外部取得はない。開発・テストに実在の顧客・児童・応募者のデータを使わない。GitHubのリポジトリは公開されており、Previewも公開されうるため、非公開素材をpushしない。検索除外はアクセス制御にならない。
 
 ## 2. 依存・設定
-miseを開発ツール版管理に採用（DEC-052）。Node.js 24.24.0とnpm 11.21.3をmise.tomlに固定。mise.tomlを正本とし、.node-version等の独立した二重管理はしない。アプリ依存はnpmのpackage.json/package-lock.jsonで管理しnpm ciで再現する。mise.tomlとnpmの2ファイルをGit管理。Vercelがmiseを直接利用できない場合はホストのNode/npm設定を合わせ、ビルドログで実版を確認する。差異があれば影響を記録し公開前に合意する。公式資料（2026-12-16確認）：https://mise.jdx.dev/lang/node.html、https://mise.jdx.dev/getting-started 。React/Router/R3F等の組合せは初期実装で検証。版を無断で一括更新しない。環境固有の公開originは site/config等に集約。ビルド設定としてSITE_URL等を採用する場合、公開値に限定し、名称・必要環境・検証を追記。VITE_等のクライアント公開変数に秘密を入れない。秘密を必要とする機能は初期対象外。node_modules、生成物、ローカル環境ファイルをコミットしない。
+- Node.js 24.24.0、npm 11.21.3 を [mise.toml](../mise.toml) で固定（DEC-052）。.node-version等で二重管理しない。
+- アプリ依存は package.json / package-lock.json。`npm ci` で再現する。
+- Vercelがmiseを使えない場合は、ホスト側のNode/npmを合わせてビルドログで実版を確認する。
+- node_modules・build・ローカル環境ファイルはコミットしない。
+
+### ビルド時の環境変数
+| 変数 | 内容 |
+|---|---|
+| `VITE_SITE_URL` | 末尾スラッシュなしのHTTPS origin。指定時のみcanonical・og:url・sitemapを出力。未指定なら3つとも省略。CIは検査用に `https://portfolio.example` を指定するため、CIの成果物は本番に使わない |
+
+クライアントに公開される `VITE_` 変数に秘密を入れない。秘密を必要とする機能はない。
 
 ## 3. 起動・標準コマンド
-| コマンド | 用途 |
+初回のセットアップと日常の手順は [README](../README.md) を参照。
+
+| コマンド（`mise exec -- npm run …`） | 内容 |
 |---|---|
-| mise trust（設定内容確認後） | 信頼設定 |
-| mise install | 開発ツールを導入 |
-| mise exec -- node --version / mise exec -- npm --version | 個別に実版確認 |
-| mise exec -- npm ci | ロックファイルから再現 |
-| npm run dev | 開発サーバー |
-| npm run typecheck | TypeScript型検査・必要なRouter型生成 |
-| npm run lint | ESLint基本検査 |
-| npm run test | Vitest単発実行 |
-| npm run build | 全ルートのSSG成果物生成 |
-| npm run check:static | 生成HTML・内部リンク・sitemap・404・メタ検査 |
-| npm run preview | 生成済み成果物のローカル配信。実ホスト404は別検証 |
-| npm run test:e2e | Playwright、ビルド済み成果物対象 |
-| npm run check | typecheck→lint→test→build→check:static→test:e2eの標準検証 |
+| dev | 開発サーバー |
+| typecheck | React Routerの型生成＋tsc |
+| lint | ESLint |
+| test | Vitest |
+| build | 静的生成と後処理（404.html・robots.txt・sitemap） |
+| check:static | 生成HTMLの見出し・alt・メタ情報・内部リンク・404の検査 |
+| preview | build/client を http://127.0.0.1:4173 で配信（ローカルの404応答を含む） |
+| test:e2e | Playwright（previewを自動起動） |
+| check | typecheck → lint → test → build → check:static → test:e2e |
 
-npm run系コマンドはmise有効環境で実行し、AI・CI・非対話シェルはmise exec -- npm run <script>を基本とする。mise run setup/dev/check等の薄いタスクは実装時に必要性を検討し、実処理はnpm scriptsに集約する。ブラウザバイナリ導入候補はmise exec -- npx playwright install。採用版の公式手順に従いREADMEを更新。スクリプトは [package.json](../package.json) に定義。
+Playwrightのブラウザは `mise exec -- npx playwright install chromium firefox webkit` で導入する。macOSのローカル環境ではFirefoxが起動できない既知の問題がある（[TESTING.md](TESTING.md)）。
 
-## 4. 検証・未決事項
-クリーン環境のmise installとmise exec -- npm ci、全標準検証、静的出力先、ホストのURL/404、OS・ブラウザ互換、Vercel契約・費用・公開設定、旧URL移行、公開originを確認。プラン変更や本番デプロイは本人の明示承認が必要。独立CI・運用等の追加文書は作らない（DEC-054）。既存CIは実装時にmise導入・npm ci・Playwrightブラウザ導入（必要なOS依存含む）・npm run check・実際のSSG成果物パスへ更新し、Vercelとの役割を分離する。CI合格と本番公開承認は別。
+## 4. 配信の現状（2026-12-24確認）
+- e91ea4dのVercelデプロイは失敗。CLI未認証のためログを確認できず、原因は未確定。ビルドコマンド、出力先（build/client）、Node/npm版、production branch、プランと用途、共有範囲を管理画面で確認する。設定は変更していない。
+- 旧サイト（main の 8d6af40）は全パスをindex.htmlに送る設定のため、HTTP 200だけでは各ページの有効性を判断できない。旧URLの転送は未実施（[ARCHITECTURE.md](ARCHITECTURE.md) 第9節）。
+- 本番origin、検索公開の方針、OGP画像は未決定。現在は全ページnoindex、robots.txtで全体をクロール拒否。公開時は正規15件の検索設定とrobots.txtを揃え、404とPreviewの検索除外は維持する。
 
-## 本番切替と復旧（公開時の手順案）
+## 5. 本番切替と復旧（公開時の手順）
+本番公開・プラン変更・DNS変更は本人の明示承認が必要。
 
-1. 公開承認前に現行本番のURL・デプロイ識別子・設定差分・復旧方法と権限を確認する。旧コードのタグだけでは配信設定を復元できない。Previewで移行表とT-01〜07、T-09を確認し、初見レビュー結果も共有する。
-2. 本人承認後の切替直後に、本番でHome、一覧、各代表詳細、Contact、旧URL、404を確認する。画像・JSの取得、canonical、検索除外設定の残存も確認する。
-3. 主要ページ不通、連絡不能、誤公開があれば本人に報告し、影響範囲を特定する。復旧先に同じ問題や掲載不可の情報がないことを確認し、本人の承認範囲で直前の正常な配信へ戻す。安全な復旧先がない場合は対象の公開停止を優先する。復旧後は同じ経路を再確認して記録する。
-
-## 11のビルド設定
-
-`VITE_SITE_URL` は末尾スラッシュなしのHTTPS origin。ビルド時の環境変数として渡す。未指定時はcanonical、og:url、sitemapを省略する。CIでは検査専用に https://portfolio.example を指定するため、CIの成果物は本番に配信しない。公開URLの確定後に本番用originで再生成する。現在は全環境でnoindexとrobots.txtの検索除外を設定している。公開前に404の除外を保ちながら公開ページの検索設定を見直す。
-
-## 2026-12-24 公開前の配信確認
-
-- GitHubのリポジトリは公開、既定ブランチはmain。redesign/v2の資料も公開されている。検索除外はアクセス制御にならない。
-- e91ea4d の [Vercelデプロイ](https://vercel.com/hayashidas-projects-61403224/portfolio/BCHmi6UhcfB1u9hfCvkjiw4gqPys) は失敗。CLI未認証でログを確認できず、原因は未確定。ビルドコマンド、出力先 build/client、Node/npm版、production branch、プランと用途、共有範囲を管理画面で確認する。設定は変更していない。
-- 旧サイトのトップと /works/studynote2 はHTTP 200。旧版にはすべてのパスをindex.htmlに送る設定があるため、200だけでは個々のページの有効性は判断できない。[移行表](ARCHITECTURE.md)は候補のまま。旧設定を一括で復元せず、転送・直リンク・未知URLの404をPreviewで検証する。
-- 本番originと検索公開方針は未決定。共有カードの画像は未設定。公開する場合は正規15件の検索設定とrobots.txtを整合させ、404とPreviewの検索除外を維持する。
+1. 公開承認前に、現行本番のURL・デプロイ識別子・設定・復旧方法と権限を確認する。Previewで旧URLの転送、T-01〜T-07・T-09を確認し、初見レビューの結果を共有する。
+2. 切替直後に、本番でHome・各一覧・代表詳細・Contact・旧URL・404、画像とJSの取得、canonical、検索除外の残存を確認する。
+3. 主要ページの不通、連絡不能、誤公開があれば本人に報告し、承認の範囲で直前の正常な配信へ戻す。安全な戻り先がなければ公開停止を優先する。

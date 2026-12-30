@@ -1,123 +1,64 @@
-# TESTING — テスト・品質戦略
+# TESTING — テスト・品質
 
-状態：基本方針採用・09レビュー反映版。11の検証結果は末尾に記録。
-参照：REQUIREMENTS.md、ARCHITECTURE.md、ENVIRONMENTS.md、INTERACTION-DESIGN.md、DESIGN-SYSTEM.md、features/*.md。
+状態：自動テストを実装済み。現在の検証状況は第5節（2026-12-30時点）。フェーズごとの詳細な記録はgit履歴（c608caf時点のこのファイル）を参照。
+参照：[REQUIREMENTS.md](REQUIREMENTS.md)、[ARCHITECTURE.md](ARCHITECTURE.md)、[ENVIRONMENTS.md](ENVIRONMENTS.md)、[INTERACTION-DESIGN.md](INTERACTION-DESIGN.md)、[DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)、features/*.md。
 
 ## 1. 優先順位
-最優先：公開情報・権利・機密・リンク切れ・静的生成・操作可能性。次にHomeの炎の性能・画面の安定性・レスポンシブ、個別ページの内容整合。見た目の完全一致やテスト件数・網羅率の数字自体を目的にしない。DB/API/認証の結合テストは機能がないため対象外。静的出力と配信・ブラウザ境界は検証する。
+最優先は公開情報・権利・機密、リンク切れ、静的生成、操作できること。次にHomeの炎の性能、画面の安定性、レスポンシブ、各ページの内容の整合。見た目の完全一致やテスト件数は目的にしない。DB/API/認証はないため結合テストは対象外。
 
 ## 2. 検証レベル
-| レベル | 内容 | 入口候補 |
+| レベル | 内容 | 実体 |
 |---|---|---|
-| 静的 | TypeScript・ESLint | npm run typecheck / lint |
-| Unit | Vitest、ID/件数・URL・SEO・純粋な品質切替判定 | npm run test |
-| Build integration | 全公開ルートのHTML・内部リンク・canonical・OGP・sitemap・404成果物・JS非依存本文 | npm run build / check:static |
-| E2E | Playwright Chromium/Firefox/WebKit、主要導線・直リンク・戻る・メニュー・縮退動作 | npm run test:e2e |
-| 手動/配信 | 実機・ブラウザ・Vercel PreviewのHTTP・見た目・性能・権利・外部リンク | 公開前チェック |
+| 静的 | TypeScript・ESLint | `npm run typecheck` / `lint` |
+| Unit | 件数（7/9/6）、ID22件の一意性、代表6件の順序、15ルート、Amerci子3件 | [content.test.ts](../tests/content.test.ts)（2件） |
+| Build | 全15ページのh1単一・見出し階層・imgのaltと参照先・lang・固有title/description・OGP・canonical/sitemap（origin指定時）・内部リンク・404・旧ファイル混入 | `npm run build` / `check:static`（[check.mjs](../scripts/check.mjs)） |
+| E2E | 主要導線・直リンク・戻る・404・メニューとEscape・JS無効の全ページと320px・WebGL不可・パンくず・各一覧と詳細の往復・キーボード操作・配点例（JS無効）・メール導線、炎の停止/再訪/再生/動き軽減 | [site.spec.ts](../tests/site.spec.ts)（Chromium・WebKit・Firefox）、[flame.spec.ts](../tests/flame.spec.ts)（Chromium） |
+| 手動・配信 | 実機、Vercel PreviewのHTTP・見た目・性能・権利・外部リンク | 公開前に実施（未実施） |
 
-npmコマンドはmise有効環境で実行。AI・CIはmise exec -- npm run <script>を基本に、クリーン環境のmise install・Node/npm版・npm ciも検証する。
+変更後は原則 `mise exec -- npm run check` と変更に固有の確認を行う。文章だけの変更でもリンク・静的HTML・表現を確認する。テスト0件・未実行・skipを合格扱いせず、実行コマンド・対象・環境・結果・失敗理由・残るリスクを報告する。Vercelの成功表示をCI合格の代わりにしない。テスト合格だけで公開しない（原稿・素材・連絡先・ホスト・デプロイの本人承認が必要）。
 
 ## 3. ACとの対応
-| ID | 対応 | 検証と期待結果 |
-|---|---|---|
-| T-01 | REQ-001〜006、HOME/PRO/PJ/ACT/AB/CT | 7/9/6件・代表6件・除外作品・Amerci子詳細3件・インターン専用URLなし・全15ルートの現行案が整合。設計変更時に期待値を更新 |
-| T-02 | REQ-006/011、PRO-05等 | 全公開HTMLの直URL・再読込・戻る、リンク解決、固有title/description、canonical/OGP、sitemap、未知URLの実HTTP404（実ホスト） |
-| T-03 | REQ-007/008、HOME-01〜04、INT | JS無効、WebGL不可、reduced motion、画面外・タブ非表示、停止・再開操作の存在と動作、遷移時の解放。本文とリンクが利用可能。通常スクロール |
-| T-04 | REQ-008、各ページ操作AC | 320CSS px〜デスクトップ、タッチ/キーボード、メニュー・Escape・フォーカス・見出し・alt・コントラスト、JSなしの全主要リンク、横スクロールなし |
-| T-05 | REQ-002〜005/009/010、PRO-02/03/06、PJ-02a、ACT-02/03、AB/CT | 本人の役割・期間・数値・素材権利・未実装機能の区別、StudyNote2公式URL、Contact公開許可、自然学校/PALの写真禁止、秘密・実データなし |
-| T-06 | REQ-007/011、INT、HOME-06 | LCP・INP・CLS、初期転送量、遅延3D、品質低下・静止代替、画面外負荷とメモリ解放 |
+| ID | 対応 | 期待結果 | 状態 |
+|---|---|---|---|
+| T-01 | REQ-001〜006、各Feature | 件数・代表6件・除外作品・Amerci子3件・インターン専用URLなし・15ルート | 自動検査済み |
+| T-02 | REQ-006/011 | 直URL・再読込・戻る、リンク解決、固有title/description、canonical/OGP、sitemap、未知URLのHTTP 404 | ローカル済み。実ホストの404は未確認 |
+| T-03 | REQ-007/008、INT | JS無効・WebGL不可・動き軽減・画面外・タブ非表示・停止/再開・遷移時の解放 | E2E済み。画面外の負荷・メモリは未計測 |
+| T-04 | REQ-008 | 320px〜デスクトップ、タッチ/キーボード、メニュー・フォーカス・見出し・alt・コントラスト、横スクロールなし | Chromiumで確認済み。実機は未確認 |
+| T-05 | REQ-002〜005/009/010 | 役割・期間・数値・素材権利、StudyNote2公式URL、Contact、自然学校/PALの写真なし、秘密・実データなし | 自動・目視の範囲で確認。本人の公開承認は保留（[CONTENT-MASTER.md](CONTENT-MASTER.md)） |
+| T-06 | REQ-007/011、INT | LCP・INP・CLS、初期転送量、遅延3D、品質低下・静止代替 | ローカル計測のみ（第6節） |
+| T-07 | REQ-006/009/011 | 旧URLごとの転送先・HTTP状態・ループなし（Preview） | 未実施（移行未実装） |
+| T-08 | REQ-001 | 初見の人がHomeを30秒ほど見て人物像と3領域を説明でき、ヒントなしで代表実績とContactに到達できる | 未実施 |
+| T-09 | REQ-006/008 | 一覧下部の詳細を開いて戻ったときの位置とフォーカス、アンカー移動、炎停止後のHome再訪 | E2E済み |
 
-## 4. 対応環境・性能目標案
-対象は公開時点の現行安定版Chrome/Edge/Firefox/Safari、iOS Safari・Android Chrome。古い端末は主要情報が読める静的代替を重視。Playwrightの各エンジンは実Safari/実端末を保証しないためiPhone SafariとAndroid Chromeの実機確認を公開前に実施できる範囲で行い、未確認端末を報告する。WCAG2.2 AA相当を目標（認証・完全適合の主張はしない）、通常文字4.5:1・大文字/必要UI3:1。44pxを操作ターゲット目標。
+## 4. 対応環境・性能目標
+対象は公開時点の安定版Chrome/Edge/Firefox/Safari、iOS Safari、Android Chrome。Playwrightは実機のSafari/端末を保証しないため、公開前に実機で確認し、未確認の端末を報告する。WCAG 2.2 AA相当（適合の主張はしない）、通常文字4.5:1・大きな文字/UI 3:1、操作対象44px。
 
-| 指標 | 初期目標 |
+| 指標 | 目標 |
 |---|---|
 | LCP | 2.5秒以下 |
 | INP | 200ms以下 |
 | CLS | 0.1以下 |
-| 遅延3D増分JS | 圧縮500KB以下を初期予算（INTERACTION-DESIGNと整合） |
-| 炎静止代替 | 150KB以下を初期予算 |
-| 炎描画 | 高品質60fps目標、低品質30fps目標、維持できなければ静止 |
+| 炎の遅延JS | gzip 500KB以下 |
+| 炎の静止画 | 150KB以下 |
+| 炎の描画 | 高品質60fps・低品質30fps目標、維持できなければ静止 |
 
-Core Web Vitalsは本来フィールド75パーセンタイルの目標。現段階は未実測。開発時には本番相当ビルドでHomeと代表詳細をモバイル/デスクトップ条件でキャッシュ冷・各3回を候補にLighthouse等を用い、中央値・条件・ツール版を記録。INPは実際の操作計測や公開後フィールドデータで確認し、ラボTBTで代用して合格とはしない。フィールドデータが不足なら評価不能と記録。3D予算・実端末負荷は試作で確認し、性能悪化時は表現を簡略化する。一般ページの初期JS/画像予算は初期ビルド後に根拠を示して確定し、性能閾値の緩和は本人承認。
+Core Web Vitalsは本来フィールドの75パーセンタイル。ラボのTBTでINPの合格を代用しない。性能閾値の緩和は本人承認。
 
-## 5. 標準検証・完了
-変更後は原則mise exec -- npm run check（ENVIRONMENTSの順序を想定）と変更固有のケース。文章だけの変更でもリンク・静的HTML・表現を確認。実装前の文書コミットには存在しないコマンドを要求しない。fixtureは架空データ・隔離・後片付け。テスト0件・未実行・skipを合格扱いせず、実行コマンド、対象、環境、結果、失敗理由、残るリスクを報告。公開はテスト合格だけで許可せず、本人による原稿・素材・連絡先・ホスト・プラン・デプロイ承認を必須とする。独立CI文書は追加しない。V2実装時に既存GitHub Actionsをmise・npm ci・Playwrightの必要ブラウザ/OS依存導入・npm run check・実際のSSG出力に対応させる。Vercelの成功ステータスをCI合格の代用としない。プレビューのHTTP・実ホスト404・本番条件を別確認。CI定義は追加済み。GitHub上の実行結果は末尾の公開前レビューを参照。
+## 5. 現在の検証状況（2026-12-30）
+- ローカル（macOS、Node 24.24.0、npm 11.21.3）で `npm run check` を実行。型検査・Lint・Vitest 2件・ビルド・15ページの静的検査が合格。Chromium・WebKitのE2E 39件が合格。
+- Firefoxはローカルで起動できない（`Could not find profile folder.` / `Failed to launch the browser process`）。別の一時ホームでも再現し、コード変更前から発生する環境の問題。2026-12-24にDocker（mcr.microsoft.com/playwright:v1.66.1-noble）では Firefox を含む55件が合格。GitHub ActionsではFirefoxの画像デコード検査1件が失敗し、遅延読込の完了を待つよう修正済み（修正後のCI再実行は未確認）。
+- 静的出力の全ページを320・375・390・700・701・760・761・850・851・1024・1440px等で確認し、ページの横はみ出しなし。ルート文字サイズ20px（125%）でも320・390pxで横スクロールなし。
+- 検証用originあり・なしのビルドで、canonical・og:url・sitemap（正規15件）の出力と省略を確認。全ページnoindex、robots.txtは全体をクロール拒否。
+- 未検証：実機（iPhone Safari・Android Chrome）、スクリーンリーダー、実ホストでの404・旧URL転送・HTTPヘッダー、Core Web Vitals（フィールド）、炎の実機負荷、初見レビュー（T-08）、OGP画像、原稿・素材の本人承認。
 
-## 移行と初見レビュー（追加検証案）
+## 6. ローカル計測（2026-12-24）
+静的プレビューを新規ブラウザコンテキストで各3回、画面高820px、動き軽減、通信・CPU制限なしで計測した中央値。読込量はResource TimingのencodedBodySize合計（HTML本体除外、HTTP圧縮なし）。実回線・実機・INP・通常動作時の3D負荷は評価できない。
 
-- T-07（REQ-006/009/011）移行表の確定後、旧URLごとに転送先・HTTP状態・ループの有無をPreviewで確認する。旧ハッシュはブラウザで検証する。生成物全体を対象に旧Markdown、不要な画像、非掲載作品、旧名称の混入を調べる。旧ファイルの直接URLが本文を返さないことも確認する。
-- T-08（REQ-001）初見の人にHomeを30秒程度見てもらい、人物像と3領域を自分の言葉で説明できるか聞く。次にヒントなしで代表実績を探し、本人の担当を説明してContactに移動してもらう。端末・到達可否・迷った場所・誤解を匿名で記録し、導線と文言の修正後に再確認する。30秒は試行の目安。
-- T-09（REQ-006/008）一覧下部の詳細をキーボードで開き、履歴で戻ったときの位置とフォーカスを確認。アンカー移動、直リンクからの一覧復帰、炎停止後のHome再訪も確認する。
+| ページ・幅 | 読込量 B | LCP候補 ms | レイアウトシフト合計 |
+|---|---:|---:|---:|
+| Home 375 | 536,996 | 52 | 0.00102 |
+| Home 1280 | 537,986 | 48 | 0.00159 |
+| StudyNote2 375 | 614,911 | 40 | 0.00072 |
+| StudyNote2 1280 | 1,366,279 | 44 | 0.00080 |
 
-## 2026-12-24 ローカル検証（a2f07e7）
-
-macOS、Node 24.24.0、npm 11.21.3。別ディレクトリへコミット済みのソースを展開し、npm ci と VITE_SITE_URL=https://portfolio.example を指定した npm run check を実行。
-
-- npm ci、型検査、ESLint、Vitest 2件、ビルド、静的検査に合格。15ページの本文見出し、タイトル・説明・内部リンク、テスト用canonical・og:url・sitemap、404、旧ファイル混入を確認。origin未設定のビルドも確認。
-- Chromium 6件、WebKit 5件に合格。JSなしの320px表示、再読み込み、戻る、404、メニュー、メール・外部リンク、WebGL不可を確認。炎の停止・再開・動き軽減の切替はChromiumで確認。
-- Firefoxはプロファイルを開けず、起動時に5件失敗。標準検証全体は未合格。CIの対象に残し、別環境で再検証する。
-- ビルド時の炎の遅延チャンクはgzip約245KB、静止画は約80KB。圧縮前のチャンクサイズと依存側の非推奨警告あり。実機の描画負荷、Core Web Vitals、初見レビュー、旧URL転送、VercelでのHTTP状態、OGP画像、原稿・素材の公開承認は未確認。
-
-## 2026-12-24 フェーズ12（07eac08）
-
-macOSで `mise exec -- npm run check` を実施。型検査・Lint・Vitest 2件・15ページの静的検査は合格。Chromium 9件とWebKit 8件が合格。Firefoxは起動時の「Could not find profile folder」で8件が実行できず、全体は未合格。
-
-- T-01/T-04：代表6件の画像、活動領域へのリンク、Homeのメール導線を検査。320、375、700、701、760、761、1024、1440 CSS pxでHomeの横幅と氏名の改行を検査。PC・狭幅の画面を目視確認。
-- T-03/T-09：履歴で元のカードへフォーカスが戻ること、Chromiumで炎の停止・再開、Home再訪、動き軽減への切替を検査。
-- T-06：炎の遅延チャンクはgzip約245KB、静止画は104,724バイト。実端末の描画負荷、画面外でのGPU負荷、Core Web Vitals、初見レビュー、配信先での検証は未実施。
-
-## 2026-12-24 フェーズ13（54629cc）
-
-macOSで `mise exec -- npm run check` を実施。型検査、Lint、Vitest 2件、15ページの静的生成・検査が合格。Chromium 12件、WebKit 11件に合格。Firefoxは「Could not find profile folder」で起動できず、11件が実行前に失敗。標準検証全体は未合格。
-
-- PRO-01〜05のうち、一覧の代表リンク、インターン4件の名称と非リンク表示、Amerciの親子導線、各実績から一覧へのリンク、役割表記の存在、キーボードでの往復を自動検査。役割記述の正確さと公開許可は本人レビューの対象。
-- Chromiumで実務一覧と詳細6ページを320、375、760、761、900、1024、1440 CSS pxで確認。本文・見出し・セクションの横はみ出しなし。実機・本番配信・PRO-06の許諾確認は未実施。
-
-## 2026-12-24 フェーズ14（3aa05de）
-
-macOSで `mise exec -- npm run check` を実行。型検査・Lint・Vitest 2件・静的生成と15ページの検査が合格。Chromium 15件、WebKit 14件が合格。Firefoxは起動時のプロファイルエラーで14件を実行できず、標準検証全体は未合格。
-
-- PJ-01〜04のうち、代表詳細1件と簡易紹介8件、公式サイト・ストアのリンク先、キーボード往復を確認。JavaScript無効時にも配点を切り替え、架空の例で合計が220点から200点に、目標との差が10点から30点に変わることを確認。
-- Chromiumで320、375、760、761、850、851、1024、1440 CSS pxの一覧・詳細の横はみ出しを検査。実機、実際のストアアプリへの遷移、公開許諾は未確認。
-
-## 2026-12-24 フェーズ15（33c6890、8cd5d46）
-
-macOSで `mise exec -- npm run check` を実行。型検査・Lint・Vitest 2件・静的生成と15ページの検査が合格。Chromium 17件、WebKit 16件が合格。Firefoxは起動時に `Could not find profile folder.` が発生し16件を実行できず、全体は未合格。
-
-- StudyNote2詳細で公式アイコンと画面4点の読み込みを検査。ACT-01・04の一覧の代表2件、その他4件の見出し、#resort、キーボードによる一覧・詳細間の往復を確認。JS無効時は全ページで320px幅の見出しと横幅を検査。
-- Chromiumで個人開発と教育活動の一覧・詳細計5ページを320、375、760、761、850、851、1024、1440 CSS pxで確認。ページの横はみ出しなし。実機・本番配信・教育活動の原稿や素材の公開承認は未確認。
-
-## 2026-12-24 フェーズ16（cb3d4c5、0535aad）
-
-macOSで `mise exec -- npm run check` を実行。型検査・Lint・Vitest 2件・静的生成と15ページの検査が合格。Chromium 19件、WebKit 18件が合格。Firefoxは起動時の `Could not find profile folder.` で18件を実行できず、全体は未合格。
-
-- Aboutの氏名、趣味4件、3領域とStudyNote2へのリンクを検査。JavaScript無効でAboutからContactへ移動し、メール表記とフォームがないことを確認。メールからホームへのリンクにTab（macOS WebKitはOption+Tab）で移動し、Enterでホームに戻る操作を確認。メール送信はしていない。
-- Chromiumで両ページの幅320、375、760、761、850、1024、1440、1920 CSS pxを確認。横はみ出し、アドレスの折り返しなし。実機・本番環境・About原稿と素材の本人確認は未実施。
-
-## 2026-12-24 フェーズ17（74d1621、fd3c4ed）
-
-macOSで `mise exec -- npm run check` を実行。型検査・Lint・Vitest 2件・静的生成と15ページの検査が合格。Chromium 19件、WebKit 18件が合格。Firefoxは全18件でブラウザ起動時に `Could not find profile folder.`。別の一時ホーム・一時ディレクトリでも再現し、標準検証全体は未合格。CIでの実行は未確認。
-
-- 全15ページのSSG出力についてh1の単一性、見出しレベルの飛び、imgのalt属性と参照ファイルの存在を標準検査に追加。320pxのJS無効時に開いたメニューと本文が重ならないこと、配点例の選択肢のアクセシブルな説明に合計点と目標との差が含まれることをE2Eで検査。
-- Chromium 159.0.8154.113で、静的出力の15ページを320、375、700、701、760、761、850、851、1024、1440 CSS pxで確認。Homeの炎の枠が親要素からはみ出す点を調整後、本文・段落・見出し・セクション等に2pxを超える横はみ出しなし。375px幅でJS無効時のメニューと404の表示も確認。
-
-### ローカル計測
-
-Playwrightで毎回新規ブラウザコンテキストを作り、静的プレビューを各3回、画面高820px、動きを減らす設定、通信・CPU制限なしで計測した中央値。フォント準備後500msまでのLCP候補、入力直後を除くレイアウトシフト値の合計、Resource TimingのencodedBodySize合計（HTML本体・ヘッダー除外、ローカルサーバーのHTTP圧縮なし）。初期読込量の比較に用いる。実回線・実機やフィールドのCore Web Vitals、INP、通常動作時の3D負荷はこの計測では評価できない。
-
-| ページ・幅 | 修正前の読込量 B | 修正後の読込量 B | 修正後LCP候補 ms | 修正後シフト合計 |
-|---|---:|---:|---:|---:|
-| Home 375 | 536448 | 536996 | 52 | 0.00102 |
-| Home 1280 | 537438 | 537986 | 48 | 0.00159 |
-| StudyNote2 375 | 812557 | 614911 | 40 | 0.00072 |
-| StudyNote2 1280 | 2356515 | 1366279 | 44 | 0.00080 |
-
-StudyNote2画面4点の合計は1,926,021 Bから935,096 Bに削減。元PNGとWebPを復号して寸法と全画素のRGBA値の一致を確認。遅延読込のFlameCanvas単体はgzipで242,070 B。実配信時の圧縮方式や他のチャンクを含む増分は未確認。
-
-## 2026-12-24 公開前レビュー（b588735）
-
-- [GitHub Actions 187af7d](https://github.com/HayashidaReo/portfolio/actions/runs/51540321716) と [e91ea4d](https://github.com/HayashidaReo/portfolio/actions/runs/51541034394) は各54件合格、FirefoxのStudyNote2画像のデコード検査1件が `Invalid image request` で失敗。遅延読込の開始前にデコードする可能性があり、スクロール後にcompleteとnaturalWidthを待ってから従来のデコード検査を実行するよう修正。サイトの画像、読込方法は変更していない。
-- ローカルでCIと同じ検証用originを指定して標準検証。型・Lint・Vitest 2件・ビルド・静的検査とChromium、WebKit計37件合格。macOSのFirefoxは引き続きプロファイルの起動エラーで18件実行できず。修正対象をChromiumとWebKitで各5回再実行し全件合格。
-- ローカルのDockerで mcr.microsoft.com/playwright:v1.66.1-noble を使用。検証用originで生成した静的出力、テストと実行用ファイルを読み取り専用で渡し、外部通信なしでPlaywright 55件合格。Firefoxで修正対象をさらに5回連続で実行して全件合格。GitHub上での修正後の再実行は未実施。
-- 検証用originあり・なしの2回のビルドで15ページの見出し、メタ情報、内部リンク、参照アセット、404を確認。指定時はcanonicalとog:urlが一致し、sitemapが正規15件のみ。未指定時は3項目を省略。404はどちらも対象外。全ページnoindex、robots.txtは全体をクロール拒否。実機・初見レビュー・実ホストの旧URL転送と404は未検証。
+StudyNote2の画面4点は可逆WebP化で1,926,021Bから935,096Bに削減（全画素のRGBA一致を確認）。FlameCanvasの遅延チャンクはgzip 242,070B、静止画は104,724B。

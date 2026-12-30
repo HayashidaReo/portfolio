@@ -209,6 +209,6 @@
 - [DECISION-REGISTER.md](DECISION-REGISTER.md)（決定ID・追加回答）
 - [REQUIREMENTS.md](REQUIREMENTS.md)、[DESIGN-CONCEPT.md](DESIGN-CONCEPT.md)
 - [HOME](features/HOME.md)、[PROFESSIONAL](features/PROFESSIONAL.md)、[PROJECTS](features/PROJECTS.md)、[ACTIVITIES](features/ACTIVITIES.md)、[ABOUT](features/ABOUT.md)、[CONTACT](features/CONTACT.md)
-- [設計セッションの履歴](redesign/README.md)
+- 設計セッションの履歴（基準コミット時点の docs/redesign/README.md。2026-12-30に削除、git履歴で参照）
 
 過去会話の検索結果から確認できた回答要旨を照合したが、既にリポジトリに存在する公開候補の範囲を超える個人情報は転記していない。
