@@ -2,13 +2,13 @@
   padding: clamp(60px, 9vw, 144px) 0;
 }
 .page span {
-  font-size: clamp(88px, 14vw, 212px);
+  font-size: clamp(5.5rem, 14vw, 13.25rem);
   font-weight: 750;
   letter-spacing: -0.075em;
   line-height: 1;
 }
 .page h1 {
-  font-size: clamp(22px, 3.4vw, 54px);
+  font-size: clamp(1.375rem, 3.4vw, 3.375rem);
   letter-spacing: -0.045em;
   margin: 32px 0 16px;
 }

@@ -10,7 +10,7 @@
   justify-content: center;
 }
 .hero h1 {
-  font-size: clamp(44px, 8.6vw, 136px);
+  font-size: clamp(2.75rem, 8.6vw, 8.5rem);
   letter-spacing: -0.045em;
   font-weight: 800;
   word-spacing: 0.05em;
@@ -21,7 +21,7 @@
 .hero p {
   color: white;
   font-weight: 550;
-  font-size: clamp(18px, 2vw, 32px);
+  font-size: clamp(1.125rem, 2vw, 2rem);
 }
 .hero small,
 .process small {
@@ -58,17 +58,17 @@
 .process li:before {
   display: block;
   content: counter(step, decimal-leading-zero);
-  font-size: 14px;
+  font-size: 0.875rem;
   letter-spacing: 0.04em;
   color: #ff9975;
   margin: 22px 0 28px;
 }
 .process h3 {
   margin-bottom: 16px;
-  font-size: clamp(18px, 1.5vw, 26px);
+  font-size: clamp(1.125rem, 1.5vw, 1.625rem);
 }
 .process p {
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .related {
   display: flex;
@@ -104,7 +104,7 @@
     margin: 22px 0 12px;
   }
   .hero p {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .overview,
   .process ol {
@@ -127,7 +127,7 @@
   }
   .related a {
     margin-top: 10px;
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.7;
   }
 }

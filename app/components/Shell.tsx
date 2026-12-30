@@ -22,6 +22,38 @@ function Navigation() {
     </nav>
   );
 }
+const crumbLabels: Partial<Record<string, string>> = {
+  [paths.professional]: "実務",
+  [paths.amerci]: "Amerci",
+  [paths.projects]: "個人開発",
+  [paths.activities]: "教育活動",
+};
+const knownPaths = new Set<string>(Object.values(paths));
+/** 2階層以上の詳細ページで、上位ページへのリンクを返す。 */
+function Breadcrumbs({ pathname }: { pathname: string }) {
+  const path = pathname.replace(/\/+$/, "");
+  if (!knownPaths.has(path)) return null;
+  const parts = path.split("/").filter(Boolean);
+  if (parts.length < 2) return null;
+  const ancestors = parts
+    .slice(0, -1)
+    .map((_, i) => "/" + parts.slice(0, i + 1).join("/"))
+    .filter((to) => crumbLabels[to]);
+  return (
+    <nav className={s.crumbs} aria-label="パンくずリスト">
+      <ol>
+        <li>
+          <Link to={paths.home}>ホーム</Link>
+        </li>
+        {ancestors.map((to) => (
+          <li key={to}>
+            <Link to={to}>{crumbLabels[to]}</Link>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
 export function Shell({ children }: { children: ReactNode }) {
   const location = useLocation();
   const action = useNavigationType();
@@ -97,6 +129,7 @@ export function Shell({ children }: { children: ReactNode }) {
           }
         }}
       >
+        <Breadcrumbs pathname={location.pathname} />
         {children}
       </main>
       <footer className={s.footer}>

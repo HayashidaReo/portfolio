@@ -21,7 +21,7 @@
 }
 .shop p {
   color: inherit;
-  font-size: clamp(19px, 2vw, 32px);
+  font-size: clamp(1.1875rem, 2vw, 2rem);
   font-weight: 600;
   line-height: 1.6;
 }
@@ -52,7 +52,7 @@
   color: #cdb186;
 }
 .chapters svg {
-  font-size: 28px;
+  font-size: 1.75rem;
 }
 .excel,
 .flutter {
@@ -85,7 +85,7 @@
   border: 1px solid #8fb9a2;
   background: #f4fff9;
   font-weight: 600;
-  font-size: clamp(15px, 1.3vw, 20px);
+  font-size: clamp(0.9375rem, 1.3vw, 1.25rem);
 }
 .sheet li + li {
   border-left: 0;
@@ -124,7 +124,7 @@
 }
 .flutter figcaption {
   color: #bee6ff;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .flutter ol {
   grid-template-columns: repeat(3, 1fr);
@@ -137,7 +137,7 @@
   text-align: center;
   background: #18334d;
   border: 1px solid #517ea6;
-  font-size: clamp(18px, 1.6vw, 26px);
+  font-size: clamp(1.125rem, 1.6vw, 1.625rem);
   font-weight: 650;
 }
 .flutter li + li:before {
@@ -150,7 +150,7 @@
 }
 .flutter span {
   display: block;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #cce6ff;
   font-weight: 400;
   margin-top: 10px;
@@ -160,7 +160,7 @@
   grid-template-columns: 1.35fr 1fr;
 }
 .mobile h1 {
-  font-size: clamp(30px, 4.5vw, 68px);
+  font-size: clamp(1.875rem, 4.5vw, 4.25rem);
 }
 .mobile svg {
   width: 100%;
@@ -189,10 +189,10 @@
     justify-self: center;
   }
   .shop h1 {
-    font-size: clamp(52px, 15vw, 96px);
+    font-size: clamp(3.25rem, 15vw, 6rem);
   }
   .shop p {
-    font-size: 19px;
+    font-size: 1.1875rem;
   }
   .chapters a {
     grid-template-columns: auto 1fr auto;
@@ -201,13 +201,13 @@
   }
   .chapters span,
   .chapters svg {
-    font-size: 22px;
+    font-size: 1.375rem;
   }
   .chapters p {
     grid-area: 2/2/3/4;
   }
   .chapters small {
-    font-size: 10px;
+    font-size: 0.75rem;
   }
   .flutter ol,
   .sheet ol {
@@ -232,6 +232,6 @@
   }
   .change {
     gap: 12px;
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
 }

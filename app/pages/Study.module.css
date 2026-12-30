@@ -5,7 +5,7 @@
   padding-top: clamp(24px, 4vw, 58px);
 }
 .page small {
-  font-size: 12px;
+  font-size: 0.75rem;
   letter-spacing: 0.11em;
   text-transform: uppercase;
   font-weight: 600;
@@ -14,13 +14,13 @@
   margin-bottom: 18px;
 }
 .page h2 {
-  font-size: clamp(26px, 3vw, 48px);
+  font-size: clamp(1.625rem, 3vw, 3rem);
   line-height: 1.4;
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
 .page h3 {
-  font-size: clamp(18px, 1.65vw, 26px);
+  font-size: clamp(1.125rem, 1.65vw, 1.625rem);
   line-height: 1.5;
   letter-spacing: -0.025em;
 }
@@ -47,13 +47,13 @@
   color: var(--ink);
 }
 .hero h1 {
-  font-size: clamp(38px, 6.6vw, 104px);
+  font-size: clamp(2.375rem, 6.6vw, 6.5rem);
   line-height: 1.07;
   letter-spacing: -0.07em;
 }
 .hero h2 {
   margin: 26px 0 14px;
-  font-size: clamp(19px, 2.1vw, 34px);
+  font-size: clamp(1.1875rem, 2.1vw, 2.125rem);
 }
 .hero small,
 .hero p {
@@ -68,7 +68,7 @@
   border-radius: 36px;
   background: var(--ink);
   color: white;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .hero a:hover {
   background: #1b478f;
@@ -115,14 +115,14 @@
 .demo legend {
   float: left;
   width: 100%;
-  font-size: clamp(18px, 1.6vw, 24px);
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
   font-weight: 700;
   padding: 0;
 }
 .demo > p {
   clear: both;
   color: #475d7a;
-  font-size: 13px;
+  font-size: 0.8125rem;
   margin: 0;
   padding-top: 4px;
 }
@@ -136,7 +136,7 @@
   text-align: center;
   cursor: pointer;
   position: relative;
-  font-size: 16px;
+  font-size: 1rem;
   padding: 12px 4px;
   border-radius: 9px;
   font-weight: 700;
@@ -162,11 +162,11 @@
 }
 .options label:has(:checked)::before {
   content: "✓ ";
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .options span {
   display: block;
-  font-size: 12px;
+  font-size: 0.75rem;
   margin-top: 4px;
   font-weight: 500;
 }
@@ -180,11 +180,11 @@
   display: none;
 }
 .score {
-  font-size: 16px;
+  font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
 .score strong {
-  font-size: clamp(46px, 5vw, 72px);
+  font-size: clamp(2.875rem, 5vw, 4.5rem);
   letter-spacing: -0.055em;
 }
 .chart {
@@ -223,7 +223,7 @@
 }
 .result p {
   color: var(--ink);
-  font-size: 15px;
+  font-size: 0.9375rem;
   padding-top: 18px;
   border-top: 1px solid #bdccdf;
 }
@@ -249,7 +249,7 @@
 .features li:before {
   display: block;
   content: counter(step, decimal-leading-zero);
-  font-size: 32px;
+  font-size: 2rem;
   color: #a0c7ff;
   letter-spacing: -0.05em;
   font-weight: 550;
@@ -257,7 +257,7 @@
 }
 .features p {
   margin-top: 12px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .story {
   align-items: start;
@@ -278,7 +278,7 @@
   background: #152846;
 }
 .download h2 {
-  font-size: clamp(22px, 2.2vw, 36px);
+  font-size: clamp(1.375rem, 2.2vw, 2.25rem);
 }
 .download div {
   display: flex;
@@ -289,7 +289,7 @@
   border-radius: 30px;
   border: 1px solid #b8d3ff;
   padding: 0 20px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .download a:hover {
   background: #fff;
@@ -315,28 +315,28 @@
     justify-self: center;
   }
   .hero h1 {
-    font-size: clamp(37px, 11vw, 78px);
+    font-size: clamp(2.3125rem, 11vw, 4.875rem);
   }
   .hero h2 {
     margin: 20px 0 10px;
   }
   .hero a {
     margin-top: 22px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     padding: 12px 16px;
   }
   .page p {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   .demo > p {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .result dl,
   .result p {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .features li:before {
-    font-size: 22px;
+    font-size: 1.375rem;
     margin-bottom: 8px;
   }
   .download {
@@ -344,7 +344,7 @@
     gap: 18px;
   }
   .download a {
-    font-size: 13px;
+    font-size: 0.8125rem;
     padding: 0 14px;
     gap: 6px;
   }

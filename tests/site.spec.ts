@@ -1,5 +1,31 @@
 import { expect, test } from "@playwright/test";
 import { paths } from "../app/site/paths";
+/** パンくずを除いた各ページ本文。本文内の導線だけを数える。 */
+const body = 'main > :not(nav[aria-label="パンくずリスト"])';
+const crumbs = 'main nav[aria-label="パンくずリスト"]';
+test("詳細ページのパンくずから上位ページへ移動できる", async ({ page }) => {
+  for (const [path, trail] of [
+    [paths.excel, [paths.home, paths.professional, paths.amerci]],
+    [paths.amerci, [paths.home, paths.professional]],
+    [paths.magma, [paths.home, paths.professional]],
+    [paths.study, [paths.home, paths.projects]],
+    [paths.pal, [paths.home, paths.activities]],
+  ] as const) {
+    await page.goto(path);
+    const links = page.locator(`${crumbs} a`);
+    await expect(links).toHaveCount(trail.length);
+    for (const [i, href] of trail.entries())
+      await expect(links.nth(i)).toHaveAttribute("href", href);
+  }
+  for (const path of [paths.home, paths.professional, paths.about, "/nope"]) {
+    await page.goto(path);
+    await expect(page.locator(crumbs)).toHaveCount(0);
+  }
+  await page.goto(paths.excel);
+  await page.locator(`${crumbs} a[href="${paths.amerci}"]`).click();
+  await expect(page).toHaveURL(paths.amerci);
+  await expect(page.locator("main h1")).toBeVisible();
+});
 test("主要導線と直接アクセス、戻る、404", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -137,7 +163,7 @@ test("実務一覧の代表3件とインターン4件", async ({ page }) => {
   await expect(page.locator("main h1")).toBeVisible();
 
   for (const path of [paths.amerci, paths.magma, paths.nikken]) {
-    await expect(page.locator(`main a[href="${path}"]`)).toHaveCount(1);
+    await expect(page.locator(`${body} a[href="${path}"]`)).toHaveCount(1);
   }
   const internships = page.locator("#internships article");
   await expect(internships).toHaveCount(4);
@@ -150,17 +176,19 @@ test("実務一覧の代表3件とインターン4件", async ({ page }) => {
 test("Amerciの親子導線と代表詳細の一覧への戻り導線", async ({ page }) => {
   await page.goto(paths.amerci);
   for (const path of [paths.excel, paths.flutter, paths.mobile]) {
-    await expect(page.locator(`main a[href="${path}"]`)).toHaveCount(1);
+    await expect(page.locator(`${body} a[href="${path}"]`)).toHaveCount(1);
   }
   await expect(
-    page.locator(`main a[href="${paths.professional}"]`),
+    page.locator(`${body} a[href="${paths.professional}"]`),
   ).toHaveCount(1);
 
   for (const path of [paths.excel, paths.flutter, paths.mobile]) {
     await page.goto(path);
-    await expect(page.locator(`main a[href="${paths.amerci}"]`)).toHaveCount(1);
+    await expect(page.locator(`${body} a[href="${paths.amerci}"]`)).toHaveCount(
+      1,
+    );
     await expect(
-      page.locator(`main a[href="${paths.professional}"]`),
+      page.locator(`${body} a[href="${paths.professional}"]`),
     ).toHaveCount(1);
   }
   for (const [path, name, role] of [
@@ -170,7 +198,7 @@ test("Amerciの親子導線と代表詳細の一覧への戻り導線", async ({
     await page.goto(path);
     await expect(page.locator("main h1")).toHaveText(name);
     await expect(
-      page.locator(`main a[href="${paths.professional}"]`),
+      page.locator(`${body} a[href="${paths.professional}"]`),
     ).toHaveCount(1);
     await expect(page.locator("main")).toContainText(role);
   }
@@ -185,7 +213,7 @@ test("キーボードで実務一覧から子詳細を経由して戻る", async
     paths.amerci,
     paths.professional,
   ]) {
-    const link = page.locator(`main a[href="${target}"]`);
+    const link = page.locator(`${body} a[href="${target}"]`);
     await link.focus();
     await link.press("Enter");
     await expect(page).toHaveURL(target);
@@ -195,7 +223,7 @@ test("キーボードで実務一覧から子詳細を経由して戻る", async
 
 test("個人開発一覧の代表詳細とその他8件", async ({ page }) => {
   await page.goto(paths.projects);
-  await expect(page.locator(`main a[href="${paths.study}"]`)).toHaveCount(1);
+  await expect(page.locator(`${body} a[href="${paths.study}"]`)).toHaveCount(1);
 
   const otherProjects = page.locator("#more article");
   await expect(otherProjects).toHaveCount(8);
@@ -206,7 +234,7 @@ test("StudyNote2詳細の公式サイト・一覧導線とキーボード往復"
   page,
 }) => {
   await page.goto(paths.projects);
-  const studyLink = page.locator(`main a[href="${paths.study}"]`);
+  const studyLink = page.locator(`${body} a[href="${paths.study}"]`);
   await studyLink.focus();
   await studyLink.press("Enter");
   await expect(page).toHaveURL(paths.study);
@@ -232,7 +260,7 @@ test("StudyNote2詳細の公式サイト・一覧導線とキーボード往復"
     await screen.evaluate((img: HTMLImageElement) => img.decode());
   }
 
-  const returnLink = page.locator(`main a[href="${paths.projects}"]`);
+  const returnLink = page.locator(`${body} a[href="${paths.projects}"]`);
   await expect(returnLink).toHaveCount(1);
   await returnLink.focus();
   await returnLink.press("Enter");
@@ -279,8 +307,10 @@ test("StudyNote2の換算例はJSなしでも配点と目標との差が切り�
 
 test("教育活動一覧の代表2件とその他4件", async ({ page }) => {
   await page.goto(paths.activities);
-  await expect(page.locator(`main a[href="${paths.nature}"]`)).toHaveCount(1);
-  await expect(page.locator(`main a[href="${paths.pal}"]`)).toHaveCount(1);
+  await expect(page.locator(`${body} a[href="${paths.nature}"]`)).toHaveCount(
+    1,
+  );
+  await expect(page.locator(`${body} a[href="${paths.pal}"]`)).toHaveCount(1);
   await expect(page.locator("#more article")).toHaveCount(4);
   await expect(page.locator("#resort")).toHaveText(/MAGMA RESORT/);
   await expect(page.locator("#more h3")).toHaveText([
@@ -293,29 +323,31 @@ test("教育活動一覧の代表2件とその他4件", async ({ page }) => {
 
 test("自然学校とPALの詳細、相互リンク、キーボード往復", async ({ page }) => {
   await page.goto(paths.activities);
-  const natureLink = page.locator(`main a[href="${paths.nature}"]`);
+  const natureLink = page.locator(`${body} a[href="${paths.nature}"]`);
   await natureLink.focus();
   await natureLink.press("Enter");
   await expect(page).toHaveURL(paths.nature);
   await expect(page.locator("main h1")).toContainText("自然学校");
-  await expect(page.locator(`main a[href="${paths.activities}"]`)).toHaveCount(
-    1,
-  );
-  const palLink = page.locator(`main a[href="${paths.pal}"]`);
+  await expect(
+    page.locator(`${body} a[href="${paths.activities}"]`),
+  ).toHaveCount(1);
+  const palLink = page.locator(`${body} a[href="${paths.pal}"]`);
   await expect(palLink).toHaveCount(1);
   await palLink.focus();
   await palLink.press("Enter");
   await expect(page).toHaveURL(paths.pal);
   await expect(page.locator("main h1")).toContainText("People Active Life");
-  await expect(page.locator(`main a[href="${paths.activities}"]`)).toHaveCount(
-    1,
-  );
-  const backToNature = page.locator(`main a[href="${paths.nature}"]`);
+  await expect(
+    page.locator(`${body} a[href="${paths.activities}"]`),
+  ).toHaveCount(1);
+  const backToNature = page.locator(`${body} a[href="${paths.nature}"]`);
   await expect(backToNature).toHaveCount(1);
   await backToNature.focus();
   await backToNature.press("Enter");
   await expect(page).toHaveURL(paths.nature);
-  const returnToActivities = page.locator(`main a[href="${paths.activities}"]`);
+  const returnToActivities = page.locator(
+    `${body} a[href="${paths.activities}"]`,
+  );
   await returnToActivities.focus();
   await returnToActivities.press("Enter");
   await expect(page).toHaveURL(paths.activities);
@@ -336,7 +368,7 @@ test("Aboutの趣味4件と開発・教育活動への導線", async ({ page }) 
     paths.projects,
     paths.activities,
   ]) {
-    await expect(page.locator(`main a[href="${path}"]`)).toHaveCount(1);
+    await expect(page.locator(`${body} a[href="${path}"]`)).toHaveCount(1);
   }
 });
 
@@ -347,7 +379,7 @@ test("JSなしでAboutからContactへ進み、メールを確認してホーム
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
   try {
     await page.goto(paths.about);
-    const contact = page.locator(`main a[href="${paths.contact}"]`);
+    const contact = page.locator(`${body} a[href="${paths.contact}"]`);
     await contact.focus();
     await contact.press("Enter");
     await expect(page).toHaveURL(paths.contact);
@@ -360,7 +392,7 @@ test("JSなしでAboutからContactへ進み、メールを確認してホーム
       browser.browserType().name() === "webkit" &&
       process.platform === "darwin";
     await page.keyboard.press(useOption ? "Alt+Tab" : "Tab");
-    const homeLink = page.locator(`main a[href="${paths.home}"]`);
+    const homeLink = page.locator(`${body} a[href="${paths.home}"]`);
     await expect(homeLink).toBeFocused();
     await homeLink.press("Enter");
     await expect(page).toHaveURL(paths.home);

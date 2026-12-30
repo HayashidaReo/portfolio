@@ -22,7 +22,7 @@
   border: 1px solid #777;
   background: var(--bg);
   border-radius: 50%;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 @media (max-width: 760px) {
   .frame {
